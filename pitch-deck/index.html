@@ -66,9 +66,11 @@
   .point p em{ font-style:italic; color:var(--accent-ink); }
   @media (max-width:520px){ a.card{ flex-direction:column; } .card .m{ white-space:normal; } }
 @media (forced-colors:active){img[src$="meraqi-logo.svg"]{forced-color-adjust:none;background-image:linear-gradient(#001533,#001533)}}
+  @media print{ .home-mark{ display:none; } }
 </style>
 </head>
 <body>
+<div class="home-mark" style="position:absolute;top:12px;right:16px;z-index:60"><span data-site-mark></span></div>
 <div class="glow"></div>
 <main>
   <div class="lockup"><img src="/assets/meraqi-logo.svg" alt="Meraqi"/></div>
@@ -122,7 +124,7 @@
 <footer>
   <img src="/assets/meraqi-logo.svg" alt="Meraqi"/>
   <span>Elegant, Simple, Sovereign and Secure</span>
-  <span style="display:block;font-size:11.5px;opacity:.65;margin-top:6px;">Property of Meraqi · meraqi.ai · A product of AiOne LLC · Shared for evaluation only · Do not redistribute</span>
+  <span style="display:block;font-size:11.5px;opacity:.65;margin-top:6px;">Property of Meraqi · meraqi.ai · Made by Meraqi Corp · Shared for evaluation only · Do not redistribute</span>
 </footer>
 </body>
 </html>
