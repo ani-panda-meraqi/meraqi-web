@@ -1,6 +1,6 @@
 # Meraqi
 
-> Meraqi is an AI design platform that turns plain language into fully editable, multi-layer images, plus video with speech. It runs open-weight models on its own GPUs with no third-party AI API, either as one multi-tenant online service at meraqi.ai or on a customer's own network, up to fully air-gapped. Meraqi is a product of AiOne and is in private beta.
+> Meraqi is an AI design platform that turns plain language into fully editable, multi-layer images, plus video with speech. It runs open-weight models on its own GPUs with no third-party AI API, either as one multi-tenant online service at meraqi.ai or on a customer's own network, up to fully air-gapped. Meraqi is a product of Meraqi Corp and is in private beta.
 
 Meraqi is for everyone with something to say and something to protect, such as creators, small marketing teams, agencies, and organizations in regulated industries. It works on a layered, object-based design canvas for visual layouts such as social posts, headers, thumbnails, email and print, and it also makes video. The name comes from the Greek word meraki, to do something with soul, creativity and love.
 
@@ -31,7 +31,7 @@ Direct publishing and scheduling to social channels, live multi-user editing wit
 
 - The online service at meraqi.ai is one multi-tenant service that individuals and businesses all share. Meraqi runs the models on infrastructure it operates, so prompts, designs and uploads are not sent to any external AI provider.
 - On the customer's own network, the same software runs inside the customer's perimeter, on its own hardware or in its private or government cloud, up to fully air-gapped. The model weights and containers ship with the platform, nothing is pulled from a public registry or model hub, generation runs with outbound network access blocked, and nothing phones home. Air-gapped installs are built to order as part of an enterprise engagement and delivered on physical media that carries the platform and the model weights, so the customer's security team can inspect it before it enters the network.
-- AiOne does not run private instances for individual customers today. A customer that needs its own instance runs it on its own network.
+- Meraqi Corp does not run private instances for individual customers today. A customer that needs its own instance runs it on its own network.
 
 **Data, privacy and records**
 
@@ -46,8 +46,8 @@ Direct publishing and scheduling to social channels, live multi-user editing wit
 **Regulated work, and what Meraqi does not claim**
 
 - Meraqi is built for teams that work under rules such as HIPAA, GLBA, FFIEC, ITAR, CMMC and FedRAMP. These are rules customers work under, not certifications Meraqi holds.
-- Run on the customer's network, content never crosses the customer's boundary, and third-party data handling drops out of the compliance question. As long as AiOne staff are never given access to the deployment, no business-associate relationship with AiOne is created. The customer's own controls, audit review and retention still do the rest.
-- Meraqi is not HIPAA certified, because HIPAA certifies no software. AiOne LLC does not hold SOC 2 or FedRAMP authorization today.
+- Run on the customer's network, content never crosses the customer's boundary, and third-party data handling drops out of the compliance question. As long as Meraqi Corp staff are never given access to the deployment, no business-associate relationship with Meraqi Corp is created. The customer's own controls, audit review and retention still do the rest.
+- Meraqi is not HIPAA certified, because HIPAA certifies no software. Meraqi Corp does not hold SOC 2 or FedRAMP authorization today.
 - Export to a SIEM, a model provenance stamp on each design, signed release media and a software bill of materials are not built yet. Provenance is recorded per generation job today.
 - Meraqi is not open source. It is commercial software that runs open-weight models.
 - Meraqi is pre-launch and in active development, with a private beta.
@@ -75,5 +75,5 @@ Direct publishing and scheduling to social channels, live multi-user editing wit
 - [AI design and video pricing, vendor by vendor](https://meraqi.ai/comparative-pricing): Other vendors' published tiers with the credit math decoded, next to Meraqi's pricing, dated and sourced
 - [Contact](https://meraqi.ai/contact): Product, running Meraqi on your own network, partnerships, press and security reports, answered by the founder. Email hello@meraqi.ai, or legal@meraqi.ai for privacy and legal
 - [Privacy Policy](https://meraqi.ai/privacy): What is collected and why, no training on user content, prompts deleted after 90 days unless kept, and permanent deletion after a 30-day recovery window
-- [Terms of Service](https://meraqi.ai/terms): The agreement between users and AiOne LLC, including ownership of what users make
+- [Terms of Service](https://meraqi.ai/terms): The agreement between users and Meraqi Corp, including ownership of what users make
 - [Cookie Policy](https://meraqi.ai/cookies): The public websites set no analytics or advertising cookies
