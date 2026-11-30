@@ -381,7 +381,7 @@
     var s = STUDIOS[ORDER[k]], items = s.items, n = items.length;
     var twin = ORDER.indexOf(ORDER[k]) !== k;
     var T = { k: k, s: s, n: n, twin: twin, vids: [], media: [], slots: [], idx: 0, shown: -1, shownAt: performance.now(),
-      hidden: null };
+      hidden: null, failed: [] };
     T.clips = n > 0 && items.some(function(q){ return q.video; });
     if (twin) T.idx = Math.floor(n / 2);
     var tile = el('article', 'tile' + (s.card ? ' card' : '') + (!n || s.card ? ' on-colour' : ''));
@@ -396,6 +396,7 @@
         v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
         v.setAttribute('aria-label', q.alt);
         v.addEventListener('ended', function(){ if (j === T.idx) advance(T); });
+        v.addEventListener('error', function(){ T.failed[j] = true; if (j === T.idx) advance(T); });
         T.vids[j] = v;
         T.media[j] = v;
         slot.appendChild(v);
@@ -445,9 +446,13 @@
     T.shown = j;
   }
 
-  // A clip tile moves to its next sample: the next clip when one ends, or a picture after 5 s.
+  // A clip tile moves to its next sample: the next clip when one ends, or a picture after 5 s. A clip that failed to
+  // load is passed over; if every sample has failed, the tile stays where it is.
   function advance(T){
-    T.idx = (T.idx + 1) % T.n;
+    for (var i = 0; i < T.n; i++) {
+      T.idx = (T.idx + 1) % T.n;
+      if (!T.failed[T.idx]) break;
+    }
     T.shownAt = performance.now();
     var v = T.vids[T.idx];
     if (v) { try { v.currentTime = 0; } catch (e) {} }
@@ -460,17 +465,24 @@
   }
 
   var last = performance.now();
+  // A tile's place and depth follow t, the radius (layout sets it from the window size) and the set of tiles. A frame
+  // in which none of them changed skips the tile style writes.
+  var drawnT = NaN, drawnR = NaN, drawnN = -1;
   function frame(now){
     var dt = Math.min(now - last, 64);
     last = now;
     if (!paused && !hover && !kbd && !viewing) t += dt / TURN;
+    var moved = t !== drawnT || R !== drawnR || tiles.length !== drawnN;
+    drawnT = t; drawnR = R; drawnN = tiles.length;
     tiles.forEach(function(T){
       var rel = ((T.k - t) % N + N) % N;
       if (rel >= N / 2) rel -= N;
       var a = Math.abs(rel), th = rel * STEP * Math.PI / 180, hide = a >= SHOW + FADE;
-      T.el.style.transform = 'translateX(' + (R * Math.sin(th)).toFixed(2) + 'px) translateZ(' + (R * (1 - Math.cos(th))).toFixed(2) + 'px) rotateY(' + (-rel * STEP).toFixed(3) + 'deg)';
-      T.el.style.opacity = a <= SHOW ? 1 : hide ? 0 : ((SHOW + FADE - a) / FADE).toFixed(3);
-      T.el.style.zIndex = Math.round(10 + a * 10);
+      if (moved) {
+        T.el.style.transform = 'translateX(' + (R * Math.sin(th)).toFixed(2) + 'px) translateZ(' + (R * (1 - Math.cos(th))).toFixed(2) + 'px) rotateY(' + (-rel * STEP).toFixed(3) + 'deg)';
+        T.el.style.opacity = a <= SHOW ? 1 : hide ? 0 : ((SHOW + FADE - a) / FADE).toFixed(3);
+        T.el.style.zIndex = Math.round(10 + a * 10);
+      }
       // A tile out of view is hidden from assistive technology and keeps out of the tab order, unless it holds focus.
       var away = hide && !(T.btn && document.activeElement === T.btn);
       if (T.hidden !== away) {
@@ -558,8 +570,8 @@
     };
     pause.addEventListener('click', function(){ setPaused(!paused); });
     setPaused(paused);
-    arc.addEventListener('mouseenter', function(){ hover = true; });
-    arc.addEventListener('mouseleave', function(){ hover = false; });
+    arc.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') hover = true; });
+    arc.addEventListener('pointerleave', function(){ hover = false; });
     // The arc also pauses while keyboard focus is inside it, and resumes when focus leaves.
     arc.addEventListener('focusin', function(e){
       var key = true;

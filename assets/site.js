@@ -5,7 +5,7 @@
 // default for it when scripts are off).
 // And the way into the app: every link marked data-app-path points at APP_ORIGIN + that path, and the
 // html element gets class app-open once the app is public (APP_PUBLIC), which shows Log in and Try it in place
-// of Join the beta. The box's preview server (127.0.0.1) and a Cloudflare preview address
+// of Join the beta. A local preview server (127.0.0.1 or localhost) and a Cloudflare preview address
 // (<name>.meraqi-web.pages.dev, never the bare meraqi-web.pages.dev, which serves the live site) show the public state.
 // And the Meraqi Jewels line and footer link, written by script only once JEWELS_PUBLIC is true, so the served HTML
 // carries neither; they stay hidden on every preview too.
@@ -13,7 +13,7 @@
 // Wed, Nov 5, 2026", the long zone name on hover; filled each second, so it appears only once it is right.
 // The header and footer markup it works on is put into each page by functions/_middleware.js before the page is sent
 // (a page holds only two marker elements), so it runs on the joined page once parsed.
-// Self-guards with if(!n)return, so it is inert on any page without the nav.
+// Each block guards itself, so it is inert on any page without the nav.
 // See /ARCHITECTURE.md.
 
 (function(){var n=document.getElementById('mnav');if(!n)return;var row=n.querySelector('.mnav-row');if(row){var setH=function(){document.documentElement.style.setProperty('--mnav-h',(row.offsetHeight+1)+'px');};setH();if(window.ResizeObserver)new ResizeObserver(setH).observe(row);}var b=document.getElementById('mnav-burger');if(b){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});}n.querySelectorAll('.mnav-drawer a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');});});window.addEventListener('scroll',function(){n.classList.toggle('stuck',window.scrollY>12);},{passive:true});})();

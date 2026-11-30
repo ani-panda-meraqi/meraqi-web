@@ -1,5 +1,5 @@
 // join.js - how the site's header and footer are put into a page. Plain string functions with no imports, so the
-// Pages middleware (functions/_middleware.js) and the box's checks run the same code.
+// Pages middleware (functions/_middleware.js) and the tests that check it run the same code.
 //
 // Every page holds two empty marker elements where its header and footer go, exactly as written below. The header and
 // the footer each live in one file beside this one (header.html, footer.html). A part of the header that only the home

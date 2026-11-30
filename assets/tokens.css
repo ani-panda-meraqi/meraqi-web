@@ -11,7 +11,7 @@
    --warn, --info and --accent-soft badge tokens plus color-scheme:dark
    (pricing pages). See /ARCHITECTURE.md.
 
-   Every colour on a page is one of these tokens, so a palette change is
+   Every colour of the shared header, footer and site.css is one of these tokens, so a palette change is
    made here alone. --bg is the page; --bg-lift is
    a surface lifted off it (the Built differently cards). --on-accent and
    --accent-hover follow --bg and --accent-ink.

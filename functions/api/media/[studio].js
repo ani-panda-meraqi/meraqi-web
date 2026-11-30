@@ -3,7 +3,7 @@
 // Binding required:  env.SITE_MEDIA  ->  the showcase R2 bucket (wrangler.toml), public at media.meraqi.ai.
 //
 // The answer is built from the studio's folder in the bucket each time it is asked for, so a file copied in or
-// deleted shows on the page, or leaves it, within a minute. Nothing writes a manifest.
+// deleted shows on the page, or leaves it, within about two minutes. Nothing writes a manifest.
 //   - Only the five studio folders answer; any other name is a 404, so no other part of the bucket can be listed.
 //   - Only pictures and videos sitting directly in the folder are listed, never a deeper key or any other file.
 //   - A picture's web copy, <stem>.web.webp beside it, is named as its "web" and never listed on its own.
