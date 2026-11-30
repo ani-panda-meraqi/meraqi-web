@@ -14,19 +14,19 @@
 <meta property="og:url" content="https://meraqi.ai/contact"/>
 <meta property="og:title" content="Contact - Meraqi"/>
 <meta property="og:description" content="Talk to the team behind Meraqi about the product, running it on your own network, partnerships, press, or security. Messages go straight to the founder."/>
-<meta property="og:image" content="https://meraqi.ai/assets/og-2026-09-24.png"/>
+<meta property="og:image" content="https://meraqi.ai/assets/og-2026-11-26.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Meraqi. Soulful design. Securely yours. Generative AI for creators, media teams and regulated enterprises."/>
+<meta property="og:image:alt" content="Meraqi. Soulful design. Truly yours. Five AI studios for images, greeting cards, video, animation and songs."/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Contact - Meraqi"/>
 <meta name="twitter:description" content="Talk to the team behind Meraqi. Your message goes straight to the founder."/>
-<meta name="twitter:image" content="https://meraqi.ai/assets/og-2026-09-24.png"/>
-<meta name="twitter:image:alt" content="Meraqi. Soulful design. Securely yours. Generative AI for creators, media teams and regulated enterprises."/>
+<meta name="twitter:image" content="https://meraqi.ai/assets/og-2026-11-26.png"/>
+<meta name="twitter:image:alt" content="Meraqi. Soulful design. Truly yours. Five AI studios for images, greeting cards, video, animation and songs."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="assets/tokens.css"/>
+<link rel="stylesheet" href="assets/tokens.css?v=2026-11-24"/>
 <style>
   
 
@@ -49,7 +49,7 @@
   /* nav */
 
   .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; font-family:var(--fbody); font-size:14.5px; font-weight:600; padding:11px 20px; border-radius:9px; border:1px solid transparent; cursor:pointer; transition:transform .15s, background .15s, box-shadow .15s, border-color .15s; white-space:nowrap; }
-  .btn-primary{ background:var(--accent); color:var(--on-accent, #001533); }
+  .btn-primary{ background:var(--accent); color:var(--on-accent, #000a1a); }
   .btn-primary:hover{ background:var(--accent-hover, #f6a085); transform:translateY(-1px); box-shadow:0 8px 26px rgba(238,90,52,0.28); }
   .btn-primary:disabled{ opacity:.6; cursor:default; transform:none; box-shadow:none; }
 
@@ -60,8 +60,9 @@
   .contact-grid{ position:relative; z-index:1; display:grid; grid-template-columns:0.92fr 1.08fr; gap:64px; align-items:start; }
 
   .contact-intro .eyebrow{ display:block; margin-bottom:18px; }
-  h1.contact-h{ font-family:var(--fdisplay); font-optical-sizing:auto; font-weight:600; font-size:clamp(40px,5vw,66px); line-height:1.02; letter-spacing:-0.015em; color:var(--cream-pure); margin-bottom:22px; text-wrap:balance; }
-  h1.contact-h em{ font-style:italic; font-weight:500; color:var(--accent-ink); }
+  h1.contact-h{ font-size:clamp(40px,5vw,66px); margin-bottom:22px; --title-track:var(--title-track-m); --title-accent-track:var(--title-accent-track-s); }
+  @media(min-width:960px){ h1.contact-h{ --title-track:var(--title-track-l); --title-accent-track:var(--title-accent-track-l); } }
+  @media(min-width:1280px){ h1.contact-h{ --title-track:var(--title-track-xl); } }
   .contact-intro .lead{ font-size:18.5px; line-height:1.55; color:var(--muted); max-width:38ch; margin-bottom:26px; }
   .contact-points{ list-style:none; display:flex; flex-direction:column; gap:13px; margin-bottom:30px; }
   .contact-points li{ display:flex; gap:12px; align-items:flex-start; font-size:15.5px; color:var(--muted); }
@@ -115,36 +116,13 @@
   }
   @media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } }
 </style>
-<link rel="stylesheet" href="assets/site.css"/>
+<link rel="stylesheet" href="assets/site.css?v=2026-11-24"/>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- nav -->
-<header class="mnav" id="mnav">
-  <div class="mnav-row">
-    <a class="mnav-brand" href="/" aria-label="Meraqi home"><img src="assets/meraqi-logo.svg" alt="Meraqi"/><span class="mnav-strap">Elegant, Simple, Sovereign and Secure</span></a>
-    <nav class="mnav-links">
-      <a href="/#how">How it works</a>
-      <a href="/#video">Video</a>
-      <a href="/#features">Features</a>
-      <a href="/#who">Who it's for</a>
-      <a href="/pricing">Pricing</a>
-      <a href="/contact">Contact</a>
-    </nav>
-    <a href="/#beta" class="mnav-cta">Join the beta</a>
-    <button class="mnav-burger" id="mnav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-drawer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  </div>
-  <div class="mnav-drawer" id="mnav-drawer">
-    <a href="/#how">How it works</a>
-    <a href="/#video">Video</a>
-    <a href="/#features">Features</a>
-    <a href="/#who">Who it's for</a>
-    <a href="/pricing">Pricing</a>
-    <a href="/contact">Contact</a>
-    <a href="/#beta" class="mnav-cta">Join the beta</a>
-  </div>
-</header>
+<header data-site-chrome></header>
 
 <main id="main">
   <section class="contact-sec">
@@ -153,7 +131,7 @@
 
       <div class="contact-intro">
         <span class="eyebrow">Contact</span>
-        <h1 class="contact-h">Let's build something with <em>soul</em>.</h1>
+        <h1 class="contact-h title">Let's build something with <em class="title-accent">soul</em>.</h1>
         <p class="lead">Questions about the product, running Meraqi on your own network, partnerships, or press. Your message goes straight to the founder, not a ticket queue.</p>
         <ul class="contact-points">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span><b>Regulated &amp; confidential work.</b> Ask about running Meraqi on your own network, on-premises, in your own private or government cloud, or fully air-gapped.</span></li>
@@ -208,20 +186,7 @@
 </main>
 
 <!-- footer -->
-<footer class="mfoot">
-  <div class="mfoot-wrap">
-    <div class="mfoot-top">
-      <div class="mfoot-brand"><a href="/" aria-label="Meraqi"><img src="assets/meraqi-logo.svg" alt="Meraqi"/></a><p>Delight your soul</p></div>
-      <div class="mfoot-col"><h2>Product</h2><a href="/#how">How it works</a><a href="/#video">Video</a><a href="/#features">Features</a><a href="/self-hosted">Self-hosted</a><a href="/regulated-industries">Regulated industries</a><a href="/pricing">Pricing</a><a href="/faq">FAQ</a><a href="/#beta">Join the beta</a></div>
-      <div class="mfoot-col"><h2>Company</h2><a href="/contact">Contact</a><a href="https://www.aionellc.com">AiOne LLC</a><a href="https://www.linkedin.com/company/meraqi-ai" target="_blank" rel="noopener">LinkedIn</a></div>
-      <div class="mfoot-col"><h2>Legal</h2><a href="/terms">Terms of Service</a><a href="/privacy">Privacy Policy</a><a href="/cookies">Cookie Policy</a></div>
-    </div>
-  </div>
-  <div class="mfoot-bottom">
-    <span>&copy; 2026 Meraqi. A product of <a href="https://www.aionellc.com">AiOne LLC</a>. Made in Seattle.</span>
-    <span><a href="https://www.linkedin.com/company/meraqi-ai" target="_blank" rel="noopener">LinkedIn</a></span>
-  </div>
-</footer>
+<footer data-site-chrome></footer>
 
 <script>
   
@@ -272,6 +237,6 @@
   })();
 </script>
 
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=2026-11-24" defer></script>
 </body>
 </html>

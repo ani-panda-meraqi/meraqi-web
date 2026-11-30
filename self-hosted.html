@@ -14,19 +14,19 @@
 <meta property="og:url" content="https://meraqi.ai/self-hosted">
 <meta property="og:title" content="Self-hosted AI design platform - Meraqi">
 <meta property="og:description" content="Run the whole platform on your own network. Open-weight models, containers, nothing uploaded anywhere.">
-<meta property="og:image" content="https://meraqi.ai/assets/og-2026-09-24.png">
+<meta property="og:image" content="https://meraqi.ai/assets/og-2026-11-26.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Meraqi. Soulful design. Securely yours. Generative AI for creators, media teams and regulated enterprises.">
+<meta property="og:image:alt" content="Meraqi. Soulful design. Truly yours. Five AI studios for images, greeting cards, video, animation and songs.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Self-hosted AI design platform - Meraqi">
 <meta name="twitter:description" content="Run the whole platform on your own network. Open-weight models, containers, nothing uploaded anywhere.">
-<meta name="twitter:image" content="https://meraqi.ai/assets/og-2026-09-24.png">
-<meta name="twitter:image:alt" content="Meraqi. Soulful design. Securely yours. Generative AI for creators, media teams and regulated enterprises.">
+<meta name="twitter:image" content="https://meraqi.ai/assets/og-2026-11-26.png">
+<meta name="twitter:image:alt" content="Meraqi. Soulful design. Truly yours. Five AI studios for images, greeting cards, video, animation and songs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tokens.css"/>
+<link rel="stylesheet" href="assets/tokens.css?v=2026-11-24"/>
 <style>
   :root{ color-scheme:dark; }
   *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
@@ -46,13 +46,15 @@
 
   .hero{ padding-block:64px 44px; border-bottom:1px solid var(--line); }
   .eyebrow{ font-family:var(--fmono); font-size:12px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); margin-bottom:20px; }
-  h1{ font-family:var(--fdisplay); font-optical-sizing:auto; font-weight:600; font-size:clamp(32px,5.4vw,52px); line-height:1.06; letter-spacing:-.015em; color:var(--cream-pure); margin-bottom:22px; text-wrap:balance; }
+  h1{ font-size:clamp(32px,5.4vw,52px); margin-bottom:22px; --title-track:var(--title-track-m); }
+  @media(min-width:889px){ h1{ --title-track:var(--title-track-l); } }
   .lede{ font-size:20px; line-height:1.55; color:var(--muted); max-width:64ch; }
   .lede strong{ color:var(--ink); font-weight:500; }
 
   section{ padding-block:40px; border-bottom:1px solid var(--line); }
   section:last-of-type{ border-bottom:none; }
-  h2{ font-family:var(--fdisplay); font-optical-sizing:auto; font-weight:600; font-size:clamp(25px,3.6vw,34px); line-height:1.2; letter-spacing:-.01em; color:var(--cream-pure); margin-bottom:18px; text-wrap:balance; }
+  h2{ font-size:clamp(25px,3.6vw,34px); margin-bottom:18px; --title-track:var(--title-track-s); }
+  @media(min-width:889px){ h2{ --title-track:var(--title-track-m); } }
   h3{ font-size:18.5px; font-weight:600; color:var(--cream-pure); margin:30px 0 8px; }
   p{ margin-bottom:16px; max-width:66ch; }
   p:last-child{ margin-bottom:0; }
@@ -70,48 +72,25 @@
   .mode .who{ font-family:var(--fmono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); padding-top:13px; border-top:1px solid var(--line); }
 
   .candid{ background:var(--bg-soft); border:1px solid var(--line-strong); border-radius:10px; padding:26px 28px; }
-  .candid h2{ font-size:26px; margin-bottom:14px; }
+  .candid h2{ font-size:26px; margin-bottom:14px; --title-track:var(--title-track-s); }
   .candid p:last-child{ margin-bottom:0; }
 
   .cta{ background:var(--bg-soft); border:1px solid var(--line-strong); border-radius:12px; padding:36px 32px; text-align:center; margin-block:24px; }
   .cta h2{ margin-bottom:12px; }
   .cta p{ margin-inline:auto; color:var(--muted); }
-  .btn{ display:inline-flex; align-items:center; justify-content:center; margin-top:10px; background:var(--accent); color:var(--on-accent, #001533); font-weight:600; font-size:15px; padding:12px 26px; border-radius:9px; transition:background .15s, transform .15s; }
-  .btn:hover{ background:var(--accent-hover, #f6a085); color:var(--on-accent, #001533); transform:translateY(-1px); }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; margin-top:10px; background:var(--accent); color:var(--on-accent, #000a1a); font-weight:600; font-size:15px; padding:12px 26px; border-radius:9px; transition:background .15s, transform .15s; }
+  .btn:hover{ background:var(--accent-hover, #f6a085); color:var(--on-accent, #000a1a); transform:translateY(-1px); }
 </style>
-<link rel="stylesheet" href="assets/site.css"/>
+<link rel="stylesheet" href="assets/site.css?v=2026-11-24"/>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="mnav" id="mnav">
-  <div class="mnav-row">
-    <a class="mnav-brand" href="/" aria-label="Meraqi home"><img src="assets/meraqi-logo.svg" alt="Meraqi"/><span class="mnav-strap">Elegant, Simple, Sovereign and Secure</span></a>
-    <nav class="mnav-links">
-      <a href="/#how">How it works</a>
-      <a href="/#video">Video</a>
-      <a href="/#features">Features</a>
-      <a href="/#who">Who it's for</a>
-      <a href="/pricing">Pricing</a>
-      <a href="/contact">Contact</a>
-    </nav>
-    <a href="/#beta" class="mnav-cta">Join the beta</a>
-    <button class="mnav-burger" id="mnav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-drawer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  </div>
-  <div class="mnav-drawer" id="mnav-drawer">
-    <a href="/#how">How it works</a>
-    <a href="/#video">Video</a>
-    <a href="/#features">Features</a>
-    <a href="/#who">Who it's for</a>
-    <a href="/pricing">Pricing</a>
-    <a href="/contact">Contact</a>
-    <a href="/#beta" class="mnav-cta">Join the beta</a>
-  </div>
-</header>
+<header data-site-chrome></header>
 
 <div class="hero">
   <div class="page">
     <div class="eyebrow">Containers · Open weights · Your network</div>
-    <h1>Self-hosted generative AI platform</h1>
+    <h1 class="title">Self-hosted generative AI platform</h1>
     <p class="lede">Meraqi turns plain language into fully editable, multi-layer images, plus video with speech. <strong>You can run the whole thing on your own network.</strong> The models sit on your disk, your work stays in your storage, and nothing is uploaded to anyone in order to generate anything.</p>
   </div>
 </div>
@@ -120,14 +99,14 @@
 <div class="page">
 
   <section>
-    <h2>What self-hosted actually means here</h2>
+    <h2 class="title">What self-hosted actually means here</h2>
     <p>The phrase gets stretched. Plenty of tools describe themselves as self-hosted when what they mean is that you host a thin front end which then calls someone else's inference API. Your prompt still leaves the building, and the bill still scales with a token counter you cannot see.</p>
     <p>Meraqi is not that. The inference runs locally. The model weights ship with the platform, sit on your disk and are served from your own GPU, and nothing is pulled from a public registry or model hub, at install or afterwards. The platform runs with outbound network access blocked entirely, which is something you can verify with a firewall rule rather than a trust exercise.</p>
     <div class="statement">If your internet is down and it still works, it was self-hosted. If it stops, it was not.</div>
   </section>
 
   <section>
-    <h2>Two places it can run</h2>
+    <h2 class="title">Two places it can run</h2>
     <div class="modes">
       <div class="mode">
         <h3>Our service, over the internet</h3>
@@ -144,7 +123,7 @@
   </section>
 
   <section>
-    <h2>The stack, stated plainly</h2>
+    <h2 class="title">The stack, stated plainly</h2>
     <p>Deployment is containerized. The whole runtime is declared in one place, and that declaration is the single source of truth for what gets started. Every container ships in the release itself, so what you install is what runs until you install something else.</p>
     <ul>
       <li><strong>An inference server</strong> for the language side, serving the quantized open-weight model that handles prompt interpretation and the design treatment.</li>
@@ -157,7 +136,7 @@
   </section>
 
   <section>
-    <h2>What running it yourself gets you</h2>
+    <h2 class="title">What running it yourself gets you</h2>
 
     <h3>The model does not change underneath you</h3>
     <p>Public websites update their models when it suits them, and you are not told when the swap happens. Here the weights are a file on your disk, and they change when you replace them. Updates arrive the same way, on your schedule, and they update the software, not your data.</p>
@@ -174,7 +153,7 @@
 
   <section>
     <div class="candid">
-      <h2>Is Meraqi open source?</h2>
+      <h2 class="title">Is Meraqi open source?</h2>
       <p>No, and it is worth saying that plainly rather than letting the word do work it has not earned.</p>
       <p>Meraqi is commercial software that you self-host. The models it runs are open weight, the deployment is yours, the data is yours, and nothing reaches us. What you do not get is the platform source under an OSI-approved license or the right to fork it.</p>
       <p>If open source is a hard requirement rather than shorthand for control, the honest answer is that Meraqi will not meet it, and we would rather tell you now than after an evaluation. Genuinely open tools exist for both design and image generation, with OSI-approved licenses, the right to fork, and real communities behind them. If the license is what matters most, that is where your time is best spent.</p>
@@ -183,37 +162,23 @@
   </section>
 
   <section>
-    <h2>Questions we get asked</h2>
+    <h2 class="title">Questions we get asked</h2>
     <p>What happens if you do not have a GPU, whether you can swap the models, whether it generates with outbound access blocked, and how self-hosting changes the price. Those answers sit with the rest of them on the FAQ page, along with what is true wherever you run Meraqi.</p>
     <a class="btn" href="/faq#self-hosting">Read the self-hosting questions</a>
   </section>
 
   <section>
     <div class="cta">
-      <h2>Run it on your own metal</h2>
-      <p>Join the beta waitlist. If you have a specific card, a specific stack, or a specific constraint, <a href="/contact">tell us</a> and we will say honestly whether it will work.</p>
-      <a class="btn" href="/#beta">Join the beta</a>
+      <h2 class="title">Run it on your own metal</h2>
+      <p>If you have a specific card, a specific stack, or a specific constraint, <a href="/contact">tell us</a> and we will say honestly whether it will work.</p>
     </div>
   </section>
 
 </div>
 </main>
 
-<footer class="mfoot">
-  <div class="mfoot-wrap">
-    <div class="mfoot-top">
-      <div class="mfoot-brand"><a href="/" aria-label="Meraqi"><img src="assets/meraqi-logo.svg" alt="Meraqi"/></a><p>Delight your soul</p></div>
-      <div class="mfoot-col"><h2>Product</h2><a href="/#how">How it works</a><a href="/#video">Video</a><a href="/#features">Features</a><a href="/self-hosted">Self-hosted</a><a href="/regulated-industries">Regulated industries</a><a href="/pricing">Pricing</a><a href="/faq">FAQ</a><a href="/#beta">Join the beta</a></div>
-      <div class="mfoot-col"><h2>Company</h2><a href="/contact">Contact</a><a href="https://www.aionellc.com">AiOne LLC</a><a href="https://www.linkedin.com/company/meraqi-ai" target="_blank" rel="noopener">LinkedIn</a></div>
-      <div class="mfoot-col"><h2>Legal</h2><a href="/terms">Terms of Service</a><a href="/privacy">Privacy Policy</a><a href="/cookies">Cookie Policy</a></div>
-    </div>
-  </div>
-  <div class="mfoot-bottom">
-    <span>&copy; 2026 Meraqi. A product of <a href="https://www.aionellc.com">AiOne LLC</a>. Made in Seattle.</span>
-    <span><a href="https://www.linkedin.com/company/meraqi-ai" target="_blank" rel="noopener">LinkedIn</a></span>
-  </div>
-</footer>
+<footer data-site-chrome></footer>
 
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=2026-11-24" defer></script>
 </body>
 </html>

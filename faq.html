@@ -14,19 +14,19 @@
 <meta property="og:url" content="https://meraqi.ai/faq">
 <meta property="og:title" content="Frequently asked questions - Meraqi">
 <meta property="og:description" content="What an asset is, what a design is, how the online service works, and what regulated and self-hosting teams ask us.">
-<meta property="og:image" content="https://meraqi.ai/assets/og-2026-09-24.png">
+<meta property="og:image" content="https://meraqi.ai/assets/og-2026-11-26.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Meraqi. Soulful design. Securely yours. Generative AI for creators, media teams and regulated enterprises.">
+<meta property="og:image:alt" content="Meraqi. Soulful design. Truly yours. Five AI studios for images, greeting cards, video, animation and songs.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Frequently asked questions - Meraqi">
 <meta name="twitter:description" content="What an asset is, what a design is, how the online service works, and what regulated and self-hosting teams ask us.">
-<meta name="twitter:image" content="https://meraqi.ai/assets/og-2026-09-24.png">
-<meta name="twitter:image:alt" content="Meraqi. Soulful design. Securely yours. Generative AI for creators, media teams and regulated enterprises.">
+<meta name="twitter:image" content="https://meraqi.ai/assets/og-2026-11-26.png">
+<meta name="twitter:image:alt" content="Meraqi. Soulful design. Truly yours. Five AI studios for images, greeting cards, video, animation and songs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tokens.css"/>
+<link rel="stylesheet" href="assets/tokens.css?v=2026-11-24"/>
 <style>
   :root{ color-scheme:dark; }
   *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
@@ -46,7 +46,8 @@
 
   .hero{ padding-block:64px 44px; border-bottom:1px solid var(--line); }
   .eyebrow{ font-family:var(--fmono); font-size:12px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); margin-bottom:20px; }
-  h1{ font-family:var(--fdisplay); font-optical-sizing:auto; font-weight:600; font-size:clamp(32px,5.4vw,52px); line-height:1.06; letter-spacing:-.015em; color:var(--cream-pure); margin-bottom:22px; text-wrap:balance; }
+  h1{ font-size:clamp(32px,5.4vw,52px); margin-bottom:22px; --title-track:var(--title-track-m); }
+  @media(min-width:889px){ h1{ --title-track:var(--title-track-l); } }
   .lede{ font-size:20px; line-height:1.55; color:var(--muted); max-width:64ch; }
 
   .jump{ display:flex; flex-wrap:wrap; gap:9px; margin-top:26px; }
@@ -58,7 +59,8 @@
   /* The top navigation is sticky, so a heading linked to from another
      page has to clear it. */
   section[id]{ scroll-margin-top:110px; }
-  h2{ font-family:var(--fdisplay); font-optical-sizing:auto; font-weight:600; font-size:clamp(25px,3.6vw,34px); line-height:1.2; letter-spacing:-.01em; color:var(--cream-pure); margin-bottom:8px; text-wrap:balance; }
+  h2{ font-size:clamp(25px,3.6vw,34px); margin-bottom:8px; --title-track:var(--title-track-s); }
+  @media(min-width:889px){ h2{ --title-track:var(--title-track-m); } }
   .sectnote{ color:var(--muted-dim); font-family:var(--fmono); font-size:12px; letter-spacing:.02em; margin-bottom:22px; }
   p{ margin-bottom:16px; max-width:66ch; }
   p:last-child{ margin-bottom:0; }
@@ -70,43 +72,20 @@
   .cta{ background:var(--bg-soft); border:1px solid var(--line-strong); border-radius:12px; padding:36px 32px; text-align:center; margin-block:24px; }
   .cta h2{ margin-bottom:12px; }
   .cta p{ margin-inline:auto; color:var(--muted); }
-  .btn{ display:inline-flex; align-items:center; justify-content:center; margin-top:10px; background:var(--accent); color:var(--on-accent, #001533); font-weight:600; font-size:15px; padding:12px 26px; border-radius:9px; transition:background .15s, transform .15s; }
-  .btn:hover{ background:var(--accent-hover, #f6a085); color:var(--on-accent, #001533); transform:translateY(-1px); }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; margin-top:10px; background:var(--accent); color:var(--on-accent, #000a1a); font-weight:600; font-size:15px; padding:12px 26px; border-radius:9px; transition:background .15s, transform .15s; }
+  .btn:hover{ background:var(--accent-hover, #f6a085); color:var(--on-accent, #000a1a); transform:translateY(-1px); }
 </style>
-<link rel="stylesheet" href="assets/site.css"/>
+<link rel="stylesheet" href="assets/site.css?v=2026-11-24"/>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="mnav" id="mnav">
-  <div class="mnav-row">
-    <a class="mnav-brand" href="/" aria-label="Meraqi home"><img src="assets/meraqi-logo.svg" alt="Meraqi"/><span class="mnav-strap">Elegant, Simple, Sovereign and Secure</span></a>
-    <nav class="mnav-links">
-      <a href="/#how">How it works</a>
-      <a href="/#video">Video</a>
-      <a href="/#features">Features</a>
-      <a href="/#who">Who it's for</a>
-      <a href="/pricing">Pricing</a>
-      <a href="/contact">Contact</a>
-    </nav>
-    <a href="/#beta" class="mnav-cta">Join the beta</a>
-    <button class="mnav-burger" id="mnav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-drawer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  </div>
-  <div class="mnav-drawer" id="mnav-drawer">
-    <a href="/#how">How it works</a>
-    <a href="/#video">Video</a>
-    <a href="/#features">Features</a>
-    <a href="/#who">Who it's for</a>
-    <a href="/pricing">Pricing</a>
-    <a href="/contact">Contact</a>
-    <a href="/#beta" class="mnav-cta">Join the beta</a>
-  </div>
-</header>
+<header data-site-chrome></header>
 
 <main class="page" id="main">
 
   <section class="hero">
     <div class="eyebrow">Questions</div>
-    <h1>Questions we get asked</h1>
+    <h1 class="title">Questions we get asked</h1>
     <p class="lede">Everything people ask us about Meraqi, in one place. If yours is not here, <a href="/contact">ask us</a> and we will answer it and add it.</p>
     <nav class="jump" aria-label="Sections">
       <a href="#common">Common to all</a>
@@ -117,12 +96,12 @@
   </section>
 
   <section id="common">
-    <h2>Common to all</h2>
+    <h2 class="title">Common to all</h2>
     <div class="sectnote">True wherever you run Meraqi</div>
 
     <div class="faq">
       <h3>What is Meraqi?</h3>
-      <p>Meraqi (meraqi.ai) is a generative AI design platform from AiOne. You describe what you want in plain words, AI builds cinematic prompts and workflows from it, you refine them with text, voice, a reference image or a reference video (coming soon), and then submit them for generation. What comes back is editable images, video with speech or 3D graphics (coming soon), all made in any browser. It runs open-weight models with no third-party AI API, either as our online service at meraqi.ai or on your own network, up to fully air-gapped. The name comes from the Greek meraki, to do something with soul, creativity, and love.</p>
+      <p>Meraqi (meraqi.ai) is a generative AI design platform from Meraqi Corp. You describe what you want in plain words, AI builds cinematic prompts and workflows from it, you refine them with text, voice, a reference image or a reference video (coming soon), and then submit them for generation. What comes back is editable images or video with speech, all made in any browser. It runs open-weight models with no third-party AI API, either as our online service at meraqi.ai or on your own network, up to fully air-gapped. The name comes from the Greek meraki, to do something with soul, creativity, and love.</p>
     </div>
 
     <div class="faq">
@@ -132,7 +111,7 @@
 
     <div class="faq">
       <h3>What is a design?</h3>
-      <p>A design is how you make something in Meraqi. You start from a prompt, add a reference image, your voice or a reference video (coming soon), and the workflow and tools on the design surface build it with you. What a design produces is its output, one or more editable layered images, a video, or 3D graphics (coming soon). Every user has their own design library, which keeps each design with its prompts, its references and every version of its output, so nothing you make is replaced by the next attempt.</p>
+      <p>A design is how you make something in Meraqi. You start from a prompt, add a reference image, your voice or a reference video (coming soon), and the workflow and tools on the design surface build it with you. What a design produces is its output, one or more editable layered images or a video. Every user has their own design library, which keeps each design with its prompts, its references and every version of its output, so nothing you make is replaced by the next attempt.</p>
     </div>
 
     <div class="faq">
@@ -167,7 +146,7 @@
   </section>
 
   <section id="online">
-    <h2>The online service at meraqi.ai</h2>
+    <h2 class="title">The online service at meraqi.ai</h2>
     <div class="sectnote">Plans and prices on the <a href="/pricing">pricing page</a></div>
 
     <div class="faq">
@@ -187,7 +166,7 @@
   </section>
 
   <section id="regulated">
-    <h2>Regulated and classified work</h2>
+    <h2 class="title">Regulated and classified work</h2>
     <div class="sectnote">More on the <a href="/regulated-industries">regulated industries page</a></div>
 
     <div class="faq">
@@ -197,7 +176,7 @@
 
     <div class="faq">
       <h3>Is Meraqi HIPAA, FedRAMP or SOC 2 compliant?</h3>
-      <p>No certification, and we will not imply one. HIPAA has no certification for software, and AiOne LLC does not hold SOC 2 or FedRAMP authorization today. What Meraqi offers is an architecture. Deployed on your own network, your content never reaches AiOne, and the models, the designs and the audit record all stay inside a boundary you have already had assessed. As long as AiOne staff are never given access to the deployment, no business-associate relationship is created. Whether a given configuration satisfies your obligations is a determination for you and your assessor.</p>
+      <p>No certification, and we will not imply one. HIPAA has no certification for software, and Meraqi Corp does not hold SOC 2 or FedRAMP authorization today. What Meraqi offers is an architecture. Deployed on your own network, your content never reaches Meraqi Corp, and the models, the designs and the audit record all stay inside a boundary you have already had assessed. As long as Meraqi Corp staff are never given access to the deployment, no business-associate relationship is created. Whether a given configuration satisfies your obligations is a determination for you and your assessor.</p>
     </div>
 
     <div class="faq">
@@ -242,12 +221,12 @@
   </section>
 
   <section id="self-hosting">
-    <h2>Running Meraqi on your own network</h2>
+    <h2 class="title">Running Meraqi on your own network</h2>
     <div class="sectnote">More on the <a href="/self-hosted">self-hosted page</a></div>
 
     <div class="faq">
       <h3>Is Meraqi a self-hosted AI image generator?</h3>
-      <p>It does that, and more than that. Image generation is one capability alongside video and 3D graphics (coming soon), and every image stays fully editable, layer by layer. If you only want a self-hosted image generator there are simpler tools. Meraqi is for people who need the output to stay editable and to sit in a platform rather than a folder of renders.</p>
+      <p>It does that, and more than that. Image generation is one capability alongside video, and every image stays fully editable, layer by layer. If you only want a self-hosted image generator there are simpler tools. Meraqi is for people who need the output to stay editable and to sit in a platform rather than a folder of renders.</p>
     </div>
 
     <div class="faq">
@@ -283,7 +262,7 @@
 
   <section>
     <div class="cta">
-      <h2>Still stuck on something?</h2>
+      <h2 class="title">Still stuck on something?</h2>
       <p>Ask us directly. We answer questions ourselves, and the good ones end up on this page.</p>
       <a class="btn" href="/contact">Ask a question</a>
     </div>
@@ -291,20 +270,7 @@
 
 </main>
 
-<footer class="mfoot">
-  <div class="mfoot-wrap">
-    <div class="mfoot-top">
-      <div class="mfoot-brand"><a href="/" aria-label="Meraqi"><img src="assets/meraqi-logo.svg" alt="Meraqi"/></a><p>Delight your soul</p></div>
-      <div class="mfoot-col"><h2>Product</h2><a href="/#how">How it works</a><a href="/#video">Video</a><a href="/#features">Features</a><a href="/self-hosted">Self-hosted</a><a href="/regulated-industries">Regulated industries</a><a href="/pricing">Pricing</a><a href="/faq">FAQ</a><a href="/#beta">Join the beta</a></div>
-      <div class="mfoot-col"><h2>Company</h2><a href="/contact">Contact</a><a href="https://www.aionellc.com">AiOne LLC</a><a href="https://www.linkedin.com/company/meraqi-ai" target="_blank" rel="noopener">LinkedIn</a></div>
-      <div class="mfoot-col"><h2>Legal</h2><a href="/terms">Terms of Service</a><a href="/privacy">Privacy Policy</a><a href="/cookies">Cookie Policy</a></div>
-    </div>
-  </div>
-  <div class="mfoot-bottom">
-    <span>&copy; 2026 Meraqi. A product of <a href="https://www.aionellc.com">AiOne LLC</a>. Made in Seattle.</span>
-    <span><a href="https://www.linkedin.com/company/meraqi-ai" target="_blank" rel="noopener">LinkedIn</a></span>
-  </div>
-</footer>
+<footer data-site-chrome></footer>
 
 <script type="application/ld+json">
 {
@@ -317,7 +283,7 @@
     {
       "@type": "Question",
       "name": "What is Meraqi?",
-      "acceptedAnswer": {"@type":"Answer","text":"Meraqi (meraqi.ai) is a generative AI design platform from AiOne. You describe what you want in plain words, AI builds cinematic prompts and workflows from it, you refine them with text, voice, a reference image or a reference video (coming soon), and then submit them for generation. What comes back is editable images, video with speech or 3D graphics (coming soon), all made in any browser. It runs open-weight models with no third-party AI API, either as our online service at meraqi.ai or on your own network, up to fully air-gapped. The name comes from the Greek meraki, to do something with soul, creativity, and love."}
+      "acceptedAnswer": {"@type":"Answer","text":"Meraqi (meraqi.ai) is a generative AI design platform from Meraqi Corp. You describe what you want in plain words, AI builds cinematic prompts and workflows from it, you refine them with text, voice, a reference image or a reference video (coming soon), and then submit them for generation. What comes back is editable images or video with speech, all made in any browser. It runs open-weight models with no third-party AI API, either as our online service at meraqi.ai or on your own network, up to fully air-gapped. The name comes from the Greek meraki, to do something with soul, creativity, and love."}
     },
     {
       "@type": "Question",
@@ -327,7 +293,7 @@
     {
       "@type": "Question",
       "name": "What is a design?",
-      "acceptedAnswer": {"@type":"Answer","text":"A design is how you make something in Meraqi. You start from a prompt, add a reference image, your voice or a reference video (coming soon), and the workflow and tools on the design surface build it with you. What a design produces is its output, one or more editable layered images, a video, or 3D graphics (coming soon). Every user has their own design library, which keeps each design with its prompts, its references and every version of its output, so nothing you make is replaced by the next attempt."}
+      "acceptedAnswer": {"@type":"Answer","text":"A design is how you make something in Meraqi. You start from a prompt, add a reference image, your voice or a reference video (coming soon), and the workflow and tools on the design surface build it with you. What a design produces is its output, one or more editable layered images or a video. Every user has their own design library, which keeps each design with its prompts, its references and every version of its output, so nothing you make is replaced by the next attempt."}
     },
     {
       "@type": "Question",
@@ -382,7 +348,7 @@
     {
       "@type": "Question",
       "name": "Is Meraqi HIPAA, FedRAMP or SOC 2 compliant?",
-      "acceptedAnswer": {"@type":"Answer","text":"No certification, and we will not imply one. HIPAA has no certification for software, and AiOne LLC does not hold SOC 2 or FedRAMP authorization today. What Meraqi offers is an architecture. Deployed on your own network, your content never reaches AiOne, and the models, the designs and the audit record all stay inside a boundary you have already had assessed. As long as AiOne staff are never given access to the deployment, no business-associate relationship is created. Whether a given configuration satisfies your obligations is a determination for you and your assessor."}
+      "acceptedAnswer": {"@type":"Answer","text":"No certification, and we will not imply one. HIPAA has no certification for software, and Meraqi Corp does not hold SOC 2 or FedRAMP authorization today. What Meraqi offers is an architecture. Deployed on your own network, your content never reaches Meraqi Corp, and the models, the designs and the audit record all stay inside a boundary you have already had assessed. As long as Meraqi Corp staff are never given access to the deployment, no business-associate relationship is created. Whether a given configuration satisfies your obligations is a determination for you and your assessor."}
     },
     {
       "@type": "Question",
@@ -427,7 +393,7 @@
     {
       "@type": "Question",
       "name": "Is Meraqi a self-hosted AI image generator?",
-      "acceptedAnswer": {"@type":"Answer","text":"It does that, and more than that. Image generation is one capability alongside video and 3D graphics (coming soon), and every image stays fully editable, layer by layer. If you only want a self-hosted image generator there are simpler tools. Meraqi is for people who need the output to stay editable and to sit in a platform rather than a folder of renders."}
+      "acceptedAnswer": {"@type":"Answer","text":"It does that, and more than that. Image generation is one capability alongside video, and every image stays fully editable, layer by layer. If you only want a self-hosted image generator there are simpler tools. Meraqi is for people who need the output to stay editable and to sit in a platform rather than a folder of renders."}
     },
     {
       "@type": "Question",
@@ -462,6 +428,6 @@
   ]
 }
 </script>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=2026-11-24" defer></script>
 </body>
 </html>
