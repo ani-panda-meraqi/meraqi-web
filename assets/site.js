@@ -1,7 +1,25 @@
 // site.js - shared front-end behaviour loaded on every page via
 //   <script src="assets/site.js" defer></script>
-// Currently: top-nav (burger toggle, aria-expanded, close-on-link, scroll 'stuck').
+// Currently: top-nav (burger toggle, aria-expanded, close-on-link, scroll 'stuck'), and --mnav-h, the header row's real
+// height, which site.css adds 12px to for the room kept under the sticky header (scroll-padding-top; CSS alone holds a
+// default for it when scripts are off).
+// And the way into the app: every link marked data-app-path points at APP_ORIGIN + that path, and the
+// html element gets class app-open once the app is public (APP_PUBLIC), which shows Log in and Try it in place
+// of Join the beta. The box's preview server (127.0.0.1) and a Cloudflare preview address
+// (<name>.meraqi-web.pages.dev, never the bare meraqi-web.pages.dev, which serves the live site) show the public state.
+// And the Meraqi Jewels line and footer link, written by script only once JEWELS_PUBLIC is true, so the served HTML
+// carries neither; they stay hidden on every preview too.
+// And the clock in the header corner, as the app's: the device's own time and zone, "10:21 PM PST,
+// Wed, Nov 5, 2026", the long zone name on hover; filled each second, so it appears only once it is right.
+// The header and footer markup it works on is put into each page by functions/_middleware.js before the page is sent
+// (a page holds only two marker elements), so it runs on the joined page once parsed.
 // Self-guards with if(!n)return, so it is inert on any page without the nav.
 // See /ARCHITECTURE.md.
 
-(function(){var n=document.getElementById('mnav');if(!n)return;var b=document.getElementById('mnav-burger');if(b){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});}n.querySelectorAll('.mnav-drawer a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');});});window.addEventListener('scroll',function(){n.classList.toggle('stuck',window.scrollY>12);},{passive:true});})();
+(function(){var n=document.getElementById('mnav');if(!n)return;var row=n.querySelector('.mnav-row');if(row){var setH=function(){document.documentElement.style.setProperty('--mnav-h',(row.offsetHeight+1)+'px');};setH();if(window.ResizeObserver)new ResizeObserver(setH).observe(row);}var b=document.getElementById('mnav-burger');if(b){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});}n.querySelectorAll('.mnav-drawer a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');});});window.addEventListener('scroll',function(){n.classList.toggle('stuck',window.scrollY>12);},{passive:true});})();
+
+(function(){var APP_ORIGIN='https://dev.meraqi.ai',APP_PUBLIC=false,host=location.hostname;document.querySelectorAll('a[data-app-path]').forEach(function(a){a.href=APP_ORIGIN+a.getAttribute('data-app-path');});if(APP_PUBLIC||/^(127\.0\.0\.1|localhost)$/.test(host)||/^[a-z0-9-]+\.meraqi-web\.pages\.dev$/.test(host))document.documentElement.classList.add('app-open');})();
+
+(function(){var c=document.getElementById('mnav-clock');if(!c)return;var shown='';function zone(now,s){var p=new Intl.DateTimeFormat(undefined,{timeZoneName:s}).formatToParts(now).find(function(x){return x.type==='timeZoneName';});return p?p.value:'';}function tick(){var now=new Date(),t=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'}).format(now)+' '+zone(now,'short'),d=new Intl.DateTimeFormat(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'}).format(now);if(t+d===shown)return;shown=t+d;var iana=Intl.DateTimeFormat().resolvedOptions().timeZone;c.dateTime=new Date(Math.floor(now.getTime()/60000)*60000).toISOString();c.title=zone(now,'long')+(iana&&iana!=='Etc/Unknown'?' ('+iana+')':'');c.firstChild.textContent=t;c.lastChild.textContent=', '+d;c.hidden=false;}tick();setInterval(tick,1000);})();
+
+(function(){var JEWELS_PUBLIC=false,JEWELS_URL='https://jewels.meraqi.ai';if(!JEWELS_PUBLIC)return;function link(){var a=document.createElement('a');a.href=JEWELS_URL;a.setAttribute('data-part','jewels');a.textContent='Meraqi Jewels';return a;}document.querySelectorAll('.mfoot-col').forEach(function(col){var h=col.querySelector('h2');if(h&&h.textContent==='Product')col.appendChild(link());});var studios=document.getElementById('studios');if(studios){var p=document.createElement('p');p.className='jewels-line';p.setAttribute('data-part','jewels');p.appendChild(document.createTextNode('For jewelers, '));var a=link();p.appendChild(a);a.removeAttribute('data-part');studios.appendChild(p);}})();
