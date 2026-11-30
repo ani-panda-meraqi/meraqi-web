@@ -1,6 +1,6 @@
-// beta-form.js - the beta sign-up form, on every page that has one (form[data-beta]).
+// beta-form.js - the beta sign-up form, on the page that has one (form[data-beta]): the home page's coral band.
 //   <script src="assets/beta-form.js" defer></script>
-// data-beta names the page (home, pricing, comparison). It is sent to /api/waitlist as
+// data-beta names the page (home). It is sent to /api/waitlist as
 // source, and the function stores it only if it is on its fixed list, so each row
 // records which page the sign-up came from. The page confirms only when the function
 // says the row was read back from the table (saved === true).

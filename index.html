@@ -3,222 +3,229 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>AI design platform with fully editable layers - Meraqi</title>
+<title>AI design studios for images, video and songs - Meraqi</title>
 <link rel="canonical" href="https://meraqi.ai/"/>
-<meta name="description" content="AI design platform turning plain language into fully editable, multi-layer images, plus video with speech. Meraqi-hosted open-weight models, no third-party API."/>
+<meta name="description" content="AI design platform with five studios for images, greeting cards, short videos, animation and songs. Meraqi-hosted open-weight models, no third-party API."/>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"/>
 <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png"/>
 <link rel="apple-touch-icon" href="assets/favicon.png"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Meraqi"/>
 <meta property="og:url" content="https://meraqi.ai/"/>
-<meta property="og:title" content="AI design platform with fully editable layers - Meraqi"/>
-<meta property="og:description" content="Meraqi-hosted open-weight models, no third-party API. Fully editable, multi-layer images, plus video with speech. Nothing you make ever trains a model."/>
-<meta property="og:image" content="https://meraqi.ai/assets/og-2026-09-24.png"/>
+<meta property="og:title" content="AI design studios for images, video and songs - Meraqi"/>
+<meta property="og:description" content="AI design platform with five studios for images, greeting cards, short videos, animation and songs."/>
+<meta property="og:image" content="https://meraqi.ai/assets/og-2026-11-26.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Meraqi. Soulful design. Securely yours. Generative AI for creators, media teams and regulated enterprises."/>
+<meta property="og:image:alt" content="Meraqi. Soulful design. Truly yours. Five AI studios for images, greeting cards, video, animation and songs."/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="AI design platform with fully editable layers - Meraqi"/>
-<meta name="twitter:description" content="Meraqi-hosted open-weight models, no third-party API. Fully editable, multi-layer images, plus video with speech. Nothing you make ever trains a model."/>
-<meta name="twitter:image" content="https://meraqi.ai/assets/og-2026-09-24.png"/>
-<meta name="twitter:image:alt" content="Meraqi. Soulful design. Securely yours. Generative AI for creators, media teams and regulated enterprises."/>
+<meta name="twitter:title" content="AI design studios for images, video and songs - Meraqi"/>
+<meta name="twitter:description" content="AI design platform with five studios for images, greeting cards, short videos, animation and songs."/>
+<meta name="twitter:image" content="https://meraqi.ai/assets/og-2026-11-26.png"/>
+<meta name="twitter:image:alt" content="Meraqi. Soulful design. Truly yours. Five AI studios for images, greeting cards, video, animation and songs."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="assets/tokens.css"/>
-<link rel="stylesheet" href="assets/beta-form.css"/>
+<link rel="stylesheet" href="assets/tokens.css?v=2026-11-24"/>
+<link rel="stylesheet" href="assets/beta-form.css?v=2026-11-24"/>
 <style>
-  
-
   *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
   html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:var(--fbody); font-size:17px; line-height:1.65; font-weight:400;
-    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden;
-  }
-  a{ color:inherit; text-decoration:none; }
-  /* links inside running copy must look like links (nav, footer and buttons style their own) */
-  p a{ text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--accent); }
-  p a:hover{ color:var(--accent-ink); }
+  body{ background:var(--bg); color:var(--ink); font-family:var(--fbody); font-size:17px; line-height:1.6; font-weight:400;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden; }
+  a{ color:inherit; }
+  a:hover{ color:var(--accent-ink); }
   button,input{ font-family:inherit; }
   ::selection{ background:var(--accent); color:var(--cream-pure); }
-  img{ max-width:100%; display:block; }
+  img,video{ max-width:100%; display:block; }
 
-  .wrap{ max-width:var(--wrap); margin:0 auto; padding-inline:32px; }
-  .eyebrow{ font-family:var(--fmono); font-size:12px; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent); }
+  /* hero: the headline and the arc of studio tiles (assets/home.js moves them) */
+  .hero{ padding:48px 0 40px; text-align:center; overflow:hidden; }
+  /* the headline is a sentence: 28 px on a phone to 56 px from 1436 px, its tracking step by its size */
+  .hero h1{ margin:0 auto; padding:0 24px; max-width:1100px; font-size:clamp(28px,3.9vw,56px); --title-track:var(--title-track-s); --title-accent-track:var(--title-accent-track-s); }
+  @media(min-width:821px){ .hero h1{ --title-track:var(--title-track-m); } }
+  @media(min-width:1231px){ .hero h1{ --title-track:var(--title-track-l); --title-accent-track:var(--title-accent-track-l); } }
+  .arc{ --tw:331px; --th:334px; position:relative; margin-top:12px; height:calc(var(--th) * 1.24); perspective:1200px; perspective-origin:50% 50%; }
+  .tile{ position:absolute; left:50%; top:calc(var(--th) * 0.12); width:var(--tw); height:var(--th); margin-left:calc(var(--tw) / -2); border-radius:28px; overflow:hidden; will-change:transform, opacity; }
+  .slot{ position:absolute; inset:0; opacity:0; transition:opacity 900ms ease; }
+  .slot.on{ opacity:1; }
+  .slot img,.slot video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(0.96); }
+  .slot img{ object-position:50% 0; }
+  .tile.card .slot img{ inset:auto; top:7%; left:50%; height:62%; width:auto; max-width:none; transform:translateX(-50%); border-radius:3px; box-shadow:0 14px 30px color-mix(in srgb, var(--bg) 35%, transparent); }
+  .tile-draw{ position:absolute; inset:0 0 34%; display:flex; align-items:center; justify-content:center; }
+  /* the studio's name across the tile, large, as the brand marks sit on Bending Spoons' tiles */
+  .tile-label{ position:absolute; left:0; right:0; bottom:0; z-index:2; display:flex; justify-content:center; padding:38% 16px 9%; text-align:center; background:linear-gradient(to top,rgba(0,10,26,0.62),rgba(0,10,26,0)); }
+  .tile-name{ font-family:var(--fdisplay); font-style:italic; font-weight:700; font-size:calc(var(--tw) * 0.13); line-height:0.95; letter-spacing:-0.01em; color:#fff; text-shadow:0 2px 24px rgba(0,10,26,0.45); }
+  .tile.on-colour .tile-label{ background:none; }
+  .tile.on-colour .tile-name{ color:var(--on-accent); text-shadow:none; }
+  .tile-open{ position:absolute; inset:0; z-index:3; width:100%; height:100%; border:0; border-radius:26px; background:transparent; cursor:pointer; }
+  .made{ margin:20px auto 0; padding:0 24px; font-size:17px; line-height:1.4; color:var(--ink); }
+  .pause{ display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:12px; padding:0 18px; border-radius:999px; border:1px solid color-mix(in srgb, var(--ink) 25%, transparent); background:transparent; color:var(--ink); font:500 14px var(--fbody); cursor:pointer; }
+  .pause[hidden]{ display:none; }
+  .pause[aria-pressed="true"]{ background:color-mix(in srgb, var(--ink) 16%, transparent); border-color:color-mix(in srgb, var(--ink) 70%, transparent); }
 
-  /* embedded brand logo (real asset, unaltered) */
+  /* the sample viewer */
+  .viewer{ margin:auto; padding:0; border:0; background:transparent; color:var(--ink); width:min(1100px,calc(100% - 48px)); max-width:none; max-height:calc(100% - 48px); overflow:visible; }
+  .viewer::backdrop{ background:rgba(0,10,26,0.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+  .viewer-in{ display:flex; flex-direction:column; align-items:center; gap:16px; }
+  .viewer-top{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .viewer-name{ font-family:var(--fdisplay); font-style:italic; font-weight:700; font-size:28px; color:var(--accent-ink); }
+  .viewer-count{ font-family:var(--fmono); font-size:13px; color:var(--ink); }
+  .round{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:999px; border:1px solid color-mix(in srgb, var(--ink) 35%, transparent); background:transparent; color:#fff; cursor:pointer; }
+  .viewer-media img,.viewer-media video{ max-width:100%; max-height:calc(100vh - 240px); border-radius:16px; box-shadow:0 30px 80px rgba(0,0,0,0.5); background:#000; }
+  .viewer-alt{ max-width:720px; text-align:center; font-size:15px; line-height:1.5; color:var(--ink); }
+  .viewer-steps{ display:flex; gap:12px; }
 
-  /* nav - solid base so the logo sits flush */
+  /* the name: the word large on the left, what it means on the right (assets/home.js lights the .lit lines) */
+  .meaning{ max-width:1180px; margin:0 auto; padding:clamp(56px, 6vw, 96px) 24px; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(40px, 6vw, 96px); align-items:center; }
+  .m-word{ font-size:clamp(80px, 10vw, 148px); --title-track:var(--title-track-xl); }
+  .m-greek{ margin-top:0.12em; font-family:var(--fdisplay); font-style:italic; font-weight:400; font-size:clamp(34px, 4.1vw, 60px); line-height:1; color:var(--accent-ink); }
+  .m-label{ margin-bottom:20px; font-family:var(--fmono); font-size:12px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent-ink); }
+  .m-say{ font-family:var(--fdisplay); font-weight:500; font-optical-sizing:none; font-size:clamp(26px, 2.6vw, 36px); line-height:1.32; color:#fff; }
+  .m-say em{ font-style:italic; color:var(--accent-ink); }
+  .m-more{ max-width:30em; margin-top:24px; font-size:16px; line-height:1.85; color:var(--ink); }
+  @media(max-width:860px){ .meaning{ grid-template-columns:minmax(0,1fr); gap:32px; } }
 
-  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; font-family:var(--fbody); font-size:14.5px; font-weight:600; padding:11px 20px; border-radius:9px; border:1px solid transparent; cursor:pointer; transition:transform .15s, background .15s, box-shadow .15s, border-color .15s; white-space:nowrap; }
-  .btn-primary{ background:var(--accent); color:var(--on-accent, #001533); }
-  .btn-primary:hover{ background:var(--accent-hover, #f6a085); transform:translateY(-1px); box-shadow:0 8px 26px rgba(238,90,52,0.28); }
+  /* section titles: the size of each and the tracking step it is at, by the window (the title look is in site.css) */
+  .sec-title{ margin:0 0 48px; text-align:center; }
+  .t-sec{ font-size:clamp(44px,5.4vw,76px); --title-track:var(--title-track-m); --title-accent-track:var(--title-accent-track-s); }
+  @media(min-width:889px){ .t-sec{ --title-track:var(--title-track-l); --title-accent-track:var(--title-accent-track-l); } }
+  @media(min-width:1186px){ .t-sec{ --title-track:var(--title-track-xl); } }
+  .story-title{ margin:0 0 40px; }
+  .t-story{ font-size:clamp(40px,4.6vw,64px); --title-track:var(--title-track-m); --title-accent-track:var(--title-accent-track-s); }
+  @media(min-width:1044px){ .t-story{ --title-track:var(--title-track-l); --title-accent-track:var(--title-accent-track-l); } }
+  @media(min-width:1392px){ .t-story{ --title-track:var(--title-track-xl); } }
+  .band-title{ margin:0; }
+  .t-band{ font-size:clamp(40px,5vw,72px); --title-track:var(--title-track-m); --title-accent-track:var(--title-accent-track-s); }
+  @media(min-width:960px){ .t-band{ --title-track:var(--title-track-l); --title-accent-track:var(--title-accent-track-l); } }
+  @media(min-width:1280px){ .t-band{ --title-track:var(--title-track-xl); } }
+  .built-title{ margin:0; font-size:30px; }
 
-  /* hero */
-  .hero{ position:relative; padding-top:92px; padding-bottom:104px; overflow:hidden; }
-  .hero-glow{ position:absolute; z-index:0; width:760px; height:760px; border-radius:50%; top:-260px; right:-200px; pointer-events:none; background:radial-gradient(circle, rgba(238,90,52,0.16) 0%, transparent 62%); filter:blur(40px); }
-  .hero-grid{ position:relative; z-index:1; display:grid; grid-template-columns:1.04fr 0.96fr; gap:64px; align-items:start; }
-  .pill{ display:inline-flex; align-items:center; gap:9px; font-family:var(--fmono); font-size:11.5px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent); background:rgba(238,90,52,0.09); border:1px solid rgba(238,90,52,0.28); padding:7px 14px; border-radius:100px; margin-bottom:30px; }
-  .pill .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent); animation:pulse 2.4s ease-in-out infinite; }
-  @keyframes pulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(238,90,52,0.45);} 50%{ box-shadow:0 0 0 6px rgba(238,90,52,0);} }
-
-  h1.hero-h{ font-family:var(--fdisplay); font-optical-sizing:auto; font-weight:600; font-size:clamp(46px,6.2vw,86px); line-height:1.0; letter-spacing:-0.015em; color:var(--cream-pure); margin-bottom:26px; text-wrap:balance; }
-  h1.hero-h em{ font-style:italic; font-weight:500; color:var(--accent-ink); }
-  .hero-sub{ font-size:19.5px; line-height:1.55; color:var(--muted); max-width:40ch; margin-bottom:14px; }
-  .hero-support{ font-size:15px; color:var(--muted-dim); max-width:50ch; margin-bottom:34px; }
-.nw{ white-space:nowrap; }
-
-
-  .trust{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:40px; padding-top:26px; border-top:1px solid var(--line); font-family:var(--fmono); font-size:12px; letter-spacing:0.04em; color:var(--muted-dim); }
-  .trust b{ color:var(--muted); font-weight:500; }
-  .trust .sep{ color:var(--accent); }
-
-  /* hero signature: a real design, shown as editable layers */
-  .stage{ position:relative; }
-  .stage-frame{ position:relative; background:var(--bg-soft); border:1px solid var(--line-strong); border-radius:18px; padding:20px; box-shadow:0 30px 80px rgba(0,0,0,0.5); }
-  .stage-bar{ display:flex; align-items:center; gap:7px; margin-bottom:16px; }
-  .stage-bar i{ width:10px; height:10px; border-radius:50%; background:var(--line-strong); }
-  .stage-bar span{ margin-left:10px; font-family:var(--fmono); font-size:11px; color:var(--muted-dim); letter-spacing:0.04em; }
-  .stage-body{ display:grid; grid-template-columns:1fr; gap:14px; }
-
-  .spec-note{ margin-top:14px; font-family:var(--fmono); font-size:11px; color:var(--muted-dim); }
-
-  /* ways-to-create lanes (hero stage) */
-  .flows{ display:flex; flex-direction:column; gap:16px; }
-  .flow-group{ display:flex; flex-direction:column; gap:7px; }
-  .flow-glabel{ display:flex; align-items:center; gap:9px; font-family:var(--fmono); font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted-dim); }
-  .flow-glabel::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--muted-dim); flex:none; }
-  .flow-glabel::after{ content:""; flex:1; height:1px; background:var(--line); }
-  .flow-glabel.live::before{ background:var(--accent); box-shadow:0 0 0 3px rgba(238,90,52,0.15); }
-  .flow-glabel.soon::before{ background:var(--muted-dim); }
-  .flow{ display:flex; flex-wrap:wrap; align-items:center; gap:7px; background:var(--card); border:1px solid var(--line); border-radius:9px; padding:10px 12px; }
-  .flow.live{ border-color:rgba(238,90,52,0.28); }
-  .flow.soon-row{ opacity:0.6; }
-  .flow .fi,.flow .fo,.flow .fa{ font-family:var(--fmono); font-size:11.5px; letter-spacing:0.03em; padding:5px 9px; border-radius:7px; white-space:nowrap; }
-  .flow .fi{ color:var(--muted); border:1px solid var(--line-strong); background:rgba(238,241,236,0.04); }
-  .flow .fa{ color:var(--muted-dim); border:1px dashed var(--line-strong); background:transparent; }
-  .flow .fo{ color:var(--cream-pure); background:rgba(238,90,52,0.16); border:1px solid rgba(238,90,52,0.4); }
-  .flow .arr{ color:var(--accent); font-size:13px; }
-  .flow .plus{ color:var(--accent); font-family:var(--fmono); font-size:13px; font-weight:600; }
-
-  /* generic section */
-  .sec{ padding-block:clamp(80px,11vw,128px); }
-  .band{ background:var(--bg-soft); }
-  .sec-head{ max-width:60ch; margin-bottom:56px; }
-  .sec-head .eyebrow{ display:block; margin-bottom:18px; }
-  h2.sec-t{ font-family:var(--fdisplay); font-optical-sizing:auto; font-weight:600; font-size:clamp(32px,4.3vw,52px); line-height:1.04; letter-spacing:-0.015em; color:var(--cream-pure); text-wrap:balance; }
-  h2.sec-t em{ font-style:italic; color:var(--accent-ink); font-weight:500; }
-  .sec-sub{ font-size:18px; color:var(--muted); margin-top:18px; }
-  /* a sub heading that spans the page sits outside the 60ch head, in .sec-intro */
-  .sec-head.flush{ margin-bottom:0; }
-  .sec-intro{ margin-bottom:56px; }
-
-  /* meraki definition */
-  .meraki .wrap{ padding-block:clamp(64px,9vw,104px); }
-  .meraki-row{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center; }
-  .meraki .word{ font-family:var(--fdisplay); font-weight:500; font-size:clamp(54px,8vw,104px); line-height:0.95; color:var(--cream-pure); letter-spacing:-0.02em; }
-  .meraki .word .gk{ display:block; font-style:italic; font-size:0.4em; color:var(--accent-ink); font-weight:500; letter-spacing:0; margin-top:6px; }
-  .meraki .pos{ font-family:var(--fmono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted-dim); margin-bottom:16px; }
-  .meraki .def{ font-family:var(--fdisplay); font-weight:400; font-size:clamp(22px,2.6vw,30px); line-height:1.3; color:var(--ink); margin-bottom:18px; }
-  .meraki .def em{ color:var(--accent-ink); font-style:italic; }
-  .meraki p.body{ font-size:16.5px; color:var(--muted); max-width:48ch; }
-
-  /* founder story */
-  .story-body{ max-width:62ch; }
-  .story-body p{ font-size:18px; line-height:1.62; color:var(--ink); margin-bottom:18px; }
-  .story-body p.lead{ font-family:var(--fdisplay); font-weight:400; font-size:clamp(22px,2.6vw,30px); line-height:1.34; color:var(--cream-pure); }
-  .story-body .sig{ font-family:var(--fmono); font-size:13px; letter-spacing:0.06em; color:var(--accent-ink); margin-top:24px; margin-bottom:0; }
-
-  /* steps */
-  .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:36px; }
-  .step .num{ font-family:var(--fmono); font-size:13px; color:var(--accent); letter-spacing:0.1em; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid var(--line); }
-  .step h3{ font-family:var(--fdisplay); font-weight:600; font-size:21px; line-height:1.15; margin-bottom:11px; color:var(--cream-pure); }
-  .step p{ font-size:14.5px; color:var(--muted); line-height:1.6; }
-  .step p code{ font-family:var(--fmono); font-size:0.86em; color:var(--accent-ink); }
-
-  /* features */
-  .fgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
-  .fcard{ background:var(--bg); padding:34px 30px; transition:background .2s; }
-  .fcard:hover{ background:#021a3a; }
-  .ficon{ width:34px; height:34px; color:var(--accent); margin-bottom:22px; }
-  .fcard h3{ font-family:var(--fdisplay); font-weight:600; font-size:20px; line-height:1.15; margin-bottom:11px; color:var(--cream-pure); }
-  .fcard p{ font-size:15px; color:var(--muted); line-height:1.62; }
-  .fcard{ position:relative; }
-  .fcard .ftag{ position:absolute; top:36px; right:28px; font-family:var(--fmono); font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line-strong); border-radius:999px; padding:3px 9px; }
-
-  /* audience */
-  .who{ border-top:1px solid var(--line); }
-  .wgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
-  .wcard{ border:1px solid var(--line); border-radius:14px; padding:30px 28px; background:var(--bg-soft); transition:transform .2s, border-color .2s; }
-  .wcard:hover{ transform:translateY(-3px); border-color:var(--line-strong); }
-  .wcard .k{ font-family:var(--fmono); font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); margin-bottom:16px; }
-  .wcard h3{ font-family:var(--fdisplay); font-weight:600; font-size:23px; margin-bottom:12px; color:var(--cream-pure); }
-  .wcard p{ font-size:15px; color:var(--muted); line-height:1.62; }
-  .wcard.wide{ margin-top:24px; border-color:rgba(238,90,52,0.32); background:linear-gradient(150deg, rgba(238,90,52,0.09) 0%, var(--bg-soft) 55%); }
-  .wcard.wide:hover{ transform:none; border-color:rgba(238,90,52,0.5); }
-  .seg-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
-  .seg-chips span{ font-family:var(--fmono); font-size:11.5px; letter-spacing:0.04em; color:var(--ink); background:rgba(238,90,52,0.10); border:1px solid rgba(238,90,52,0.26); padding:6px 12px; border-radius:100px; }
-  .wcard .dim-note{ margin-top:14px; font-size:13.5px; color:var(--muted-dim); }
-
-  /* final cta */
-  .final{ background:linear-gradient(150deg, var(--accent) 0%, #e6522d 100%); color:var(--cream-pure); text-align:center; }
-  .final .wrap{ padding-block:clamp(80px,11vw,124px); }
-  .final h2{ font-family:var(--fdisplay); font-weight:600; font-size:clamp(34px,5vw,58px); line-height:1.02; letter-spacing:-0.018em; margin-bottom:20px; text-wrap:balance; }
-  .final h2 em{ font-style:italic; color:#3a140a; }
-  .final p{ font-size:17.5px; color:#2d0f08; max-width:46ch; margin:0 auto 40px; }
-  .final .capture{ margin:0 auto; background:rgba(0,21,51,0.40); border-color:rgba(0,21,51,0.5); }
-  .final .capture input{ color:var(--cream-pure); }
-  .final .capture input::placeholder{ color:rgba(247,248,244,0.8); }
-  .final .capture .btn-primary{ background:var(--bg); color:var(--accent-ink); }
-  .final .capture .btn-primary:hover{ background:#000d22; box-shadow:none; }
-  .final .capture-note{ color:#2d0f08; }
-  .final p a{ text-decoration-color:currentColor; }
-  .final p a:hover{ color:inherit; }
-  .final .capture-status{ margin:0 auto; text-align:left; background:rgba(0,21,51,0.40); border-color:rgba(0,21,51,0.5); color:var(--cream-pure); }
-  .final .capture-status.err{ margin:10px auto 0; text-align:center; background:transparent; color:#2d0f08; }
-  /* On the coral band the site's peach focus ring is too close to the
-     background, and the field's coral focus border disappears into it.
-     Both go navy, which is 5.3:1 on coral. Inside the sign-up box the
-     surface is dark instead, so the ring stays peach there, 3.5:1, and
-     navy would be 2.5:1. */
-  .final :focus-visible{ outline-color:#001533; }
-  .final .capture :focus-visible{ outline-color:#f6a085; }
-  .final .capture:focus-within{ border-color:#001533; box-shadow:0 0 0 4px rgba(0,21,51,0.28); }
-
-  /* footer */
-  footer{ background:var(--bg); border-top:1px solid var(--line); padding-block:60px 30px; }
-
-  /* reveal */
-  .rv{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
-  .rv.in{ opacity:1; transform:none; }
-
-  /* responsive */
-  @media (max-width:1000px){
-    .hero-grid{ grid-template-columns:1fr; gap:48px; }
-    .stage{ max-width:520px; }
-    .meraki-row{ grid-template-columns:1fr; gap:28px; }
-    .steps{ grid-template-columns:1fr 1fr; gap:32px; }
-    .fgrid{ grid-template-columns:1fr 1fr; }
-    .wgrid{ grid-template-columns:1fr; }
+  /* the studio cards: the layout here, everything on them comes from the studio's card file (assets/home.js) */
+  .sc-label{ margin:0 0 20px; font-family:var(--fmono); font-size:13px; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-ink); }
+  .pop-grid{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:24px; }
+  .pop-grid > .w{ grid-column:span 3; }
+  .pop-grid > .n{ grid-column:span 2; }
+  @media(max-width:960px){ .pop-grid{ grid-template-columns:minmax(0,1fr); } .pop-grid > .w,.pop-grid > .n{ grid-column:auto; } }
+  .sc{ background:var(--sc); border-radius:32px; overflow:hidden; display:flex; flex-direction:column; color:var(--on-accent); min-height:660px; }
+  .sc [hidden]{ display:none !important; }
+  .sc-top{ padding:32px 32px 24px; display:flex; flex-direction:column; gap:14px; }
+  .sc-row{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+  .sc-name{ margin:0; min-width:0; font-family:var(--fdisplay); font-style:italic; font-weight:700; font-size:38px; line-height:1; padding-top:calc((44px - 1em) / 2); color:var(--on-accent); }
+  /* Side by side, all five names share one size: the largest, up to 38 px, at which the longest, Animation Studio,
+     fits on one line beside Try it in the narrowest card (two columns wide). The narrowest card is (grid - 48px) / 3
+     wide and has that less 172px of room for the name (64px padding, a 12px gap, 96px for Try it or the join link);
+     the longest name needs about 8.6px of room for each px of size. It is worked from the grid's width, so every
+     card gets the same size. */
+  @media(min-width:961px){
+    .pop-grid{ container-type:inline-size; }
+    .sc-name{ font-size:clamp(24px, calc((100cqw - 564px) / 25.8), 38px); }
   }
-  @media (max-width:560px){
-    body{ font-size:16px; }
-    .wrap{ padding-inline:22px; }
-    .hero{ padding-top:58px; padding-bottom:72px; }
-    .steps{ grid-template-columns:1fr; }
-    .fgrid{ grid-template-columns:1fr; }
-    .stage-body{ grid-template-columns:1fr; }
+  .sc-try{ flex:0 0 auto; align-items:center; gap:6px; min-height:44px; padding:0 18px; border-radius:999px; background:var(--on-accent); color:var(--ink); font-size:14px; font-weight:600; text-decoration:none; }
+  .sc-try:hover{ color:var(--ink); }
+  .sc-join{ flex:0 0 auto; width:96px; min-height:44px; display:inline-flex; align-items:center; justify-content:flex-end; text-align:right; color:var(--on-accent); font-size:13.5px; font-weight:600; line-height:1.25; text-decoration:underline; text-underline-offset:3px; }
+  .sc-join:hover{ color:var(--on-accent); text-decoration-thickness:2px; }
+  .sc-head{ margin:0; font-size:26px; }
+  .sc-facts{ margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:15px; line-height:1.4; color:var(--on-accent); }
+  .sc-frame{ position:relative; margin:auto 28px 0; height:380px; border-radius:22px 22px 0 0; overflow:hidden; background:#0a223e; container-type:inline-size; box-shadow:0 -2px 0 color-mix(in srgb, var(--bg) 6%, transparent), 0 30px 60px color-mix(in srgb, var(--bg) 25%, transparent); }
+  .sc-pic{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .sc-open{ position:absolute; inset:0; z-index:4; width:100%; height:100%; border:0; background:transparent; cursor:pointer; }
+  .sc-hear{ position:absolute; top:14px; right:14px; z-index:5; display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:0; border-radius:999px; background:var(--sc); color:var(--on-accent); font:600 14px var(--fbody); cursor:pointer; }
+  .sc-draw{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+  .sc-draw svg{ stroke:var(--sc); }
+  /* Image Studio: the text layer over the picture and the Layers panel */
+  .sc-text{ position:absolute; left:32px; top:40px; max-width:calc(100% - 264px); padding:6px 14px; border:1.5px dashed #ffffff; font-family:var(--fdisplay); font-style:italic; font-weight:500; font-size:44px; line-height:1.1; color:#ffffff; text-shadow:0 2px 18px rgba(0,0,0,0.45); overflow-wrap:anywhere; }
+  .sc-text i{ position:absolute; width:8px; height:8px; background:#ffffff; border-radius:2px; }
+  .sc-text i:first-child{ left:-5px; top:-5px; }
+  .sc-text i:last-child{ right:-5px; bottom:-5px; }
+  .sc-layers{ position:absolute; right:16px; top:16px; width:200px; padding:10px; border-radius:14px; background:rgba(247,248,244,0.95); box-shadow:0 16px 40px rgba(0,0,0,0.3); color:var(--on-accent); font-size:13px; }
+  .sc-layers-h{ padding:2px 6px 8px; font-family:var(--fmono); font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#4a5d73; }
+  .sc-layer{ display:flex; align-items:center; gap:8px; padding:7px 6px; border-radius:8px; }
+  .sc-layer.on{ background:rgba(246,160,133,0.45); }
+  .sc-layer-t{ font-family:var(--fdisplay); font-style:italic; font-weight:700; }
+  .sc-layer-sw{ width:14px; height:14px; border-radius:3px; background:#c9a23a; }
+  .sc-layer-th{ width:22px; height:16px; object-fit:cover; border-radius:3px; display:block; }
+  @container (max-width:480px){
+    .sc-text{ left:20px; top:24px; max-width:calc(100% - 40px); font-size:30px; }
+    .sc-layers{ top:auto; bottom:12px; right:12px; }
   }
-  @media (prefers-reduced-motion:reduce){
-    *{ animation:none !important; transition:none !important; }
-    .rv{ opacity:1; transform:none; }
+  /* Design Studio: the toolbar and the two cards */
+  .sc-toolbar{ position:absolute; left:0; right:0; top:0; z-index:2; height:54px; padding:0 14px; display:flex; flex-wrap:nowrap; align-items:center; gap:8px; overflow:hidden; background:var(--cream-pure); border-bottom:1px solid color-mix(in srgb, var(--bg) 10%, transparent); }
+  .sc-chip{ flex:0 1 auto; min-width:0; display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 12px; border-radius:8px; background:color-mix(in srgb, var(--bg) 6%, transparent); font-size:13px; color:var(--on-accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sc-chip.dots{ flex:0 0 auto; }
+  .sc-chip.dots i{ width:14px; height:14px; border-radius:99px; }
+  .sc-chip.dots i:nth-child(1){ background:#c9a23a; }
+  .sc-chip.dots i:nth-child(2){ background:#9b1c1c; }
+  .sc-chip.dots i:nth-child(3){ background:#f3ede0; border:1px solid color-mix(in srgb, var(--bg) 20%, transparent); }
+  .sc-chip.size{ margin-left:auto; font-family:var(--fmono); font-size:10px; letter-spacing:0.12em; text-transform:uppercase; }
+  .sc-card-a,.sc-card-b{ position:absolute; z-index:5; left:50%; padding:0; border:0; background:transparent; border-radius:3px; display:block; max-width:none; cursor:pointer; }
+  .sc-card-a img,.sc-card-b img{ display:block; width:100%; height:auto; border-radius:3px; }
+  .sc-card-a{ top:92px; width:190px; transform:translateX(-112%) rotate(-7deg); box-shadow:0 18px 36px rgba(0,0,0,0.4); opacity:0.9; }
+  .sc-card-b{ top:78px; width:230px; transform:translateX(-30%) rotate(3deg); box-shadow:0 24px 48px rgba(0,0,0,0.5); }
+  /* Reels Studio: the shape switch and the player bar */
+  .sc-shape{ position:absolute; right:14px; top:14px; display:flex; gap:4px; padding:4px; border-radius:10px; background:rgba(0,10,26,0.6); font-family:var(--fmono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; }
+  .sc-shape span{ padding:5px 8px; border-radius:7px; color:var(--ink); }
+  .sc-shape span.on{ background:var(--sc); color:var(--on-accent); }
+  .sc-bar{ position:absolute; left:0; right:0; bottom:0; padding:40px 16px 16px; display:flex; align-items:center; gap:12px; background:linear-gradient(to top, rgba(0,10,26,0.8), rgba(0,10,26,0)); color:#ffffff; }
+  .sc-track{ flex:1; height:4px; border-radius:4px; background:rgba(255,255,255,0.3); }
+  .sc-track i{ display:block; width:0; height:100%; border-radius:4px; background:var(--sc); }
+  .sc-time{ font-family:var(--fmono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:#ffffff; }
+  /* Music Studio: the song title and the waveform */
+  .sc-over{ position:absolute; left:0; right:0; bottom:0; padding:60px 18px 18px; display:flex; flex-direction:column; gap:12px; background:linear-gradient(to top, rgba(0,10,26,0.85), rgba(0,10,26,0)); color:#ffffff; }
+  .sc-song{ font-family:var(--fdisplay); font-style:italic; font-weight:500; font-size:26px; }
+  .sc-wave{ height:44px; display:flex; align-items:flex-end; gap:3px; }
+  .sc-wave i{ flex:1; border-radius:2px; background:var(--sc); }
+  .sc-wave i.rest{ background:rgba(255,255,255,0.45); }
+  @media(max-width:520px){
+    .sc-top{ padding:28px 24px 20px; }
+    .sc-name{ font-size:32px; }
+    .sc-toolbar{ padding:0 10px; gap:6px; }
+    .sc-chip{ padding:0 8px; font-size:12px; }
+    .sc-chip.dots i{ width:12px; height:12px; }
+    .sc-chip.size{ display:none; }
   }
+  .try-prompt{ margin:40px 0 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px 24px; text-align:center; }
+  .try-prompt p{ margin:0; font-size:18px; line-height:1.5; color:var(--ink); }
+  .btn-join{ display:inline-flex; align-items:center; min-height:44px; padding:0 22px; border-radius:9px; background:var(--accent); color:var(--on-accent); font-size:15px; font-weight:600; text-decoration:none; transition:background .15s; }
+  .btn-join:hover{ background:var(--accent-ink); color:var(--on-accent); }
+  .jewels-line{ margin:16px 0 0; text-align:center; font-size:17px; line-height:1.5; color:var(--ink); }
+  .jewels-line a{ color:var(--accent-ink); text-underline-offset:3px; }
+
+  /* the coral band reuses beta-form.js; its confirmation sits on coral */
+  .band-status{ max-width:480px; padding:0; border:0; background:transparent; color:var(--on-accent); font-size:17px; }
+  .band-status.err{ color:var(--on-accent); font-weight:600; }
+  .band-status:empty{ display:none; }
+  .band-form:focus-within{ border-color:var(--bg) !important; }
+  .band-form[hidden]{ display:none !important; }
+  #beta :focus-visible{ outline-color:var(--bg); }
+  /* keyboard focus: inside a card the ring takes the card's ink; a control that fills a clipped frame draws it inside */
+  .sc :focus-visible{ outline-color:var(--on-accent); }
+  .sc-open:focus-visible,.tile-open:focus-visible{ outline:3px solid transparent; outline-offset:-6px; }
+  .sc-open:focus-visible::after,.tile-open:focus-visible::after{ content:""; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 3px var(--bg-lift), inset 0 0 0 6px var(--title); pointer-events:none; }
+  /* the Design card's pictures are turned a little: their ring is a white border 3 px clear of the picture, on the navy,
+     and turns with it */
+  .sc-card-a:focus-visible,.sc-card-b:focus-visible{ z-index:6; outline:3px solid transparent; outline-offset:6px; }
+  .sc-card-a:focus-visible::after,.sc-card-b:focus-visible::after{ content:""; position:absolute; inset:-6px; border:3px solid var(--title); border-radius:6px; pointer-events:none; }
+  .sc-hear:focus-visible{ outline-color:var(--title); }
+  #beta input::placeholder{ color:var(--ink); opacity:1; }
+
+  /* section spacing: the gap under a section is halved on a phone */
+  main{ --gap:clamp(64px, 8vw, 120px); }
+  #what,#story,#studios{ margin:0 auto; padding:0 24px var(--gap); }
+  #what,#story{ max-width:820px; }
+  #studios{ max-width:1280px; }
+  #built{ background:var(--bg); padding:0 24px var(--gap); }
+  /* the four cards' sentences start on one line: the cards share their rows */
+  .built-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); column-gap:20px; row-gap:14px; }
+  .built-card{ display:grid; grid-template-rows:subgrid; grid-row:span 3; row-gap:14px; justify-items:center; text-align:center; padding:36px 28px 32px; margin-bottom:6px; background:var(--bg-lift); border-radius:24px; border:1px solid color-mix(in srgb, var(--ink) 8%, transparent); }
+  .what-h{ margin:0; font-size:20px; font-weight:600; line-height:1.4; color:var(--cream-pure); }
+  .what-list{ margin:0; padding-left:22px; display:flex; flex-direction:column; gap:10px; }
+  @media(max-width:640px){ main{ --gap:48px; } .meaning{ padding-block:48px; } .hero{ padding-bottom:12px; } }
+  @media(prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .slot{ transition:none; } }
+  @media(max-width:520px){ .hero{ padding-top:44px; } }
 </style>
-<noscript><style>.rv{ opacity:1; transform:none; }</style></noscript>
-<link rel="stylesheet" href="assets/site.css"/>
+
+<link rel="stylesheet" href="assets/site.css?v=2026-11-24"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -226,10 +233,10 @@
     {
       "@type": "Organization",
       "@id": "https://meraqi.ai/#organization",
-      "name": "AiOne LLC",
-      "legalName": "AiOne LLC",
-      "url": "https://www.aionellc.com",
-      "description": "AiOne LLC is a Seattle-based software company and the publisher of Meraqi AI.",
+      "name": "Meraqi Corp",
+      "legalName": "Meraqi Corp",
+      "url": "https://meraqi.ai",
+      "description": "Meraqi Corp is a Seattle-based software company and the publisher of Meraqi AI.",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Seattle",
@@ -237,8 +244,7 @@
         "addressCountry": "US"
       },
       "sameAs": [
-        "https://www.aionellc.com",
-        "https://www.linkedin.com/company/aionellc/"
+        "https://www.linkedin.com/company/meraqi-ai"
       ]
     },
     {
@@ -269,19 +275,26 @@
         "AI design for HIPAA-regulated teams"
       ],
       "operatingSystem": "Web browser; self-hosted on Linux in containers",
-      "description": "Meraqi AI is a self-hosted AI design and media platform from AiOne LLC. It runs open models on your own hardware instead of calling a third-party API, turning plain language into fully editable, multi-layer designs and video, not flat images. Use it as a multi-tenant online service at meraqi.ai, or run it inside your own network. Your work never trains a model.",
-      "disambiguatingDescription": "Meraqi AI (meraqi.ai) is a self-hosted AI design and media software platform published by AiOne LLC of Seattle, Washington. It is unrelated to Meraqi Digital (meraqi.in, a marketing agency in Kolkata, India), Meraqi Medical (a medical device manufacturer in Fremont, California), Meraqi Advisors (a real estate advisory firm in India), and Meraqi.World.",
+      "description": "Meraqi AI is a self-hosted AI design and media platform from Meraqi Corp. It runs open models on your own hardware instead of calling a third-party API, turning plain language into fully editable, multi-layer designs and video, not flat images. Use it as a multi-tenant online service at meraqi.ai, or run it inside your own network. Your work never trains a model.",
+      "disambiguatingDescription": "Meraqi AI (meraqi.ai) is a self-hosted AI design and media software platform published by Meraqi Corp of Seattle, Washington. It is unrelated to Meraqi Digital (meraqi.in, a marketing agency in Kolkata, India), Meraqi Medical (a medical device manufacturer in Fremont, California), Meraqi Advisors (a real estate advisory firm in India), and Meraqi.World.",
       "publisher": {
         "@id": "https://meraqi.ai/#organization"
       },
       "author": {
         "@id": "https://meraqi.ai/#organization"
       },
-      "image": "https://meraqi.ai/assets/og-2026-09-24.png",
+      "image": "https://meraqi.ai/assets/og-2026-11-26.png",
       "sameAs": [
         "https://www.linkedin.com/company/meraqi-ai"
       ],
       "featureList": [
+        "Five studios in one platform, for images, greeting cards, video, animation and songs",
+        "Image Studio, for pictures and posters with every word on its own editable layer",
+        "Design Studio, for pixel-perfect greeting cards, banners and book covers ready to print and email, with invitations, business cards and flyers coming soon",
+        "Reels Studio, for short videos from a sentence or a photo, with a voice",
+        "Animation Studio, for animated stories and characters",
+        "Music Studio, for songs with their own music video",
+        "One-click publishing of a finished video to YouTube",
         "Text-to-design generation producing fully editable multi-layer output, not flat images",
         "Self-hosted deployment, with models and customer content inside a network boundary you control",
         "Available as one multi-tenant online service at meraqi.ai, or run inside the customer network including cloud direct connect, government cloud, a private data center or an in-office server room",
@@ -338,250 +351,202 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- nav -->
-<header class="mnav" id="mnav">
-  <div class="mnav-row">
-    <a class="mnav-brand" href="/" aria-label="Meraqi home"><img src="assets/meraqi-logo.svg" alt="Meraqi"/><span class="mnav-strap">Elegant, Simple, Sovereign and Secure</span></a>
-    <nav class="mnav-links">
-      <a href="/#how">How it works</a>
-      <a href="/#video">Video</a>
-      <a href="/#features">Features</a>
-      <a href="/#who">Who it's for</a>
-      <a href="/pricing">Pricing</a>
-      <a href="/contact">Contact</a>
-    </nav>
-    <a href="/#beta" class="mnav-cta">Join the beta</a>
-    <button class="mnav-burger" id="mnav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-drawer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  </div>
-  <div class="mnav-drawer" id="mnav-drawer">
-    <a href="/#how">How it works</a>
-    <a href="/#video">Video</a>
-    <a href="/#features">Features</a>
-    <a href="/#who">Who it's for</a>
-    <a href="/pricing">Pricing</a>
-    <a href="/contact">Contact</a>
-    <a href="/#beta" class="mnav-cta">Join the beta</a>
-  </div>
-</header>
+<header data-site-chrome></header>
 
 <main id="main">
 
-<!-- hero -->
-<section id="top" class="hero">
-  <div class="hero-glow"></div>
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="pill rv"><span class="dot"></span> Private beta · waitlist open</span>
-      <h1 class="hero-h rv"><em>Soulful</em> design. Securely yours.</h1>
-      <p class="hero-sub rv">Generative AI for creators, media teams and regulated enterprises, on our online service or entirely inside <a href="/self-hosted">your own network</a>, up to <span class="nw">fully air-gapped</span>.</p>
-      <p class="hero-support rv">The modern creative pipeline is a security liability. A leaked campaign breaks an NDA, a public AI website is a compliance risk, and defense work often runs with no internet at all. Meraqi exists so no one has to choose, and nothing you make ever trains a model.</p>
+<!-- hero: headline, then the carousel of seven tiles (the five studios, Image and Design twice), four in view; assets/home.js builds them from each studio's list of samples -->
+<section id="top" class="hero" aria-label="Meraqi">
+  <h1 class="title">Not everyone is born an artist. Anyone can make something <em class="title-accent">beautiful</em> from their own imagination.</h1>
+  <div class="arc" id="arc" role="region" aria-label="Samples from the studios"></div>
+  <p class="made">Create anything. Format everything. Publish anywhere, in one click.</p>
+  <button type="button" class="pause" id="arc-pause" aria-pressed="false" hidden>
+    <svg class="i-pause" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="3" y="2" width="3" height="10"/><rect x="8" y="2" width="3" height="10"/></svg>
+    <span>Pause the carousel</span>
+  </button>
+</section>
 
-      <div class="trust rv">
-        <b>Built on open models &amp; tools</b>
-        <span class="sep">·</span> Gemma&nbsp;4
-        <span class="sep">·</span> Z-Image
-        <span class="sep">·</span> LTX
-        <span class="sep">·</span> MiniMax&nbsp;H3
-        <span class="sep">·</span> Hunyuan&nbsp;3D
-        <span class="sep">·</span> Whisper&nbsp;Large&nbsp;V3
-        <span class="sep">·</span> ComfyUI
-        <span class="sep">·</span> Our own proprietary algorithm
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-name">
+  <div class="viewer-in">
+    <div class="viewer-top">
+      <span class="viewer-name" id="viewer-name"></span>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <span class="viewer-count" id="viewer-count"></span>
+        <button type="button" class="round" id="viewer-close" aria-label="Close"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
       </div>
     </div>
-
-    <div class="stage rv" role="group" aria-label="Ways to create with Meraqi: text, speech, images or a web page link in; editable images and video out">
-      <div class="stage-frame">
-        <div class="stage-bar">
-          <i></i><i></i><i></i>
-          <span>Meraqi · ways to create</span>
-        </div>
-        <div class="stage-body">
-          <div class="flows">
-            <div class="flow-group">
-              <div class="flow-glabel live">In the beta</div>
-              <div class="flow live"><span class="fi">Text</span><span class="arr">→</span><span class="fo">Image</span></div>
-              <div class="flow live"><span class="fi">Speech</span><span class="arr">→</span><span class="fa" title="Automatic, handled by Meraqi">AI text</span><span class="arr">→</span><span class="fo">Image</span></div>
-              <div class="flow live"><span class="fi">Image</span><span class="arr">→</span><span class="fi">Restyle by text/image</span><span class="arr">→</span><span class="fo">Image</span></div>
-              <div class="flow live"><span class="fi">Text</span><span class="arr">→</span><span class="fo">Video</span></div>
-              <div class="flow live"><span class="fi">URL</span><span class="arr">→</span><span class="fo">Video</span></div>
-              <div class="flow live"><span class="fi">Image(s)</span><span class="plus">+</span><span class="fi">Text</span><span class="arr">→</span><span class="fo">Video</span></div>
-              <div class="flow live"><span class="fi">Image(s)</span><span class="plus">+</span><span class="fi">Speech</span><span class="arr">→</span><span class="fa" title="Automatic, handled by Meraqi">AI text</span><span class="arr">→</span><span class="fo">Video</span></div>
-            </div>
-            <div class="flow-group">
-              <div class="flow-glabel soon">Coming soon</div>
-              <div class="flow soon-row"><span class="fi">Text</span><span class="arr">→</span><span class="fo">3D</span></div>
-              <div class="flow soon-row"><span class="fi">Speech</span><span class="arr">→</span><span class="fa" title="Automatic, handled by Meraqi">AI text</span><span class="arr">→</span><span class="fo">3D</span></div>
-              <div class="flow soon-row"><span class="fi">Image(s)</span><span class="plus">+</span><span class="fi">Text</span><span class="arr">→</span><span class="fo">3D</span></div>
-              <div class="flow soon-row"><span class="fi">Image(s)</span><span class="plus">+</span><span class="fi">Speech</span><span class="arr">→</span><span class="fa" title="Automatic, handled by Meraqi">AI text</span><span class="arr">→</span><span class="fo">3D</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="spec-note">Your prompt is automatically re-written by AI for better results, and you can edit the re-written prompt before generating. No prompt engineering required.</div>
-        <div class="spec-note">The image lands on a real canvas as fully editable layers. Video refines by re-creating with a better prompt or reference, not by editing layers.</div>
-        <div class="spec-note">All refinements of the original design are saved as a new version.</div>
-        <div class="spec-note">We are continuously improving the Meraqi design surface for elegance, simplicity and better results.</div>
-      </div>
+    <div class="viewer-media" id="viewer-media"></div>
+    <p class="viewer-alt" id="viewer-alt"></p>
+    <div class="viewer-steps" id="viewer-steps">
+      <button type="button" class="round" id="viewer-prev" aria-label="Previous sample"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3L5 9l6 6"/></svg></button>
+      <button type="button" class="round" id="viewer-next" aria-label="Next sample"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l6 6-6 6"/></svg></button>
     </div>
   </div>
+</dialog>
+
+
+<section id="meaning" class="meaning" aria-labelledby="meaning-word">
+<div class="bi">
+<h2 id="meaning-word" class="title m-word">Meraqi</h2>
+<p class="m-greek"><span lang="el">μεράκι</span> · meraki</p>
+</div>
+<div class="bi">
+<p class="m-label">Noun · Greek origin</p>
+<p class="m-say"><span class="lit">To do something with <em>soul</em>, creativity, and love. </span><span class="lit">To leave a piece of yourself in the work.</span></p>
+<p class="m-more"><span class="lit">We named the platform after the feeling we wanted your work to keep, even when AI handles the heavy lifting. </span><span class="lit">Speed should not cost you your passion and creativity.</span></p>
+</div>
 </section>
 
-<!-- meraki definition -->
-<section class="meraki band">
-  <div class="wrap meraki-row">
-    <div class="rv"><div class="word">Meraqi<span class="gk">μεράκι · meraki</span></div></div>
-    <div class="rv">
-      <p class="pos">noun · Greek origin</p>
-      <p class="def">To do something with <em>soul</em>, creativity, and love. To leave a piece of yourself in the work.</p>
-      <p class="body">We named the platform after the feeling we wanted your work to keep, even when AI handles the heavy lifting. Speed should not cost you your passion and creativity.</p>
-    </div>
-  </div>
+<section id="what" aria-label="What Meraqi is">
+<div class="bi"><h2 style="margin: 0 0 20px; font-family: var(--fmono); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink);">What Meraqi is</h2></div>
+<div style="display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.6; color: var(--ink);">
+<p class="bi" style="margin: 0;">Make images, short videos, animations, songs with their own music videos, and print-ready designs like greeting cards, banners and book covers. Then send them as a download link by email and post them straight to social media, formatted for each platform.</p>
+<h3 class="bi what-h">Start with whatever is on your mind.</h3>
+<ul class="bi what-list">
+<li>A Christmas card, ready to print and email to someone special.</li>
+<li>A poster or a menu, with every word still editable.</li>
+<li>A clip for social media, or a whole ad campaign.</li>
+<li>A product demo, animated and voiced.</li>
+<li>The song you've been humming for weeks, with a music video made from it.</li>
+</ul>
+<p class="bi" style="margin: 0;">Coming soon: invitations, business cards and flyers.</p>
+</div>
 </section>
 
-<!-- why I built meraqi -->
-<section id="story" class="sec wrap">
-  <div class="sec-head rv">
-    <span class="eyebrow">Why I built Meraqi</span>
-    <h2 class="sec-t">It started with a message to my <em>daughter</em>.</h2>
-  </div>
-  <div class="story-body rv">
-    <p class="lead">One morning I got the news that my daughter had done really well at school. I wanted to send her something that matched the moment. A personal, uplifting note, designed in a style I knew she would love.</p>
-    <p>I went looking for a tool that could do it simply and quickly. I couldn't find one. So I sent a plain text message instead, and it never quite sat right with me.</p>
-    <p>I'm an engineer by trade, but I've always loved art and design. That morning I thought, I can build this. Not just for me, but for everyone who has something to say and wants it to look and feel like they mean it.</p>
-    <p>That is Meraqi.</p>
-    <p class="sig">- Ani Panda, Founder</p>
-  </div>
+<section id="studios" aria-label="The studios">
+<div class="bi"><h2 class="title t-sec sec-title">The <span class="title-accent">studios</span></h2></div>
+<p class="sc-label"><span class="beta-only">In the private beta</span><span class="app-only">Open today</span></p>
+<div class="pop-grid">
+<article class="sc w" data-studio="image-studio" style="--sc: #f6a085;">
+<div class="bi"><div class="sc-top">
+<div class="sc-row">
+<h3 class="sc-name">Image Studio</h3>
+<a class="sc-try app-only" data-part="try" href="https://dev.meraqi.ai/auth/signup" data-app-path="/auth/signup">Try it <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"></path></svg></a>
+<a class="sc-join beta-only" data-part="join" href="#beta">Join the beta to try it</a>
+</div>
+<p class="title title-on-accent sc-head" data-part="headline" hidden></p>
+<ul class="sc-facts" data-part="facts" hidden></ul>
+</div></div>
+<div class="sc-frame" data-part="media"></div>
+</article>
+<article class="sc w" data-studio="design-studio" style="--sc: #f7b9c8;">
+<div class="bi"><div class="sc-top">
+<div class="sc-row">
+<h3 class="sc-name">Design Studio</h3>
+<a class="sc-try app-only" data-part="try" href="https://dev.meraqi.ai/auth/signup" data-app-path="/auth/signup">Try it <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"></path></svg></a>
+<a class="sc-join beta-only" data-part="join" href="#beta">Join the beta to try it</a>
+</div>
+<p class="title title-on-accent sc-head" data-part="headline" hidden></p>
+<ul class="sc-facts" data-part="facts" hidden></ul>
+</div></div>
+<div class="sc-frame" data-part="media"></div>
+</article>
+<article class="sc n" data-studio="reels-studio" style="--sc: #7aa7ff;">
+<div class="bi"><div class="sc-top">
+<div class="sc-row">
+<h3 class="sc-name">Reels Studio</h3>
+<a class="sc-try app-only" data-part="try" href="https://dev.meraqi.ai/auth/signup" data-app-path="/auth/signup">Try it <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"></path></svg></a>
+<a class="sc-join beta-only" data-part="join" href="#beta">Join the beta to try it</a>
+</div>
+<p class="title title-on-accent sc-head" data-part="headline" hidden></p>
+<ul class="sc-facts" data-part="facts" hidden></ul>
+</div></div>
+<div class="sc-frame" data-part="media"></div>
+</article>
+<article class="sc n" data-studio="animation-studio" style="--sc: #c3a6ff;">
+<div class="bi"><div class="sc-top">
+<div class="sc-row">
+<h3 class="sc-name">Animation Studio</h3>
+<a class="sc-try app-only" data-part="try" href="https://dev.meraqi.ai/auth/signup" data-app-path="/auth/signup">Try it <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"></path></svg></a>
+<a class="sc-join beta-only" data-part="join" href="#beta">Join the beta to try it</a>
+</div>
+<p class="title title-on-accent sc-head" data-part="headline" hidden></p>
+<ul class="sc-facts" data-part="facts" hidden></ul>
+</div></div>
+<div class="sc-frame" data-part="media"></div>
+</article>
+<article class="sc n" data-studio="music-studio" style="--sc: #6fdcc4;">
+<div class="bi"><div class="sc-top">
+<div class="sc-row">
+<h3 class="sc-name">Music Studio</h3>
+<a class="sc-try app-only" data-part="try" href="https://dev.meraqi.ai/auth/signup" data-app-path="/auth/signup">Try it <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"></path></svg></a>
+<a class="sc-join beta-only" data-part="join" href="#beta">Join the beta to try it</a>
+</div>
+<p class="title title-on-accent sc-head" data-part="headline" hidden></p>
+<ul class="sc-facts" data-part="facts" hidden></ul>
+</div></div>
+<div class="sc-frame" data-part="media"></div>
+</article>
+</div>
+<div class="try-prompt beta-only" data-part="try-prompt"><p>Want to try the studios? The private beta takes the first 1000 guests.</p><a class="btn-join" href="#beta">Join the beta</a></div>
 </section>
 
-<!-- how it works -->
-<section id="how" class="band">
-  <div class="wrap sec">
-    <div class="sec-head flush rv">
-      <span class="eyebrow">How it works</span>
-      <h2 class="sec-t">Four steps from <em>idea</em> to finish.</h2>
-    </div>
-    <div class="sec-intro rv">
-      <p class="sec-sub">The scale and scope of creativity is practically boundless. A personalized greeting card. A book cover. An ad campaign, or a clip for social media, built and ready to post. Type a prompt to create an image, then add a QR code that links anywhere. A wedding invitation with directions to the venue, the map link turned into a scannable code right on the card. Share a link to your product or marketing page and get a video for the big announcement. Load your meeting notes, a voice recording and your financial statements, and get back a presentation ready for new clients (coming soon). And the list goes on and on!</p>
-      <p class="sec-sub">Ask for an image, a video, or 3D graphics (coming soon). Meraqi plans it and makes it, you refine it, and every version is kept.</p>
-    </div>
-    <div class="steps">
-      <div class="step rv"><div class="num">01</div><h3>Describe it</h3><p>Type it, say it, or start from a reference image or a reference video (coming soon). Meraqi rewrites your prompt for better results, and you can edit the rewrite first.</p></div>
-      <div class="step rv"><div class="num">02</div><h3>Meraqi makes it</h3><p>For an image, Gemma&nbsp;4 lays out canvas, hierarchy, palette, and type as a <code>DesignSpec</code>, and you see the plan before anything renders. A video comes back as continuous footage, with speech.</p></div>
-      <div class="step rv"><div class="num">03</div><h3>Refine it</h3><p>Pick the best of four images, then change the canvas color, edit the text, remove the background, regenerate, apply the Noir Effect, or add an accent, until it's perfect. Advanced editing adds masks and compositing on any layer. Refine a video by re-creating it with a better prompt or reference.</p></div>
-      <div class="step rv"><div class="num">04</div><h3>Resize for every channel</h3><p>Magic Resize reflows your image or video to 13+ formats, ready to post. You can also set the size before generating. Send it as an email or print images on demand. Publish directly to each channel (coming soon).</p></div>
-    </div>
-  </div>
+<section id="built">
+<div style="max-width: 1280px; margin: 0 auto;">
+<div class="bi"><h2 class="title t-sec sec-title">Built <span class="title-accent">differently</span></h2></div>
+<div class="built-grid">
+<article class="built-card">
+<svg aria-hidden="true" width="170" height="128" viewBox="0 0 160 120" fill="none" style="stroke: var(--ink)" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M30 84l50-22 50 22-50 22z M30 66l50-22 50 22-50 22"></path><path d="M30 48l50-22 50 22-50 22z" style="stroke: var(--accent)" stroke-opacity="1"></path></svg>
+<h3 class="title built-title">Editable layers</h3>
+<p style="margin: 0; max-width: 300px; font-size: 15px; line-height: 1.45; color: var(--ink);">Every image arrives as layers you can edit, never a flat picture.</p>
+</article>
+<article class="built-card">
+<svg aria-hidden="true" width="170" height="128" viewBox="0 0 160 120" fill="none" style="stroke: var(--ink)" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M80 14l46 24v44l-46 24-46-24V38z M80 62v44 M34 38l46 24 46-24"></path><path d="M80 38l20 10v20l-20 10-20-10V48z" style="stroke: var(--accent)" stroke-opacity="1"></path></svg>
+<h3 class="title built-title">Runs on our own servers</h3>
+<p style="margin: 0; max-width: 300px; font-size: 15px; line-height: 1.45; color: var(--ink);">Your words and pictures never go to an outside AI.</p>
+</article>
+<article class="built-card">
+<svg aria-hidden="true" width="170" height="128" viewBox="0 0 160 120" fill="none" style="stroke: var(--ink)" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M50 56h60v48H50z M62 56V40a18 18 0 0 1 36 0v16"></path><path d="M80 74v12 M80 74a5 5 0 1 0 0.1 0" style="stroke: var(--accent)" stroke-opacity="1"></path></svg>
+<h3 class="title built-title">Your brand, unchanged</h3>
+<p style="margin: 0; max-width: 300px; font-size: 15px; line-height: 1.45; color: var(--ink);">Meraqi reads your brand assets and never changes them.</p>
+</article>
+<article class="built-card">
+<svg aria-hidden="true" width="170" height="128" viewBox="0 0 160 120" fill="none" style="stroke: var(--ink)" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M34 22h64v46H34z M46 34h64v46H46z"></path><path d="M58 46h64v46H58z M70 62h40 M70 72h28" style="stroke: var(--accent)" stroke-opacity="1"></path></svg>
+<h3 class="title built-title">Every version kept</h3>
+<p style="margin: 0; max-width: 300px; font-size: 15px; line-height: 1.45; color: var(--ink);">Each refinement is saved as its own version. Nothing is overwritten.</p>
+</article>
+</div>
+<p style="margin: 40px 0 0; text-align: center; font-size: 17px; line-height: 1.5; color: var(--ink);">Work that can't touch the public cloud? <a href="/regulated-industries" style="color: var(--accent-ink); text-underline-offset: 3px;">See how Meraqi fits regulated work</a>.</p>
+</div>
 </section>
 
-<!-- video -->
-<section id="video">
-  <div class="wrap sec">
-    <div class="sec-head flush rv">
-      <span class="eyebrow">Video</span>
-      <h2 class="sec-t">The same <em>soul</em>, in motion.</h2>
-    </div>
-    <div class="sec-intro rv">
-      <p class="sec-sub">Meraqi keeps a moving scene consistent from frame to frame, so your spot plays like one continuous shot, not a slideshow.</p>
-    </div>
-    <div class="wgrid">
-      <div class="step rv"><div class="num" aria-hidden="true"></div><h3>Full scenes, with speech</h3><p>People, products, camera moves, lighting, and a voice track, in up to 90 seconds of continuous 1080p video, depending on your plan.</p></div>
-      <div class="step rv"><div class="num" aria-hidden="true"></div><h3>A link becomes an ad</h3><p>Paste your product or marketing page. Meraqi reads it once, writes a short brief from it, and renders the spot. The page itself is never stored, and nothing you share trains a model.</p></div>
-      <div class="step rv"><div class="num" aria-hidden="true"></div><h3>Consistency is the hard part</h3><p>Long videos are usually built from segments joined together. Meraqi's engine holds the segments together, keeping the same people, style, and light from one second to the next.</p></div>
-    </div>
-  </div>
+<section id="story" aria-label="Why I built Meraqi">
+<p style="margin: 0 0 20px; font-family: var(--fmono); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink);">Why I built Meraqi</p>
+<div class="bi"><h2 class="title t-story story-title">It started with a message to my <span class="title-accent">daughter</span>.</h2></div>
+<p style="margin: 0 0 28px; font-family: var(--fdisplay); font-weight: 500; font-optical-sizing: none; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.3; color: #ffffff;">One morning I got the news that my daughter had done really well at school. I wanted to send her something that matched the moment. A personal, uplifting note, designed in a style I knew she would love.</p>
+<div style="display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.6; color: var(--ink);">
+<p style="margin: 0;">I went looking for a tool that could do it simply and quickly. I couldn't find one. So I sent a plain text message instead, and it never quite sat right with me.</p>
+<p style="margin: 0;">I'm an engineer by trade, but I've always loved art and design. That morning I thought, I can build this. Not just for me, but for everyone who has something to say and wants it to look and feel like they mean it.</p>
+<p style="margin: 0;">That is Meraqi.</p>
+</div>
+<p style="margin: 28px 0 0; font-family: var(--fmono); font-size: 14px; color: var(--accent-ink);">- Ani Panda, Founder</p>
 </section>
 
-<!-- features -->
-<section id="features" class="band">
-  <div class="wrap sec">
-    <div class="sec-head rv">
-      <span class="eyebrow">What makes Meraqi different</span>
-      <h2 class="sec-t">AI <em>speed</em>, with every layer editable and every file yours.</h2>
-    </div>
-    <div class="fgrid">
-      <div class="fcard rv"><svg class="ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><h3>Multi-layer editable image</h3><p>Every element is a real layer you can select, edit, and reorder. No regenerating the whole image to move one thing.</p></div>
-      <div class="fcard rv"><svg class="ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><h3>Your data stays yours</h3><p>Meraqi-hosted open-weight models, no third-party API. Your prompts, brand kits, and designs never train any model, ours or anyone else's. And deletion is real. Anything you delete is permanently removed after a 30-day recovery window.</p></div>
-      <div class="fcard rv"><svg class="ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0-7 14.5L12 12l7 5.5A9 9 0 0 0 12 3z"/></svg><h3>Your brand, set once</h3><p>Upload colors, fonts, and references. Every generation respects them.</p></div>
-      <div class="fcard rv"><svg class="ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg><h3>Every version, on the record</h3><p>Every refinement is saved as its own version, and nothing is overwritten. Lineage links each image and video to the assets it was built from, and every action lands in an append-only audit record.</p></div>
-      <div class="fcard rv"><svg class="ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="ftag">Coming soon</span><h3>Design together, live</h3><p>Multi-user editing with live cursors, comments, and approval flows. Agencies and teams work the same canvas at once.</p></div>
-      <div class="fcard rv"><svg class="ficon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l2.8 2.8M16.2 16.2 19 19M19 5l-2.8 2.8M7.8 16.2 5 19"/></svg><span class="ftag">Coming soon</span><h3>Agents that do the work</h3><p>Hand a brief to an agent and it plans, generates, gets approval, and publishes on a schedule. Talk to it from WhatsApp, Slack, or Telegram, or call Meraqi from your own AI assistant or internal workflows through MCP (Model Context Protocol).</p></div>
-    </div>
-  </div>
+<section id="beta" aria-label="Join the beta" style="background: var(--accent); color: var(--on-accent); padding: clamp(96px, 12vw, 160px) 24px; text-align: center;">
+<div style="max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 28px;">
+<div class="bi"><h2 class="title title-on-accent t-band band-title">Stop <span class="title-accent">juggling</span> six tools just to hit publish.</h2></div>
+<p style="margin: 0; font-size: 20px; line-height: 1.45; color: var(--on-accent);">Create, format, and distribute your best work in minutes.</p>
+<p style="margin: 0 0 -12px; font-size: 18px; line-height: 1.4; font-weight: 700; color: var(--on-accent);">Pro plan for life at a significant discount for the first 1000.</p>
+<form class="band-form" data-beta="home" style="position: relative; width: 100%; max-width: 480px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 14px; background: color-mix(in srgb, var(--bg) 30%, transparent); border: 1px solid color-mix(in srgb, var(--bg) 45%, transparent);">
+<input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0;">
+<label for="beta-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">Email address</label>
+<input id="beta-email" type="email" required placeholder="you@example.com" autocomplete="email" style="flex: 1 1 auto; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: #ffffff; font: 400 16px 'Hanken Grotesk', system-ui, sans-serif; outline-offset: 2px;">
+<button type="submit" style="flex: 0 0 auto; min-height: 48px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--on-accent); color: #ffffff; font: 600 16px 'Hanken Grotesk', system-ui, sans-serif; cursor: pointer;">Join the beta</button>
+</form>
+<div class="capture-status band-status" role="status" aria-live="polite" tabindex="-1"></div>
+<p style="margin: 0; max-width: 620px; font-size: 15px; line-height: 1.6; color: var(--on-accent);">The first 1000 guests get privileged access and the option to sign up with the Pro plan for life at a significant discount, cancel anytime. Beta program is first come, first served, closing at 1000 user sign-ups. We email you when your slot opens. No spam, no drip sequences.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--on-accent);">Read how we handle your email in our <a href="/privacy" style="color: var(--on-accent); text-underline-offset: 3px;">Privacy Policy</a>.</p>
+</div>
 </section>
 
-<!-- who it's for -->
-<section id="who" class="who">
-  <div class="wrap sec">
-    <div class="sec-head rv">
-      <span class="eyebrow">Who it's for</span>
-      <h2 class="sec-t">For everyone with something to <em>say</em>, and something to protect.</h2>
-    </div>
-    <div class="wgrid">
-      <div class="wcard rv"><div class="k">Solo</div><h3>Creators & solopreneurs</h3><p>Turn ideas into a week of polished content in an hour. Headers, posts, thumbnails, and presentation slides (coming soon). On brand, editable, fast.</p></div>
-      <div class="wcard rv"><div class="k">1-10</div><h3>Small marketing teams</h3><p>Campaign creation without waiting on a designer. Turn one brief into on-brand images and video for every format in an afternoon.</p></div>
-      <div class="wcard rv"><div class="k">Studio</div><h3>Agencies & consultants</h3><p>Separate brand kits per client, and deployment on your own network for regulated-industry work.</p></div>
-    </div>
-    <div class="wcard wide rv">
-      <div class="k">Regulated industries &amp; confidential work</div>
-      <h3>Built for work that can't touch the public cloud</h3>
-      <p>The same platform, deployed inside your own network, whether on your hardware or in your private or government cloud, up to fully air-gapped. Models run locally, and nothing you make ever leaves your environment.</p>
-      <div class="seg-chips">
-        <span>Government &amp; defense (FedRAMP · ITAR · CMMC)</span>
-        <span>Everyone on GovCloud (AWS · Azure Government)</span>
-        <span>Healthcare &amp; hospitals (HIPAA)</span>
-        <span>Banks &amp; credit unions (GLBA · FFIEC)</span>
-        <span>Insurance</span>
-        <span>Law firms &amp; legal (privilege)</span>
-        <span>Pharma &amp; biotech (GxP)</span>
-        <span>Energy &amp; utilities (NERC CIP)</span>
-        <span>Aerospace &amp; manufacturing (export-controlled)</span>
-        <span>C-suite, boards &amp; deal teams</span>
-      </div>
-      <p class="dim-note">…and any institution legally bound, or simply unwilling, to hand its content to a public cloud. Board decks, deal rooms, patient outreach, and unannounced products stay yours.</p>
-      <p class="dim-note">These are the rules each sector works under, not certifications we hold. <a href="/regulated-industries">See how Meraqi fits regulated work</a>, including <a href="/regulated-industries#candid">what we don't claim</a>.</p>
-    </div>
-  </div>
-</section>
-
-<!-- final cta -->
-<section id="beta" class="final">
-  <div class="wrap">
-    <h2 class="rv">Ship better creative. <em>Faster</em>. Without giving up your passion and creativity.</h2>
-    <p class="rv">The private beta takes the first 1000 guests. Be one of them.</p>
-    <form class="capture rv" data-beta="home"><input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"/>
-      <input type="email" placeholder="you@example.com" required aria-label="Email address"/>
-      <button type="submit" class="btn btn-primary">Join the beta</button>
-    </form>
-    <div class="capture-status" role="status" aria-live="polite" tabindex="-1"></div>
-    <p class="capture-note rv">The first 1000 guests get privileged access and the option to sign up with the Pro plan for life at a significant discount, cancel anytime. Beta program is first come, first served, closing at 1000 user sign-ups. We email you when your slot opens. No spam, no drip sequences.</p>
-    <p class="capture-note rv">Read how we handle your email in our <a href="/privacy">Privacy Policy</a>.</p>
-  </div>
-</section>
 
 </main>
 
 <!-- footer -->
-<footer class="mfoot">
-  <div class="mfoot-wrap">
-    <div class="mfoot-top">
-      <div class="mfoot-brand"><a href="/" aria-label="Meraqi"><img src="assets/meraqi-logo.svg" alt="Meraqi"/></a><p>Delight your soul</p></div>
-      <div class="mfoot-col"><h2>Product</h2><a href="/#how">How it works</a><a href="/#video">Video</a><a href="/#features">Features</a><a href="/self-hosted">Self-hosted</a><a href="/regulated-industries">Regulated industries</a><a href="/pricing">Pricing</a><a href="/faq">FAQ</a><a href="/#beta">Join the beta</a></div>
-      <div class="mfoot-col"><h2>Company</h2><a href="/contact">Contact</a><a href="https://www.aionellc.com">AiOne LLC</a><a href="https://www.linkedin.com/company/meraqi-ai" target="_blank" rel="noopener">LinkedIn</a></div>
-      <div class="mfoot-col"><h2>Legal</h2><a href="/terms">Terms of Service</a><a href="/privacy">Privacy Policy</a><a href="/cookies">Cookie Policy</a></div>
-    </div>
-  </div>
-  <div class="mfoot-bottom">
-    <span>&copy; 2026 Meraqi. A product of <a href="https://www.aionellc.com">AiOne LLC</a>. Made in Seattle.</span>
-    <span><a href="https://www.linkedin.com/company/meraqi-ai" target="_blank" rel="noopener">LinkedIn</a></span>
-  </div>
-</footer>
+<footer data-site-chrome></footer>
 
-<script>
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, { rootMargin:'0px 0px -60px 0px', threshold:0.06 });
-  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
-</script>
-
-<script src="assets/beta-form.js" defer></script>
-<script src="assets/site.js" defer></script>
+<script src="assets/beta-form.js?v=2026-11-24" defer></script>
+<script src="assets/site.js?v=2026-11-24" defer></script>
+<script src="assets/home.js?v=2026-11-24" defer></script>
 </body>
 </html>
