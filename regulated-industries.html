@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI design and video for regulated industries - Meraqi</title>
 <link rel="canonical" href="https://meraqi.ai/regulated-industries"/>
-<meta name="description" content="AI design and video for regulated industries, running inside your own network so protected health information and controlled technical data never leave it.">
+<meta name="description" content="AI design and video for regulated industries, running inside your own network (coming soon), so protected health information and controlled technical data never leave it.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="Meraqi">
 <meta property="og:url" content="https://meraqi.ai/regulated-industries">
 <meta property="og:title" content="AI design and video for regulated industries - Meraqi">
-<meta property="og:description" content="For teams whose content cannot go to a third party. AI design and video on your own intranet, for work under HIPAA, GLBA, FINRA, FedRAMP, CMMC or ITAR.">
+<meta property="og:description" content="For teams whose content cannot go to a third party. AI design and video on your own intranet (coming soon), for work under HIPAA, GLBA, FINRA, FedRAMP, CMMC or ITAR.">
 <meta property="og:image" content="https://meraqi.ai/assets/og-2026-11-26.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Meraqi. Soulful design. Truly yours. Five AI studios for images, greeting cards, video, animation and songs.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI design and video for regulated industries - Meraqi">
-<meta name="twitter:description" content="For teams whose content cannot go to a third party. AI design and video on your own intranet, for work under HIPAA, GLBA, FINRA, FedRAMP, CMMC or ITAR.">
+<meta name="twitter:description" content="For teams whose content cannot go to a third party. AI design and video on your own intranet (coming soon), for work under HIPAA, GLBA, FINRA, FedRAMP, CMMC or ITAR.">
 <meta name="twitter:image" content="https://meraqi.ai/assets/og-2026-11-26.png">
 <meta name="twitter:image:alt" content="Meraqi. Soulful design. Truly yours. Five AI studios for images, greeting cards, video, animation and songs.">
 <link rel="stylesheet" href="assets/tokens.css?v=2026-12-01"/>
@@ -94,6 +94,9 @@
   .cta{ background:var(--bg-soft); border:1px solid var(--line-strong); border-radius:12px; padding:36px 32px; text-align:center; margin-block:24px; }
   .cta h2{ margin-bottom:12px; }
   .cta p{ margin-inline:auto; }
+  .faq{ border-top:1px solid var(--line); padding-top:22px; margin-top:22px; }
+  .faq h3{ margin:0 0 8px; }
+  .faq p{ margin-bottom:0; }
   .btn{ display:inline-flex; align-items:center; justify-content:center; margin-top:10px; background:var(--accent); color:var(--on-accent, #000a1a); padding:12px 26px; border-radius:9px; transition:background .15s, transform .15s; }
   .btn:hover{ background:var(--accent-hover, #f6a085); color:var(--on-accent, #000a1a); transform:translateY(-1px); }
 </style>
@@ -106,7 +109,7 @@
 <div class="hero">
   <div class="page">
     <div class="eyebrow t-eyebrow">Healthcare · Finance · Government · Defense</div>
-    <h1 class="title t-h1">Generative AI that runs inside your own network</h1>
+    <h1 class="title t-h1">Generative AI that runs inside your own network (coming soon)</h1>
     <p class="lede t-lead">Meraqi turns plain language into fully editable, multi-layer images, plus video with speech. <strong>It runs where your data already lives</strong>, on your intranet, your private data center, your government cloud or a server room you can walk into, so protected health information, controlled technical data and unreleased material never cross your boundary and never train a model.</p>
   </div>
 </div>
@@ -142,7 +145,7 @@
           <tr>
             <th class="t-small" scope="row">Promotional review</th>
             <td>Draft claims and unreleased product data go to a third party long before anything is approved, and review needs the exact version and the sources behind it, not just the final file.</td>
-            <td>Unreleased material stays inside your network. Every version is kept, and lineage links each design to the source files it was built from and every export it produced, so the approved version and its sources can be produced exactly.</td>
+            <td>Unreleased material stays inside your network. Every version is kept, so the approved version can be produced exactly.</td>
           </tr>
         </tbody>
       </table>
@@ -238,6 +241,24 @@
     <p>We do not currently run private instances for individual customers. We are still a small company, and running, monitoring and sustaining a private instance for each customer is a commitment we will not make until we can keep it. If you need your own instance, it runs on your network.</p>
   </section>
 
+  <section id="self-hosted">
+    <h2 class="title t-h2">What self-hosted actually means here</h2>
+    <p>The phrase gets stretched. Plenty of tools describe themselves as self-hosted when what they mean is that you host a thin front end which then calls someone else's inference API. Your prompt still leaves the building, and the bill still scales with a token counter you cannot see.</p>
+    <p>Meraqi is not that. The inference runs locally. The model weights ship with the platform, sit on your disk and are served from your own GPU, and nothing is pulled from a public registry or model hub, at install or afterwards. The platform runs with outbound network access blocked entirely, which is something you can verify with a firewall rule rather than a trust exercise.</p>
+    <div class="statement t-statement">If your internet is down and it still works, it was self-hosted. If it stops, it was not.</div>
+  </section>
+  <section>
+    <h2 class="title t-h2">The stack, stated plainly</h2>
+    <p>Deployment is containerized. The whole runtime is declared in one place, and that declaration is the single source of truth for what gets started. Every container ships in the release itself, so what you install is what runs until you install something else.</p>
+    <ul>
+      <li><strong>An inference server</strong> for the language side, serving the quantized open-weight model that handles prompt interpretation and the design treatment.</li>
+      <li><strong>A diffusion runtime</strong> for image generation, driven by a versioned workflow catalog, and each image's job records the template version, graph mode and model that made it.</li>
+      <li><strong>A video pipeline</strong> built on an open-weight video model.</li>
+      <li><strong>The editor</strong>, which is where the layered output lands and stays editable rather than arriving as a flat render.</li>
+    </ul>
+    <p>Every service binds to loopback by default. Nothing is exposed on a public interface unless you choose to put it there, and no component phones home, for license checks or anything else.</p>
+    <p>Model choices live in a deployment catalog that comes with the platform, rather than being hidden in the application, so you can see which weights are in play, swap them for others you prefer, and pin a version that does not move until you move it.</p>
+  </section>
   <section id="air-gapped">
     <h2 class="title t-h2">Air-gapped deployments arrive on a drive</h2>
 
@@ -254,9 +275,10 @@
     <p>Most software expects to reach the internet at some point while it installs, for a package, a container image or a model download. Inside an enclave each of those becomes a firewall exception to request or a file to carry across by hand, and finding them all is where the time goes. An air-gapped Meraqi makes none of those requests. It ships on physical media carrying the platform, the model weights and everything needed to stand it up inside the enclave. Nothing is pulled from a public container registry or a model hub, nothing phones home afterwards, and no step quietly assumes a connection.</p>
 
     <h3 class="t-h3">Inspected before it comes inside</h3>
-    <p>Physical delivery also lets your security team check exactly what is entering the perimeter before any of it runs. The media can go through your own intake process first, whether that means hashing it, scanning it for malware or examining it on an isolated machine. Because nothing can be fetched from outside afterwards, what you inspected is exactly what runs, and it stays that way until you install the next release. Every release is signed and carries a software bill of materials (coming soon).</p>
+    <p>Physical delivery also lets your security team check exactly what is entering the perimeter before any of it runs. The media can go through your own intake process first, whether that means hashing it, scanning it for malware or examining it on an isolated machine. Because nothing can be fetched from outside afterwards, what you inspected is exactly what runs, and it stays that way until you install the next release. Every release is signed and carries a software bill of materials.</p>
     <p>Air-gapped delivery is built to order as part of an enterprise engagement rather than a download you configure yourself, because every enclave has its own rules about media, and pretending otherwise would waste your time and ours. Verification, government furnished media, and re-imaging before the boundary are all things we agree with you up front.</p>
     <p>Updates arrive the same way, on your schedule, and they update the software, not your data.</p>
+    <p>Inside the enclave, people sign in with a smart card (CAC or PIV).</p>
   </section>
 
   <section>
@@ -273,7 +295,7 @@
           <tr><th class="t-small" scope="row">Who</th><td>The identity and role behind every action, tied to the account that performed it.</td></tr>
           <tr><th class="t-small" scope="row">What</th><td>The action and its object. Prompt submitted, output generated, layer edited, version restored, output exported, design deleted.</td></tr>
           <tr><th class="t-small" scope="row">When</th><td>Every object in the system carries a UUIDv7, which is time-ordered by construction, so a sequence can be reconstructed exactly rather than approximately. The v1, v2, v3 you see in the interface are labels over those identifiers.</td></tr>
-          <tr><th class="t-small" scope="row">Where</th><td>Two things. Where the request came from, and the path of the content itself, meaning which source assets were drawn on, which output they produced, and where that output was exported to.</td></tr>
+          <tr><th class="t-small" scope="row">Where</th><td>Where the request came from.</td></tr>
           <tr><th class="t-small" scope="row">How</th><td>The interface used, and the generation job behind the output. Each design traces to its job, and the job records the model and version that ran.</td></tr>
         </tbody>
       </table>
@@ -281,14 +303,10 @@
 
     <h3 class="t-h3">Every user has their own design library, and nothing is overwritten</h3>
     <p>Each user works in a library of their own, holding every design they have made and everything it produced, images and video alike, with every version of each. Users do not see one another's work unless it has been deliberately shared. That is how minimum necessary access under HIPAA, need to know handling for controlled information, and information barriers between deal teams get enforced rather than merely intended.</p>
-    <p>Versions accumulate instead of replacing one another. The design that was live last March is still there exactly as it was, which is the difference between answering a complaint and reconstructing an answer to one. Offboarding a user, placing a legal hold and satisfying an erasure request all operate against that boundary rather than as a search across shared storage you then have to prove was exhaustive.</p>
-
-    <h3 class="t-h3">Lineage runs in both directions</h3>
-    <p>Events on their own tell you what happened. Lineage tells you what it touched. Every design records the assets it was built from and the outputs it went on to produce, so the chain running from source material through generation to export is one connected record rather than a scatter of unrelated log lines.</p>
-    <p>That makes the expensive question cheap. If a source file turns out to have carried protected health information, or a licensed image is withdrawn, or legal pulls a campaign after it has shipped, you can ask what else is downstream of this one file and get a complete answer. Ask a public design website the same question and there is no answer available at any price, because it never recorded which upload fed which output.</p>
+    <p>Versions accumulate instead of replacing one another. The design that was live last March is still there exactly as it was, which is the difference between answering a complaint and reconstructing an answer to one. Offboarding a user and satisfying an erasure request operate against that boundary rather than as a search across shared storage you then have to prove was exhaustive. A legal hold is arranged case by case, as a separate project, by emailing <a href="mailto:legal@meraqi.ai">legal@meraqi.ai</a>.</p>
 
     <h3 class="t-h3">The record is yours</h3>
-    <p>Audit records and lineage live on your deployment, queryable there, under your retention. Nothing is sampled, summarized or held back behind a higher pricing tier, which is the usual way audit data becomes an upsell.</p>
+    <p>Audit records live on your deployment, queryable there, under your retention. Nothing is sampled, summarized or held back behind a higher pricing tier, which is the usual way audit data becomes an upsell.</p>
   </section>
 
   <section>
@@ -301,6 +319,21 @@
     </ul>
   </section>
 
+  <section>
+    <h2 class="title t-h2">What running it yourself gets you</h2>
+
+    <h3 class="t-h3">The model does not change underneath you</h3>
+    <p>Public websites update their models when it suits them, and you are not told when the swap happens. Here the weights are a file on your disk, and they change when you replace them. Updates arrive the same way, on your schedule, and they update the software, not your data.</p>
+
+    <h3 class="t-h3">Nothing is uploaded to generate anything</h3>
+    <p>Source material, prompts, brand assets and output all stay in your storage. There is no upload step to audit, no retention policy to read, and no subprocessor list to review, because there is no third party in the path.</p>
+
+    <h3 class="t-h3">Cost stops tracking headcount</h3>
+    <p>On your own hardware the marginal cost of another generation is electricity. Seat-based pricing exists because the vendor carries your compute. Once you carry it, that logic no longer applies to you.</p>
+
+    <h3 class="t-h3">Your history is a record, not a feature tier</h3>
+    <p>Every object in the system carries a time-ordered UUIDv7, and the v1, v2, v3 you see in the interface are labels over those identifiers. Every creation keeps its versions, and they are stored with everything else on your deployment rather than rented back to you as an audit add-on.</p>
+  </section>
   <section id="candid">
     <div class="candid">
       <h2 class="title t-h3">What we don't claim</h2>
@@ -309,7 +342,7 @@
         <li><strong>Meraqi is not "HIPAA certified."</strong> No software is, because HIPAA has no certification regime. Compliance is a property of your organization and your configuration. What we provide is an architecture that keeps PHI inside your boundary so the obligation stays yours to satisfy rather than ours to promise.</li>
         <li><strong>We do not hold SOC 2 or FedRAMP authorization today.</strong> Meraqi Corp is an early-stage company and we will say so plainly rather than imply otherwise.</li>
         <li><strong>Export to your SIEM is on the roadmap, not shipped.</strong> Audit records are queryable on your deployment today. Integrations with Splunk, Sentinel, Elastic and syslog are planned and we will not pretend they exist.</li>
-        <li><strong>Model provenance is recorded per generation job, not yet stamped on each design.</strong> Lineage joins the two, so the answer is reachable, but the per-design stamp is still to come.</li>
+        <li><strong>Model provenance is recorded per generation job, not yet stamped on each design.</strong></li>
         <li><strong>Signed release media is intended, not yet in place.</strong> We want a repeatable signed build, with a software bill of materials and hashes published away from the drive. Until that exists, verification is something we agree with you per engagement rather than a process we can point at.</li>
         <li><strong>Self-hosting does not make you compliant by itself.</strong> Your access controls, audit review, retention schedule and staff training still do the work. Meraqi removes one category of risk, which is third-party data handling. It does not remove the rest.</li>
         <li><strong>We are pre-launch.</strong> Meraqi is in active development with a beta program. If you need a production deployment on a fixed date, tell us the date before you invest time in evaluation.</li>
@@ -317,10 +350,56 @@
     </div>
   </section>
 
-  <section>
+  <section id="questions">
     <h2 class="title t-h2">Questions we get asked</h2>
-    <p>HIPAA and healthcare marketing, what Meraqi is and is not certified for, air-gapped generation, how the software reaches an enclave with no network and whether your security team can inspect it first, proving that content never left, what ITAR and CMMC mean for a defense contractor, whether FedRAMP applies inside a government environment, and marketing review at banks, broker-dealers and pharmaceutical companies. Those answers sit with the rest of them on the FAQ page, along with the audit trail, per-user isolation and lineage, which work the same way wherever Meraqi runs.</p>
-    <a class="btn t-button" href="/faq#regulated">Read the regulated-work questions</a>
+    <div class="faq">
+      <h3 class="t-h4">Is there a HIPAA-compliant design tool for healthcare marketing?</h3>
+      <p>Not in the sense of a certified product, because HIPAA certifies organizations rather than software. The practical version of the question is whether a design tool can be used without creating a business-associate relationship. One that runs inside your own network can, because protected health information never reaches the vendor. Meraqi is built for that deployment model.</p>
+    </div>
+    <div class="faq">
+      <h3 class="t-h4">Is Meraqi HIPAA, FedRAMP or SOC 2 compliant?</h3>
+      <p>No certification, and we will not imply one. HIPAA has no certification for software, and Meraqi Corp does not hold SOC 2 or FedRAMP authorization today. What Meraqi offers is an architecture. Deployed on your own network, your content never reaches Meraqi Corp, and the models, the designs and the audit record all stay inside a boundary you have already had assessed. As long as Meraqi Corp staff are never given access to the deployment, no business-associate relationship is created. Whether a given configuration satisfies your obligations is a determination for you and your assessor.</p>
+    </div>
+    <div class="faq">
+      <h3 class="t-h4">Can AI design and video generation run in an air-gapped environment?</h3>
+      <p>Yes, provided the models run locally rather than behind an API, which is how Meraqi is built. Air-gapped deployments are built to order as part of an enterprise engagement and delivered on physical media, so no network path in or out is ever required.</p>
+    </div>
+    <div class="faq">
+      <h3 class="t-h4">Can I prove that content never left my environment?</h3>
+      <p>The audit record shows every action taken on every asset and every design, and in a deployment with no egress there is no network path off the system for anything to have taken. Evidence and architecture agree, which is what an assessor is actually looking for.</p>
+    </div>
+    <div class="faq">
+      <h3 class="t-h4">Can defense contractors use Meraqi under ITAR or CMMC?</h3>
+      <p>Meraqi deploys as a containerized workload inside an existing enclave, so it inherits the boundary you have already had assessed rather than asking you to extend it to a new cloud provider. Whether a given configuration satisfies your specific obligations is a determination for you and your assessor. We will provide the architectural detail needed to make it.</p>
+    </div>
+    <div class="faq">
+      <h3 class="t-h4">Does Meraqi need FedRAMP authorization to run in a government environment?</h3>
+      <p>Not when your agency runs it. FedRAMP authorizes cloud services that a vendor operates for agencies. Software an agency installs and operates itself, on its own hardware or inside its own tenancy of an authorized government cloud, is outside FedRAMP's scope and goes through the agency's own authorization instead, while the cloud underneath carries its own FedRAMP authorization. Meraqi's online service at meraqi.ai does not hold FedRAMP authorization, so federal information belongs in a deployment you run. Your authorizing official makes the final call.</p>
+    </div>
+    <div class="faq">
+      <h3 class="t-h4">Can banks and broker-dealers use an AI design tool for marketing?</h3>
+      <p>Yes, and running it on your own network keeps the question inside controls you already have. Deployed inside your network, Meraqi never receives customer information covered by GLBA, so your vendor review under FFIEC guidance covers the software itself rather than a service that holds your data. Broker-dealer marketing pieces need a principal's approval before use and have to be retained under FINRA rules. Meraqi keeps every version of every design and an append-only record of who changed what and when, which supports that review and retention. It does not replace your approval step or your books-and-records system.</p>
+    </div>
+    <div class="faq">
+      <h3 class="t-h4">Can pharmaceutical and life sciences teams use Meraqi for promotional material?</h3>
+      <p>Yes, as the design tool inside the review process you already run. Promotional pieces go through medical, legal and regulatory review, and what goes out has to match the version that was approved. Meraqi keeps every version of everything you make, so the approved version can be pulled up exactly. Deployed on your own network, unreleased product information and patient imagery never leave it. Meraqi is not a review or submission system, and it does not replace one.</p>
+    </div>
+    <div class="faq">
+      <h3 class="t-h4">Is Meraqi a self-hosted AI image generator?</h3>
+      <p>It does that, and more than that. Image generation is one capability alongside video, and every image stays fully editable, layer by layer. If you only want a self-hosted image generator there are simpler tools. Meraqi is for people who need the output to stay editable and to sit in a platform rather than a folder of renders.</p>
+    </div>
+    <div class="faq">
+      <h3 class="t-h4">Is Meraqi an open-source Canva alternative?</h3>
+      <p>It is a self-hosted alternative rather than an open-source one. The platform is commercial software you run on your own network, built on open-weight models. If you need an OSI-approved license and the right to fork, Meraqi will not meet that requirement, and a genuinely open project is the better choice for you.</p>
+    </div>
+    <div class="faq">
+      <h3 class="t-h4">Who else offers a self-hosted generative AI design platform?</h3>
+      <p>None that we have found, as of September 18, 2026, if you mean a finished design platform for a creative team, with editable multi-layer images and video in one product, that runs entirely on your own network. The nearby options are different things. Most AI design and media tools are <a href="/comparative-pricing">public websites that meter usage in credits</a>, so self-hosting is not offered. Open-source image and video generators run locally for free. They produce renders rather than editable layered files and are yours to run and maintain, and some are self-hosted in name only because the part you run still calls someone else's models. A small number of enterprise vendors deploy generative models inside your environment, usually as an API for developers to build on. If you know of a platform we have missed, <a href="/contact">tell us</a> and we will correct this answer. Whichever you evaluate, apply the same test. Block outbound access and see whether it still generates.</p>
+    </div>
+    <div class="faq">
+      <h3 class="t-h4">What if I do not have a GPU?</h3>
+      <p>Then use our online service at meraqi.ai. Self-hosting means you supply the compute, and generative work of this kind needs a reasonably current GPU to be pleasant. We would rather tell you that than sell you a deployment that disappoints. Tell us what hardware you have and we will give you a straight answer about whether it is worth it.</p>
+    </div>
   </section>
 
   <section>

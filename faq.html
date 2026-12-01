@@ -80,12 +80,10 @@
   <section class="hero">
     <div class="eyebrow t-eyebrow">Questions</div>
     <h1 class="title t-h1">Questions we get asked</h1>
-    <p class="lede t-lead">Everything people ask us about Meraqi, in one place. If yours is not here, <a href="/contact">ask us</a> and we will answer it and add it.</p>
+    <p class="lede t-lead">What people ask us about Meraqi and its online service. Questions about regulated work are on the <a href="/regulated-industries#questions">regulated industries page</a>. If yours is not here, <a href="/contact">ask us</a> and we will answer it and add it.</p>
     <nav class="jump" aria-label="Sections">
       <a class="t-label" href="#common">Common to all</a>
       <a class="t-label" href="#online">Online service</a>
-      <a class="t-label" href="#regulated">Regulated work</a>
-      <a class="t-label" href="#self-hosting">Self-hosting</a>
     </nav>
   </section>
 
@@ -143,10 +141,6 @@
     <h2 class="title t-h2">The online service at meraqi.ai</h2>
     <div class="sectnote t-caption">Plans and prices on the <a href="/pricing">pricing page</a></div>
 
-    <div class="faq">
-      <h3 class="t-h4">Is the online service the same product as the self-hosted one?</h3>
-      <p>It is the same platform. What differs is where it runs. At meraqi.ai it is one online service that individuals and businesses all share, and on your own network it is the same software running inside your own perimeter.</p>
-    </div>
 
     <div class="faq">
       <h3 class="t-h4">How do I sign in, and what is my password?</h3>
@@ -156,101 +150,6 @@
     <div class="faq">
       <h3 class="t-h4">What happens when I delete something?</h3>
       <p>Deletion is real. Anything you delete is permanently removed after a 30-day recovery window, which exists so that an accident stays recoverable rather than final.</p>
-    </div>
-  </section>
-
-  <section id="regulated">
-    <h2 class="title t-h2">Regulated and classified work</h2>
-    <div class="sectnote t-caption">More on the <a href="/regulated-industries">regulated industries page</a></div>
-
-    <div class="faq">
-      <h3 class="t-h4">Is there a HIPAA-compliant design tool for healthcare marketing?</h3>
-      <p>Not in the sense of a certified product, because HIPAA certifies organizations rather than software. The practical version of the question is whether a design tool can be used without creating a business-associate relationship. One that runs inside your own network can, because protected health information never reaches the vendor. Meraqi is built for that deployment model.</p>
-    </div>
-
-    <div class="faq">
-      <h3 class="t-h4">Is Meraqi HIPAA, FedRAMP or SOC 2 compliant?</h3>
-      <p>No certification, and we will not imply one. HIPAA has no certification for software, and Meraqi Corp does not hold SOC 2 or FedRAMP authorization today. What Meraqi offers is an architecture. Deployed on your own network, your content never reaches Meraqi Corp, and the models, the designs and the audit record all stay inside a boundary you have already had assessed. As long as Meraqi Corp staff are never given access to the deployment, no business-associate relationship is created. Whether a given configuration satisfies your obligations is a determination for you and your assessor.</p>
-    </div>
-
-    <div class="faq">
-      <h3 class="t-h4">Can AI design and video generation run in an air-gapped environment?</h3>
-      <p>Yes, provided the models run locally rather than behind an API, which is how Meraqi is built. Air-gapped deployments are built to order as part of an enterprise engagement and delivered on physical media, so no network path in or out is ever required.</p>
-    </div>
-
-    <div class="faq">
-      <h3 class="t-h4">How is air-gapped software delivered if the environment has no network?</h3>
-      <p>On physical media holding the platform, the model weights and everything needed to stand it up inside the enclave, so nothing is pulled from a public container registry or model hub and no firewall exception is needed. Government furnished media, or a re-image before the boundary, can be accommodated where your policy requires it. Updates ship the same way and on your schedule, so the model never changes underneath you.</p>
-    </div>
-
-    <div class="faq">
-      <h3 class="t-h4">Can our security team inspect the software before it enters the enclave?</h3>
-      <p>Yes. Air-gapped Meraqi arrives on physical media, so it can go through your own intake process first, whether that means hashing it, scanning it for malware or examining it on an isolated machine, before it goes near your network. Nothing is fetched from outside afterwards, so what you inspected is exactly what runs. Every release is signed and carries a software bill of materials (coming soon). The verification steps themselves are agreed with you per engagement.</p>
-    </div>
-
-    <div class="faq">
-      <h3 class="t-h4">Can I prove that content never left my environment?</h3>
-      <p>The audit record shows every action taken on every asset and every design, and in a deployment with no egress there is no network path off the system for anything to have taken. Evidence and architecture agree, which is what an assessor is actually looking for.</p>
-    </div>
-
-    <div class="faq">
-      <h3 class="t-h4">Can defense contractors use Meraqi under ITAR or CMMC?</h3>
-      <p>Meraqi deploys as a containerized workload inside an existing enclave, so it inherits the boundary you have already had assessed rather than asking you to extend it to a new cloud provider. Whether a given configuration satisfies your specific obligations is a determination for you and your assessor. We will provide the architectural detail needed to make it.</p>
-    </div>
-
-    <div class="faq">
-      <h3 class="t-h4">Does Meraqi need FedRAMP authorization to run in a government environment?</h3>
-      <p>Not when your agency runs it. FedRAMP authorizes cloud services that a vendor operates for agencies. Software an agency installs and operates itself, on its own hardware or inside its own tenancy of an authorized government cloud, is outside FedRAMP's scope and goes through the agency's own authorization instead, while the cloud underneath carries its own FedRAMP authorization. Meraqi's online service at meraqi.ai does not hold FedRAMP authorization, so federal information belongs in a deployment you run. Your authorizing official makes the final call.</p>
-    </div>
-
-    <div class="faq">
-      <h3 class="t-h4">Can banks and broker-dealers use an AI design tool for marketing?</h3>
-      <p>Yes, and running it on your own network keeps the question inside controls you already have. Deployed inside your network, Meraqi never receives customer information covered by GLBA, so your vendor review under FFIEC guidance covers the software itself rather than a service that holds your data. Broker-dealer marketing pieces need a principal's approval before use and have to be retained under FINRA rules. Meraqi keeps every version of every design and an append-only record of who changed what and when, which supports that review and retention. It does not replace your approval step or your books-and-records system.</p>
-    </div>
-
-    <div class="faq">
-      <h3 class="t-h4">Can pharmaceutical and life sciences teams use Meraqi for promotional material?</h3>
-      <p>Yes, as the design tool inside the review process you already run. Promotional pieces go through medical, legal and regulatory review, and what goes out has to match the version that was approved. Meraqi keeps every version of a design and records lineage in both directions, from the source files a design was built from to every export it produced, so the approved version and its sources can be pulled up exactly. Deployed on your own network, unreleased product information and patient imagery never leave it. Meraqi is not a review or submission system, and it does not replace one.</p>
-    </div>
-  </section>
-
-  <section id="self-hosting">
-    <h2 class="title t-h2">Running Meraqi on your own network</h2>
-    <div class="sectnote t-caption">More on the <a href="/self-hosted">self-hosted page</a></div>
-
-    <div class="faq">
-      <h3 class="t-h4">Is Meraqi a self-hosted AI image generator?</h3>
-      <p>It does that, and more than that. Image generation is one capability alongside video, and every image stays fully editable, layer by layer. If you only want a self-hosted image generator there are simpler tools. Meraqi is for people who need the output to stay editable and to sit in a platform rather than a folder of renders.</p>
-    </div>
-
-    <div class="faq">
-      <h3 class="t-h4">Is Meraqi an open-source Canva alternative?</h3>
-      <p>It is a self-hosted alternative rather than an open-source one. The platform is commercial software you run on your own network, built on open-weight models. If you need an OSI-approved license and the right to fork, Meraqi will not meet that requirement, and a genuinely open project is the better choice for you.</p>
-    </div>
-
-    <div class="faq">
-      <h3 class="t-h4">Who else offers a self-hosted generative AI design platform?</h3>
-      <p>None that we have found, as of September 18, 2026, if you mean a finished design platform for a creative team, with editable multi-layer images and video in one product, that runs entirely on your own network. The nearby options are different things. Most AI design and media tools are <a href="/comparative-pricing">public websites that meter usage in credits</a>, so self-hosting is not offered. Open-source image and video generators run locally for free. They produce renders rather than editable layered files and are yours to run and maintain, and some are self-hosted in name only because the part you run still calls someone else's models. A small number of enterprise vendors deploy generative models inside your environment, usually as an API for developers to build on. If you know of a platform we have missed, <a href="/contact">tell us</a> and we will correct this answer. Whichever you evaluate, apply the same test. Block outbound access and see whether it still generates.</p>
-    </div>
-
-    <div class="faq">
-      <h3 class="t-h4">Does it need an internet connection to generate anything?</h3>
-      <p>No. The model weights and every container arrive with the platform, so generation runs entirely locally and the platform operates with outbound access blocked. That is verifiable with a firewall rule rather than taken on trust.</p>
-    </div>
-
-    <div class="faq">
-      <h3 class="t-h4">What if I do not have a GPU?</h3>
-      <p>Then use our online service at meraqi.ai. Self-hosting means you supply the compute, and generative work of this kind needs a reasonably current GPU to be pleasant. We would rather tell you that than sell you a deployment that disappoints. Tell us what hardware you have and we will give you a straight answer about whether it is worth it.</p>
-    </div>
-
-    <div class="faq">
-      <h3 class="t-h4">Can I choose or swap the models?</h3>
-      <p>Yes. Model choices live in a deployment catalog that comes with the platform, rather than being hidden in the application, so you can see which weights are in use, substitute others, and pin a version that stays put until you decide to change it.</p>
-    </div>
-
-    <div class="faq">
-      <h3 class="t-h4">How does self-hosting affect pricing?</h3>
-      <p>Once you supply the compute, the marginal cost of a generation is electricity rather than a per-seat fee. Licensing for self-hosted deployment is handled separately from the online plans. See <a href="/pricing">pricing</a> for the online plans, and talk to us for a self-hosted quote.</p>
     </div>
   </section>
 
@@ -321,11 +220,6 @@
     },
     {
       "@type": "Question",
-      "name": "Is the online service the same product as the self-hosted one?",
-      "acceptedAnswer": {"@type":"Answer","text":"It is the same platform. What differs is where it runs. At meraqi.ai it is one online service that individuals and businesses all share, and on your own network it is the same software running inside your own perimeter."}
-    },
-    {
-      "@type": "Question",
       "name": "How do I sign in, and what is my password?",
       "acceptedAnswer": {"@type":"Answer","text":"There is no password. You sign in with an account you already have, Google or Microsoft today with more to come, or with a 6-digit code sent to your email or your phone. Nothing to remember, and nothing for us to store."}
     },
@@ -333,91 +227,6 @@
       "@type": "Question",
       "name": "What happens when I delete something?",
       "acceptedAnswer": {"@type":"Answer","text":"Deletion is real. Anything you delete is permanently removed after a 30-day recovery window, which exists so that an accident stays recoverable rather than final."}
-    },
-    {
-      "@type": "Question",
-      "name": "Is there a HIPAA-compliant design tool for healthcare marketing?",
-      "acceptedAnswer": {"@type":"Answer","text":"Not in the sense of a certified product, because HIPAA certifies organizations rather than software. The practical version of the question is whether a design tool can be used without creating a business-associate relationship. One that runs inside your own network can, because protected health information never reaches the vendor. Meraqi is built for that deployment model."}
-    },
-    {
-      "@type": "Question",
-      "name": "Is Meraqi HIPAA, FedRAMP or SOC 2 compliant?",
-      "acceptedAnswer": {"@type":"Answer","text":"No certification, and we will not imply one. HIPAA has no certification for software, and Meraqi Corp does not hold SOC 2 or FedRAMP authorization today. What Meraqi offers is an architecture. Deployed on your own network, your content never reaches Meraqi Corp, and the models, the designs and the audit record all stay inside a boundary you have already had assessed. As long as Meraqi Corp staff are never given access to the deployment, no business-associate relationship is created. Whether a given configuration satisfies your obligations is a determination for you and your assessor."}
-    },
-    {
-      "@type": "Question",
-      "name": "Can AI design and video generation run in an air-gapped environment?",
-      "acceptedAnswer": {"@type":"Answer","text":"Yes, provided the models run locally rather than behind an API, which is how Meraqi is built. Air-gapped deployments are built to order as part of an enterprise engagement and delivered on physical media, so no network path in or out is ever required."}
-    },
-    {
-      "@type": "Question",
-      "name": "How is air-gapped software delivered if the environment has no network?",
-      "acceptedAnswer": {"@type":"Answer","text":"On physical media holding the platform, the model weights and everything needed to stand it up inside the enclave, so nothing is pulled from a public container registry or model hub and no firewall exception is needed. Government furnished media, or a re-image before the boundary, can be accommodated where your policy requires it. Updates ship the same way and on your schedule, so the model never changes underneath you."}
-    },
-    {
-      "@type": "Question",
-      "name": "Can our security team inspect the software before it enters the enclave?",
-      "acceptedAnswer": {"@type":"Answer","text":"Yes. Air-gapped Meraqi arrives on physical media, so it can go through your own intake process first, whether that means hashing it, scanning it for malware or examining it on an isolated machine, before it goes near your network. Nothing is fetched from outside afterwards, so what you inspected is exactly what runs. Every release is signed and carries a software bill of materials (coming soon). The verification steps themselves are agreed with you per engagement."}
-    },
-    {
-      "@type": "Question",
-      "name": "Can I prove that content never left my environment?",
-      "acceptedAnswer": {"@type":"Answer","text":"The audit record shows every action taken on every asset and every design, and in a deployment with no egress there is no network path off the system for anything to have taken. Evidence and architecture agree, which is what an assessor is actually looking for."}
-    },
-    {
-      "@type": "Question",
-      "name": "Can defense contractors use Meraqi under ITAR or CMMC?",
-      "acceptedAnswer": {"@type":"Answer","text":"Meraqi deploys as a containerized workload inside an existing enclave, so it inherits the boundary you have already had assessed rather than asking you to extend it to a new cloud provider. Whether a given configuration satisfies your specific obligations is a determination for you and your assessor. We will provide the architectural detail needed to make it."}
-    },
-    {
-      "@type": "Question",
-      "name": "Does Meraqi need FedRAMP authorization to run in a government environment?",
-      "acceptedAnswer": {"@type":"Answer","text":"Not when your agency runs it. FedRAMP authorizes cloud services that a vendor operates for agencies. Software an agency installs and operates itself, on its own hardware or inside its own tenancy of an authorized government cloud, is outside FedRAMP's scope and goes through the agency's own authorization instead, while the cloud underneath carries its own FedRAMP authorization. Meraqi's online service at meraqi.ai does not hold FedRAMP authorization, so federal information belongs in a deployment you run. Your authorizing official makes the final call."}
-    },
-    {
-      "@type": "Question",
-      "name": "Can banks and broker-dealers use an AI design tool for marketing?",
-      "acceptedAnswer": {"@type":"Answer","text":"Yes, and running it on your own network keeps the question inside controls you already have. Deployed inside your network, Meraqi never receives customer information covered by GLBA, so your vendor review under FFIEC guidance covers the software itself rather than a service that holds your data. Broker-dealer marketing pieces need a principal's approval before use and have to be retained under FINRA rules. Meraqi keeps every version of every design and an append-only record of who changed what and when, which supports that review and retention. It does not replace your approval step or your books-and-records system."}
-    },
-    {
-      "@type": "Question",
-      "name": "Can pharmaceutical and life sciences teams use Meraqi for promotional material?",
-      "acceptedAnswer": {"@type":"Answer","text":"Yes, as the design tool inside the review process you already run. Promotional pieces go through medical, legal and regulatory review, and what goes out has to match the version that was approved. Meraqi keeps every version of a design and records lineage in both directions, from the source files a design was built from to every export it produced, so the approved version and its sources can be pulled up exactly. Deployed on your own network, unreleased product information and patient imagery never leave it. Meraqi is not a review or submission system, and it does not replace one."}
-    },
-    {
-      "@type": "Question",
-      "name": "Is Meraqi a self-hosted AI image generator?",
-      "acceptedAnswer": {"@type":"Answer","text":"It does that, and more than that. Image generation is one capability alongside video, and every image stays fully editable, layer by layer. If you only want a self-hosted image generator there are simpler tools. Meraqi is for people who need the output to stay editable and to sit in a platform rather than a folder of renders."}
-    },
-    {
-      "@type": "Question",
-      "name": "Is Meraqi an open-source Canva alternative?",
-      "acceptedAnswer": {"@type":"Answer","text":"It is a self-hosted alternative rather than an open-source one. The platform is commercial software you run on your own network, built on open-weight models. If you need an OSI-approved license and the right to fork, Meraqi will not meet that requirement, and a genuinely open project is the better choice for you."}
-    },
-    {
-      "@type": "Question",
-      "name": "Who else offers a self-hosted generative AI design platform?",
-      "acceptedAnswer": {"@type":"Answer","text":"None that we have found, as of September 18, 2026, if you mean a finished design platform for a creative team, with editable multi-layer images and video in one product, that runs entirely on your own network. The nearby options are different things. Most AI design and media tools are public websites that meter usage in credits, so self-hosting is not offered. Open-source image and video generators run locally for free. They produce renders rather than editable layered files and are yours to run and maintain, and some are self-hosted in name only because the part you run still calls someone else's models. A small number of enterprise vendors deploy generative models inside your environment, usually as an API for developers to build on. If you know of a platform we have missed, tell us and we will correct this answer. Whichever you evaluate, apply the same test. Block outbound access and see whether it still generates."}
-    },
-    {
-      "@type": "Question",
-      "name": "Does it need an internet connection to generate anything?",
-      "acceptedAnswer": {"@type":"Answer","text":"No. The model weights and every container arrive with the platform, so generation runs entirely locally and the platform operates with outbound access blocked. That is verifiable with a firewall rule rather than taken on trust."}
-    },
-    {
-      "@type": "Question",
-      "name": "What if I do not have a GPU?",
-      "acceptedAnswer": {"@type":"Answer","text":"Then use our online service at meraqi.ai. Self-hosting means you supply the compute, and generative work of this kind needs a reasonably current GPU to be pleasant. We would rather tell you that than sell you a deployment that disappoints. Tell us what hardware you have and we will give you a straight answer about whether it is worth it."}
-    },
-    {
-      "@type": "Question",
-      "name": "Can I choose or swap the models?",
-      "acceptedAnswer": {"@type":"Answer","text":"Yes. Model choices live in a deployment catalog that comes with the platform, rather than being hidden in the application, so you can see which weights are in use, substitute others, and pin a version that stays put until you decide to change it."}
-    },
-    {
-      "@type": "Question",
-      "name": "How does self-hosting affect pricing?",
-      "acceptedAnswer": {"@type":"Answer","text":"Once you supply the compute, the marginal cost of a generation is electricity rather than a per-seat fee. Licensing for self-hosted deployment is handled separately from the online plans. See pricing for the online plans, and talk to us for a self-hosted quote."}
     }
   ]
 }
