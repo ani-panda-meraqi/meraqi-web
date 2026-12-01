@@ -1,7 +1,7 @@
 /* ============================================================
    tokens.css - shared design tokens (colour palette + type)
 
-   Single source of truth for the Meraqi palette and font stacks.
+   Single source of truth for the Meraqi palette and the type system.
    Load on every page (before the page's own <style>):
        <link rel="stylesheet" href="assets/tokens.css"/>
    Relative path, so it also resolves in local file:// preview.
@@ -11,29 +11,184 @@
    --warn, --info and --accent-soft badge tokens plus color-scheme:dark
    (pricing pages). See /ARCHITECTURE.md.
 
-   Text on the coral accent uses --on-accent (navy, 5.3:1). Cream on
-   coral is 3.2:1 and fails WCAG AA at button sizes. Coral buttons hover
-   to --accent-hover (peach, 8.9:1 with navy text), never to a darker
-   coral. Pages reference these two with a literal fallback, because
-   files under /assets stay in browser caches for up to four hours.
+   Every colour of the shared header, footer and site.css is one of these tokens, so a palette change is
+   made here alone. --bg is the page; --bg-lift is
+   a surface lifted off it (the Built differently cards). --on-accent
+   and --accent-hover follow --bg and --accent-ink.
+
+   The type is one family, Hanken Grotesk, set by the roles of DESIGN_STANDARD.md section 3. The --type-* tokens and
+   the t-<role> classes after the two faces below are the shared type file, appended whole. A page names a role and
+   never a value.
+
+   Text on the coral accent uses --on-accent (navy). Cream on coral is
+   3.2:1 and fails WCAG AA at button sizes. Coral buttons hover to
+   --accent-hover (peach), never to a darker coral. Pages reference these
+   two with a literal fallback, because files under /assets stay in
+   browser caches for up to four hours.
    ============================================================ */
 :root{
-  --bg: #001533;
+  --bg: #000a1a;
+  --bg-lift: #00112a;
   --bg-soft: #04223f;
   --card: #082c4d;
   --ink: #eef1ec;
   --cream-pure: #f7f8f4;
+  --title: #ffffff;
   --accent: #ee5a34;
   --accent-deep: #d8421f;
   --accent-ink: #f6a085;
-  --on-accent: #001533;
-  --accent-hover: #f6a085;
+  --on-accent: var(--bg);
+  --accent-hover: var(--accent-ink);
   --muted: #95a9bf;
   --muted-dim: #7a8ea3;
   --line: rgba(238,241,236,0.10);
   --line-strong: rgba(238,241,236,0.20);
   --wrap: 1200px;
-  --fdisplay: "Bodoni Moda", "Didot", Georgia, serif;
-  --fbody: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --fmono: "JetBrains Mono", ui-monospace, monospace;
 }
+
+/* The two faces, the app's Hanken Grotesk 3.014 files copied byte for byte into assets/fonts/ (roman and its drawn
+   italic). Greek is left out of the range, so every Greek letter falls back to one face together. */
+@font-face{font-family:"Meraqi Hanken Grotesk";src:url("fonts/HankenGrotesk-wght.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-036F, U+0400-1EFF, U+2000-10FFFF}
+@font-face{font-family:"Meraqi Hanken Grotesk";src:url("fonts/HankenGrotesk-Italic-wght.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap;unicode-range:U+0000-036F, U+0400-1EFF, U+2000-10FFFF}
+
+/* ============================================================
+   Meraqi type system, variant Bold (Heavier titles, tighter, more contrast between levels.)
+   One family, Hanken Grotesk 3.014 (variable weight 100-900, drawn italic), for every surface: meraqi.ai, the app at
+   app.meraqi.ai and dev.meraqi.ai, jewels.meraqi.ai and jewel.meraqi.ai. It replaces Bodoni Moda titles and
+   JetBrains Mono labels. Hierarchy is made by size, weight and tracking alone.
+
+   Both meraqi-web's assets/tokens.css and the app's globals.css take this file as it is: plain custom properties
+   and .t-<role> classes. In the app each class is wrapped once in an @utility of the same name. A page names the
+   role and never a value. Sizes are for a Persuade surface; an Operate surface sets <html data-type-surface="operate">.
+
+   Floors: no text under 12 px, no italic under 16 px, no text over a picture without a scrim, body text at least 4.5:1.
+   ============================================================ */
+:root{
+  --type-font: "Meraqi Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Colour roles are DESIGN_STANDARD section 4. The fallback chain reads the app's names (--color-*) first and the site's (--ink and the rest) second. */
+  --type-title: var(--color-title, var(--title, #ffffff));
+  --type-ink: var(--color-ink, var(--ink, #eef1ec));
+  --type-muted: var(--color-muted, var(--muted, #95a9bf));
+  --type-peach: var(--color-accent-ink, var(--accent-ink, #f6a085));
+  --type-tagline: var(--color-tagline, #b3c1d0);
+  --type-on-accent: var(--color-on-accent, var(--on-accent, #000a1a));
+  --type-display-size: clamp(64px, 9.7vw, 140px);
+  --type-display-weight: 700;
+  --type-display-lh: 0.98;
+  --type-display-track: -0.045em;
+  --type-hero-size: clamp(35px, 4.6vw, 66px);
+  --type-hero-weight: 300;
+  --type-hero-lh: 1.1;
+  --type-hero-track: -0.02em;
+  --type-h1-size: clamp(34px, 3.6vw, 52px);
+  --type-h1-weight: 700;
+  --type-h1-lh: 1.1;
+  --type-h1-track: -0.03em;
+  --type-h2-size: clamp(32px, 3.3vw, 48px);
+  --type-h2-weight: 700;
+  --type-h2-lh: 1.12;
+  --type-h2-track: -0.028em;
+  --type-h3-size: clamp(23px, 2vw, 30px);
+  --type-h3-weight: 700;
+  --type-h3-lh: 1.2;
+  --type-h3-track: -0.02em;
+  --type-h4-size: clamp(18px, 1.4vw, 20px);
+  --type-h4-weight: 700;
+  --type-h4-lh: 1.3;
+  --type-h4-track: -0.01em;
+  --type-statement-size: clamp(22px, 2.3vw, 32px);
+  --type-statement-weight: 500;
+  --type-statement-lh: 1.35;
+  --type-statement-track: -0.015em;
+  --type-lead-size: clamp(19px, 1.55vw, 22px);
+  --type-lead-weight: 400;
+  --type-lead-lh: 1.5;
+  --type-lead-track: 0em;
+  --type-body-size: clamp(17px, 1.25vw, 18px);
+  --type-body-weight: 400;
+  --type-body-lh: 1.6;
+  --type-body-track: 0em;
+  --type-small-size: 15px;
+  --type-small-weight: 400;
+  --type-small-lh: 1.5;
+  --type-small-track: 0em;
+  --type-caption-size: 13px;
+  --type-caption-weight: 400;
+  --type-caption-lh: 1.45;
+  --type-caption-track: 0em;
+  --type-eyebrow-size: 14px;
+  --type-eyebrow-weight: 700;
+  --type-eyebrow-lh: 1.4;
+  --type-eyebrow-track: 0.14em;
+  --type-label-size: 12px;
+  --type-label-weight: 700;
+  --type-label-lh: 1.4;
+  --type-label-track: 0.12em;
+  --type-button-size: 15px;
+  --type-button-weight: 700;
+  --type-button-lh: 1.2;
+  --type-button-track: 0em;
+  --type-nav-size: 15px;
+  --type-nav-weight: 600;
+  --type-nav-lh: 1.3;
+  --type-nav-track: 0em;
+  --type-footlink-size: 15px;
+  --type-footlink-weight: 500;
+  --type-footlink-lh: 1.4;
+  --type-footlink-track: 0em;
+  --type-tagline-size: 14px;
+  --type-tagline-weight: 500;
+  --type-tagline-lh: 1.35;
+  --type-tagline-track: 0.01em;
+  --type-slogan-size: 17px;
+  --type-slogan-weight: 600;
+  --type-slogan-lh: 1.25;
+  --type-slogan-track: 0em;
+  --type-accentline-size: clamp(18px, 1.4vw, 20px);
+  --type-accentline-weight: 700;
+  --type-accentline-lh: 1.3;
+  --type-accentline-track: 0em;
+  --type-num-weight: 600;
+  --type-num-track: 0em;
+}
+/* Operate surfaces (the app's tools, sign-in, legal and account pages) set <html data-type-surface="operate">: the same roles, one step denser. */
+:root[data-type-surface="operate"]{
+  --type-hero-size: clamp(32px, 3.3vw, 48px);
+  --type-h1-size: clamp(30px, 3.6vw, 36px);
+  --type-h2-size: clamp(22px, 1.9vw, 24px);
+  --type-h3-size: 18px;
+  --type-h4-size: 16px;
+  --type-body-size: 14px;
+  --type-small-size: 13px;
+  --type-caption-size: 12px;
+  --type-eyebrow-size: 13px;
+  --type-button-size: 14px;
+  --type-nav-size: 14px;
+  --type-footlink-size: 13px;
+}
+@media (max-width: 860px){ :root{ --type-tagline-size: 13px; } }
+.t-display{font-family:var(--type-font);font-size:var(--type-display-size);font-weight:var(--type-display-weight);line-height:var(--type-display-lh);letter-spacing:var(--type-display-track);font-style:normal;text-transform:none;color:var(--type-title);text-wrap:balance}
+.t-hero{font-family:var(--type-font);font-size:var(--type-hero-size);font-weight:var(--type-hero-weight);line-height:var(--type-hero-lh);letter-spacing:var(--type-hero-track);font-style:normal;text-transform:none;color:var(--type-title);text-wrap:balance}
+.t-h1{font-family:var(--type-font);font-size:var(--type-h1-size);font-weight:var(--type-h1-weight);line-height:var(--type-h1-lh);letter-spacing:var(--type-h1-track);font-style:normal;text-transform:none;color:var(--type-title);text-wrap:balance}
+.t-h2{font-family:var(--type-font);font-size:var(--type-h2-size);font-weight:var(--type-h2-weight);line-height:var(--type-h2-lh);letter-spacing:var(--type-h2-track);font-style:normal;text-transform:none;color:var(--type-title);text-wrap:balance}
+.t-h3{font-family:var(--type-font);font-size:var(--type-h3-size);font-weight:var(--type-h3-weight);line-height:var(--type-h3-lh);letter-spacing:var(--type-h3-track);font-style:normal;text-transform:none;color:var(--type-title);text-wrap:balance}
+.t-h4{font-family:var(--type-font);font-size:var(--type-h4-size);font-weight:var(--type-h4-weight);line-height:var(--type-h4-lh);letter-spacing:var(--type-h4-track);font-style:normal;text-transform:none;color:var(--type-title);text-wrap:balance}
+.t-statement{font-family:var(--type-font);font-size:var(--type-statement-size);font-weight:var(--type-statement-weight);line-height:var(--type-statement-lh);letter-spacing:var(--type-statement-track);font-style:normal;text-transform:none;color:var(--type-title);text-wrap:balance}
+.t-lead{font-family:var(--type-font);font-size:var(--type-lead-size);font-weight:var(--type-lead-weight);line-height:var(--type-lead-lh);letter-spacing:var(--type-lead-track);font-style:normal;text-transform:none;color:var(--type-ink);text-wrap:balance}
+.t-lead-accent{font-style:italic;color:var(--type-peach)}
+.t-body{font-family:var(--type-font);font-size:var(--type-body-size);font-weight:var(--type-body-weight);line-height:var(--type-body-lh);letter-spacing:var(--type-body-track);font-style:normal;text-transform:none;color:var(--type-ink);text-wrap:pretty}
+.t-small{font-family:var(--type-font);font-size:var(--type-small-size);font-weight:var(--type-small-weight);line-height:var(--type-small-lh);letter-spacing:var(--type-small-track);font-style:normal;text-transform:none;color:var(--type-ink);text-wrap:pretty}
+.t-caption{font-family:var(--type-font);font-size:var(--type-caption-size);font-weight:var(--type-caption-weight);line-height:var(--type-caption-lh);letter-spacing:var(--type-caption-track);font-style:normal;text-transform:none;color:var(--type-muted);text-wrap:pretty}
+.t-eyebrow,.t-subtitle{font-family:var(--type-font);font-size:var(--type-eyebrow-size);font-weight:var(--type-eyebrow-weight);line-height:var(--type-eyebrow-lh);letter-spacing:var(--type-eyebrow-track);font-style:normal;text-transform:uppercase;color:var(--type-peach);font-variant-numeric:tabular-nums}
+.t-label{font-family:var(--type-font);font-size:var(--type-label-size);font-weight:var(--type-label-weight);line-height:var(--type-label-lh);letter-spacing:var(--type-label-track);font-style:normal;text-transform:uppercase;color:var(--type-muted);font-variant-numeric:tabular-nums}
+.t-button{font-family:var(--type-font);font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);font-style:normal;text-transform:none}
+.t-nav{font-family:var(--type-font);font-size:var(--type-nav-size);font-weight:var(--type-nav-weight);line-height:var(--type-nav-lh);letter-spacing:var(--type-nav-track);font-style:normal;text-transform:none;color:var(--type-ink)}
+.t-footlink{font-family:var(--type-font);font-size:var(--type-footlink-size);font-weight:var(--type-footlink-weight);line-height:var(--type-footlink-lh);letter-spacing:var(--type-footlink-track);font-style:normal;text-transform:none;color:var(--type-ink)}
+.t-tagline{font-family:var(--type-font);font-size:var(--type-tagline-size);font-weight:var(--type-tagline-weight);line-height:var(--type-tagline-lh);letter-spacing:var(--type-tagline-track);font-style:italic;text-transform:none;color:var(--type-peach)}
+.t-slogan{font-family:var(--type-font);font-size:var(--type-slogan-size);font-weight:var(--type-slogan-weight);line-height:var(--type-slogan-lh);letter-spacing:var(--type-slogan-track);font-style:italic;text-transform:none;color:var(--type-peach)}
+.t-accent{font-style:italic;font-weight:inherit;font-size:inherit;line-height:inherit;letter-spacing:inherit;color:var(--type-peach);margin-inline-end:.06em}
+.t-hero .t-accent{font-weight:700;font-style:normal}
+.t-accentline{font-family:var(--type-font);font-size:var(--type-accentline-size);font-weight:var(--type-accentline-weight);line-height:var(--type-accentline-lh);letter-spacing:var(--type-accentline-track);font-style:italic;text-transform:none;color:var(--type-peach)}
+.t-num{font-variant-numeric:tabular-nums;font-weight:var(--type-num-weight);letter-spacing:var(--type-num-track)}
+.t-subtitle{color:var(--type-title)}
+.t-on-accent,.t-on-accent .t-accent{color:var(--type-on-accent)}

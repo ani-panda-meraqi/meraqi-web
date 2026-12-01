@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Meraqi · DoD Edition · Capability Pitch</title>
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon.png"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/tokens.css?v=2026-12-01"/>
 <style>
   :root{
     --bg:#001533; --bg-soft:#04223f; --card:#082c4d;
@@ -17,13 +15,10 @@
     --line:rgba(238,241,236,0.10); --line-strong:rgba(238,241,236,0.20);
     --good:#5fbf8f; --good-soft:rgba(95,191,143,0.12);
     --warn:#d9a441; --warn-soft:rgba(217,164,65,0.12);
-    --fdisplay:"Bodoni Moda","Didot",Georgia,serif;
-    --fbody:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    --fmono:"JetBrains Mono",ui-monospace,monospace;
   }
   *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
   html{ -webkit-text-size-adjust:100%; }
-  body{ background:#000a1c; color:var(--ink); font-family:var(--fbody); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  body{ background:#000a1c; color:var(--ink); font-family:var(--type-font); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
   b,strong{ color:var(--cream-pure); font-weight:600; }
   em{ font-style:italic; }
   ::selection{ background:var(--accent); color:var(--cream-pure); }
@@ -41,28 +36,28 @@
   .glow.bl{ top:auto; right:auto; bottom:-16vw; left:-12vw; width:38vw; height:38vw; background:radial-gradient(circle, rgba(238,90,52,0.10) 0%, transparent 62%); }
   .inner{ position:relative; z-index:2; width:100%; max-width:1180px; margin:0 auto; }
 
-  .eyebrow{ font-family:var(--fmono); font-size:clamp(10px,0.86vw,13px); font-weight:500; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:12px; }
+  .eyebrow{ font-family:var(--type-font); font-size:clamp(12px,0.86vw,13px); font-weight:500; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:12px; }
   .eyebrow::after{ content:""; height:1px; flex:1; max-width:120px; background:linear-gradient(90deg,var(--accent),transparent); }
-  .kicker{ font-family:var(--fmono); font-size:clamp(10px,0.82vw,12px); letter-spacing:0.14em; text-transform:uppercase; color:var(--muted-dim); }
+  .kicker{ font-family:var(--type-font); font-size:clamp(12px,0.82vw,12px); letter-spacing:0.14em; text-transform:uppercase; color:var(--muted-dim); }
 
-  h1{ font-family:var(--fdisplay); font-optical-sizing:auto; font-weight:600; letter-spacing:-0.018em; color:var(--cream-pure); line-height:1.0; text-wrap:balance; }
-  h2{ font-family:var(--fdisplay); font-optical-sizing:auto; font-weight:600; letter-spacing:-0.015em; color:var(--cream-pure); line-height:1.04; text-wrap:balance; }
+  h1{ font-family:var(--type-font); font-optical-sizing:auto; font-weight:600; letter-spacing:-0.018em; color:var(--cream-pure); line-height:1.0; text-wrap:balance; }
+  h2{ font-family:var(--type-font); font-optical-sizing:auto; font-weight:600; letter-spacing:-0.015em; color:var(--cream-pure); line-height:1.04; text-wrap:balance; }
   h1 em,h2 em,.lead em{ font-style:italic; font-weight:500; color:var(--accent-ink); }
   .h-xl{ font-size:clamp(40px,6.6vw,104px); }
   .h-lg{ font-size:clamp(28px,4.2vw,58px); }
   .h-md{ font-size:clamp(22px,2.9vw,38px); }
-  .lead{ font-size:clamp(15px,1.5vw,22px); line-height:1.5; color:var(--muted); max-width:62ch; }
+  .lead{ font-size:clamp(16px,1.5vw,22px); line-height:1.5; color:var(--muted); max-width:62ch; }
   .lead.wide{ max-width:80ch; }
   .slide-head{ margin-bottom:clamp(20px,3.2vh,40px); }
   .slide-head .eyebrow{ margin-bottom:15px; }
 
-  .chrome{ position:absolute; z-index:3; left:5vw; right:5vw; bottom:2.4vh; display:flex; align-items:center; justify-content:space-between; font-family:var(--fmono); font-size:13px; letter-spacing:0.06em; color:var(--muted-dim); }
+  .chrome{ position:absolute; z-index:3; left:5vw; right:5vw; bottom:2.4vh; display:flex; align-items:center; justify-content:space-between; font-family:var(--type-font); font-size:13px; letter-spacing:0.06em; color:var(--muted-dim); }
   .chrome .b{ display:flex; align-items:center; gap:14px; }
   .chrome .b img{ height:28px; width:auto; opacity:0.92; }
-  .chrome .b span{ font-family:var(--fbody); font-size:14px; letter-spacing:0.01em; color:var(--muted); white-space:nowrap; }
+  .chrome .b span{ font-family:var(--type-font); font-size:14px; letter-spacing:0.01em; color:var(--muted); white-space:nowrap; }
   .chrome .pg b{ color:var(--accent-ink); font-weight:500; }
 
-  .pill{ display:inline-flex; align-items:center; gap:9px; font-family:var(--fmono); font-size:clamp(10px,0.8vw,12px); font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); background:rgba(238,90,52,0.09); border:1px solid rgba(238,90,52,0.28); padding:7px 15px; border-radius:100px; }
+  .pill{ display:inline-flex; align-items:center; gap:9px; font-family:var(--type-font); font-size:clamp(12px,0.8vw,12px); font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); background:rgba(238,90,52,0.09); border:1px solid rgba(238,90,52,0.28); padding:7px 15px; border-radius:100px; }
   .pill .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(238,90,52,0.14); }
 
   .cols{ display:grid; gap:clamp(14px,1.5vw,24px); }
@@ -71,7 +66,7 @@
   .split{ display:grid; grid-template-columns:1.02fr 0.98fr; gap:clamp(26px,4vw,60px); align-items:center; }
 
   .card{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:clamp(15px,1.5vw,23px); }
-  .card h4{ font-family:var(--fdisplay); font-weight:600; font-size:clamp(16px,1.5vw,22px); color:var(--cream-pure); line-height:1.14; margin-bottom:8px; }
+  .card h4{ font-family:var(--type-font); font-weight:600; font-size:clamp(16px,1.5vw,22px); color:var(--cream-pure); line-height:1.14; margin-bottom:8px; }
   .card p{ font-size:clamp(12.5px,1vw,15px); line-height:1.52; color:var(--muted); }
   .card p b{ color:var(--cream-pure); }
   .card.accent{ border-color:rgba(238,90,52,0.34); background:linear-gradient(155deg, rgba(238,90,52,0.10) 0%, var(--card) 60%); }
@@ -81,7 +76,7 @@
   ul.ticks li::before{ content:""; position:absolute; left:0; top:0.34em; width:15px; height:15px; border-radius:50%; background:rgba(238,90,52,0.16); box-shadow:inset 0 0 0 1.5px var(--accent); }
   ul.ticks li b{ color:var(--cream-pure); }
 
-  .title-meta{ display:flex; flex-wrap:wrap; gap:10px 24px; margin-top:26px; font-family:var(--fmono); font-size:clamp(11px,1vw,13.5px); letter-spacing:0.04em; color:var(--muted); }
+  .title-meta{ display:flex; flex-wrap:wrap; gap:10px 24px; margin-top:26px; font-family:var(--type-font); font-size:clamp(12px,1vw,13.5px); letter-spacing:0.04em; color:var(--muted); }
   .title-meta .s{ color:var(--accent); }
 
   .vwrap{ min-width:0; }
@@ -89,9 +84,9 @@
   .vfull{ margin-top:4px; }
   .vfull.center svg{ max-width:980px; max-height:44vh; margin:0 auto; }
   .vwrap svg{ max-height:58vh; }
-  .vcap{ font-family:var(--fmono); font-size:clamp(9.5px,0.8vw,11.5px); letter-spacing:0.1em; text-transform:uppercase; color:var(--muted-dim); text-align:center; margin-top:10px; }
+  .vcap{ font-family:var(--type-font); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted-dim); text-align:center; margin-top:10px; }
   .vcap.crit{ color:var(--accent-ink); }
-  .marker{ font-family:var(--fmono); font-size:clamp(10px,0.85vw,12px); letter-spacing:0.05em; text-transform:uppercase; line-height:1.6; color:var(--muted-dim); background:var(--bg-soft); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:0 10px 10px 0; padding:10px 14px; margin-top:16px; }
+  .marker{ font-family:var(--type-font); font-size:clamp(12px,0.85vw,12px); letter-spacing:0.05em; text-transform:uppercase; line-height:1.6; color:var(--muted-dim); background:var(--bg-soft); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:0 10px 10px 0; padding:10px 14px; margin-top:16px; }
 
   /* svg shared · dark theme */
   svg .box{ fill:var(--card); stroke:var(--line-strong); stroke-width:1.5; }
@@ -101,10 +96,10 @@
   svg .box.warn{ fill:var(--warn-soft); stroke:var(--warn); }
   svg .box.bad{ fill:rgba(216,66,31,0.16); stroke:var(--accent-deep); }
   svg .box.dead{ fill:var(--accent-deep); stroke:var(--accent-deep); }
-  svg .t{ font-family:var(--fbody); font-size:13.5px; font-weight:600; fill:var(--cream-pure); }
+  svg .t{ font-family:var(--type-font); font-size:13.5px; font-weight:600; fill:var(--cream-pure); }
   svg .t.inv{ fill:#fff7ef; }
-  svg .st{ font-family:var(--fbody); font-size:11.5px; fill:var(--muted); }
-  svg .el{ font-family:var(--fmono); font-size:9.5px; letter-spacing:0.06em; fill:var(--muted-dim); text-transform:uppercase; }
+  svg .st{ font-family:var(--type-font); font-size:12px; fill:var(--muted); }
+  svg .el{ font-family:var(--type-font); font-size:12px; letter-spacing:0.06em; fill:var(--muted-dim); text-transform:uppercase; }
   svg .el.crit{ fill:var(--accent-ink); }
   svg .ln{ fill:none; stroke:var(--muted-dim); stroke-width:1.5; }
   svg .ln.loop{ stroke-dasharray:5 4; }
@@ -116,7 +111,7 @@
   .navdots{ position:fixed; z-index:40; right:18px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:9px; }
   .navdots a{ width:8px; height:8px; border-radius:50%; background:var(--line-strong); transition:transform .15s, background .15s; }
   .navdots a:hover,.navdots a.active{ background:var(--accent); transform:scale(1.4); }
-  .hint{ position:fixed; z-index:40; left:50%; bottom:12px; transform:translateX(-50%); font-family:var(--fmono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted-dim); background:rgba(0,10,28,0.7); border:1px solid var(--line); padding:6px 14px; border-radius:100px; backdrop-filter:blur(6px); transition:opacity .4s; }
+  .hint{ position:fixed; z-index:40; left:50%; bottom:12px; transform:translateX(-50%); font-family:var(--type-font); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted-dim); background:rgba(0,10,28,0.7); border:1px solid var(--line); padding:6px 14px; border-radius:100px; backdrop-filter:blur(6px); transition:opacity .4s; }
 
   @media (max-width:860px){
     .split,.c2{ grid-template-columns:1fr; }
@@ -130,10 +125,10 @@
   .dnav{ position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; gap:18px; height:70px; padding:0 7vw; background:rgba(0,10,28,0.72); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
   .dnav .brand{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-decoration:none; flex:none; }
   .dnav .brand img{ height:42px; width:auto; display:block; }
-  .dnav .brand .strap{ font-family:var(--fbody); font-size:12px; color:var(--muted); white-space:nowrap; }
+  .dnav .brand .strap{ font-family:var(--type-font); font-size:12px; color:var(--muted); white-space:nowrap; }
   .dnav .links{ display:flex; align-items:center; gap:3px; margin:0 auto; overflow-x:auto; scrollbar-width:none; }
   .dnav .links::-webkit-scrollbar{ display:none; }
-  .dnav .links a{ font-family:var(--fmono); font-size:10.5px; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted-dim); text-decoration:none; padding:6px 9px; border-radius:6px; white-space:nowrap; transition:color .15s, background .15s; }
+  .dnav .links a{ font-family:var(--type-font); font-size:12px; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted-dim); text-decoration:none; padding:6px 9px; border-radius:6px; white-space:nowrap; transition:color .15s, background .15s; }
   .dnav .links a:hover,.dnav .links a.active{ color:var(--cream-pure); background:rgba(238,90,52,0.14); }
   @media (max-width:900px){ .dnav .brand .strap{ display:none; } .dnav{ padding:0 5vw; } }
   @media print{
@@ -149,8 +144,8 @@
     .slide:last-child{ page-break-after:auto; }
     .glow{ width:563px; height:563px; top:-179px; right:-128px; }
     .glow.bl{ top:auto; right:auto; bottom:-205px; left:-154px; width:486px; height:486px; }
-    .eyebrow{ font-size:11px; }
-    .kicker{ font-size:10.5px; }
+    .eyebrow{ font-size:12px; }
+    .kicker{ font-size:12px; }
     .h-xl{ font-size:84px; }
     .h-lg{ font-size:54px; }
     .h-md{ font-size:37px; }
@@ -158,7 +153,7 @@
     .slide-head{ margin-bottom:23px; }
     .slide-head .eyebrow{ margin-bottom:15px; }
     .chrome{ left:64px; right:64px; bottom:17px; }
-    .pill{ font-size:10.5px; }
+    .pill{ font-size:12px; }
     .cols{ gap:19px; }
     .split{ grid-template-columns:1.02fr 0.98fr; gap:51px; }
     .c2{ grid-template-columns:1fr 1fr; }
@@ -169,8 +164,8 @@
     ul.ticks{ gap:9px; }
     ul.ticks li{ font-size:14.3px; }
     .title-meta{ font-size:12.8px; }
-    .vcap{ font-size:10.2px; }
-    .marker{ font-size:10.9px; }
+    .vcap{ font-size:12px; }
+    .marker{ font-size:12px; }
     .vfull.center svg{ max-width:980px; max-height:300px; }
     .vwrap svg{ max-height:400px; }
   }
@@ -179,7 +174,7 @@
 </head>
 <body>
 <header class="dnav">
-  <a class="brand" href="#s1"><img src="/assets/meraqi-logo.svg" alt="Meraqi"/><span class="strap">Elegant, Simple, Sovereign and Secure</span></a>
+  <a class="brand" href="/" aria-label="Meraqi home"><img src="/assets/meraqi-logo.svg" alt="Meraqi"/><span class="strap">Elegant, Simple, Sovereign and Secure</span></a>
   <nav class="links">
     <a href="#s1">Home</a>
     <a href="#s2">Vulnerability</a>
@@ -232,11 +227,11 @@
       </div>
       <div class="title-meta">
         <span>Anirudha Panda <span class="s">·</span> Founder and Principal Investigator</span>
-        <span>A product of Meraqi Corp</span>
+        <span>Made by Meraqi Corp</span>
         <span class="s">2026-09-13 · Version 1.1</span>
       </div>
     </div>
-    <div class="chrome"><div class="b"><img src="/assets/meraqi-logo.svg" alt="Meraqi"/><span>Elegant, Simple, Sovereign and Secure</span><span style="font-size:10.5px;opacity:.6;">· Property of Meraqi · meraqi.ai · A product of Meraqi Corp · Evaluation only · Do not redistribute</span></div><div class="pg"><b>01 / 06</b></div></div>
+    <div class="chrome"><div class="b"><img src="/assets/meraqi-logo.svg" alt="Meraqi"/><span>Elegant, Simple, Sovereign and Secure</span><span style="font-size:12px;color:var(--muted);">· Property of Meraqi · meraqi.ai · Made by Meraqi Corp · Evaluation only · Do not redistribute</span></div><div class="pg"><b>01 / 06</b></div></div>
   </section>
 
   <!-- 2 · THE OPERATIONAL VULNERABILITY -->
@@ -275,7 +270,7 @@
         </div>
       </div>
     </div>
-    <div class="chrome"><div class="b"><img src="/assets/meraqi-logo.svg" alt="Meraqi"/><span>Elegant, Simple, Sovereign and Secure</span><span style="font-size:10.5px;opacity:.6;">· Property of Meraqi · meraqi.ai · A product of Meraqi Corp · Evaluation only · Do not redistribute</span></div><div class="pg"><b>02 / 06</b></div></div>
+    <div class="chrome"><div class="b"><img src="/assets/meraqi-logo.svg" alt="Meraqi"/><span>Elegant, Simple, Sovereign and Secure</span><span style="font-size:12px;color:var(--muted);">· Property of Meraqi · meraqi.ai · Made by Meraqi Corp · Evaluation only · Do not redistribute</span></div><div class="pg"><b>02 / 06</b></div></div>
   </section>
 
   <!-- 3 · THE TECHNICAL INNOVATION -->
@@ -287,9 +282,9 @@
         <h2 class="h-lg">Deterministic Admission Control and <em>Isolated Execution</em></h2>
       </div>
       <div class="cols c3" style="margin-bottom:clamp(14px,2.4vh,24px);">
-        <div class="card"><h4>Mathematical certainty</h4><p>Every mission request is validated against a pre-calibrated hardware memory ledger before dispatch. If a job does not fit, it cannot execute.</p></div>
-        <div class="card"><h4>Hard container isolation</h4><p>Core control planes (Postgres, Redis, API) are firewalled from the AI data layer with strict kernel priority constraints (oom_score_adj).</p></div>
-        <div class="card accent"><h4>Zero host impact</h4><p>A failure in a heavy generation pipeline is confined to a single worker container. <b>The broader platform remains fully operational.</b></p></div>
+        <div class="card"><h4>Mathematical certainty</h4><p>Every mission request is designed to be validated against a pre-calibrated hardware memory ledger before dispatch, so a job that does not fit cannot execute.</p></div>
+        <div class="card"><h4>Hard container isolation</h4><p>Core control planes (Postgres, Redis, API) are designed to be firewalled from the AI data layer with strict kernel priority constraints (oom_score_adj).</p></div>
+        <div class="card accent"><h4>Zero host impact</h4><p>By design, a failure in a heavy generation pipeline is confined to a single worker container. <b>The broader platform remains fully operational.</b></p></div>
       </div>
       <div class="vfull center">
         <svg viewBox="0 0 960 340" role="img" aria-label="ADR-0021 closed loop: API edge feeds the reservation scheduler, which dispatches to isolated workers; workers write observed peaks to the metering ledger; drift detection re-derives the safety factor and re-calibrates the calibration table; unfittable jobs degrade through the fallback ladder at admission only.">
@@ -336,7 +331,7 @@
         <p class="vcap">self-supervising loop &middot; no cloud &middot; no telemetry &middot; no manual tuning</p>
       </div>
     </div>
-    <div class="chrome"><div class="b"><img src="/assets/meraqi-logo.svg" alt="Meraqi"/><span>Elegant, Simple, Sovereign and Secure</span><span style="font-size:10.5px;opacity:.6;">· Property of Meraqi · meraqi.ai · A product of Meraqi Corp · Evaluation only · Do not redistribute</span></div><div class="pg"><b>03 / 06</b></div></div>
+    <div class="chrome"><div class="b"><img src="/assets/meraqi-logo.svg" alt="Meraqi"/><span>Elegant, Simple, Sovereign and Secure</span><span style="font-size:12px;color:var(--muted);">· Property of Meraqi · meraqi.ai · Made by Meraqi Corp · Evaluation only · Do not redistribute</span></div><div class="pg"><b>03 / 06</b></div></div>
   </section>
 
   <!-- 4 · MILITARY USE CASES -->
@@ -351,10 +346,10 @@
         <div>
           <ul class="ticks">
             <li><b>Secure rapid briefing generation.</b> Local LLM serving (Gemma-4) synthesizes multi-source raw intelligence logs into operational briefs inside fully air-gapped facilities.</li>
-            <li><b>3D terrain reconstruction.</b> On-the-fly 3D spatial environments (Hunyuan3D) and tactical operational video (LTX-2.3, MiniMax H3) generated from field reconnaissance speech feeds.</li>
+            <li><b>Tactical video from speech.</b> Tactical operational video (LTX-2.3, MiniMax H3) generated from field reconnaissance speech feeds.</li>
             <li><b>Sovereign supply-chain modeling.</b> Local generation of replacement-part geometry and visual work instructions at remote maintenance hubs, with zero blueprint-exfiltration risk.</li>
           </ul>
-          <p class="marker">Representative concepts of employment &middot; briefing + video demonstrated, 3D in development &middot; model families are swappable data, never code</p>
+          <p class="marker">Representative concepts of employment &middot; briefing + video demonstrated &middot; model families are swappable data, never code</p>
         </div>
         <div class="vwrap">
           <svg viewBox="0 0 420 404" role="img" aria-label="Integrated multi-modal pipeline inside the air gap: a reconnaissance speech feed passes through local speech-to-text into the orchestrator LLM, which fans out to an operational brief, tactical video with audio, and a 3D terrain mesh.">
@@ -391,7 +386,7 @@
         </div>
       </div>
     </div>
-    <div class="chrome"><div class="b"><img src="/assets/meraqi-logo.svg" alt="Meraqi"/><span>Elegant, Simple, Sovereign and Secure</span><span style="font-size:10.5px;opacity:.6;">· Property of Meraqi · meraqi.ai · A product of Meraqi Corp · Evaluation only · Do not redistribute</span></div><div class="pg"><b>04 / 06</b></div></div>
+    <div class="chrome"><div class="b"><img src="/assets/meraqi-logo.svg" alt="Meraqi"/><span>Elegant, Simple, Sovereign and Secure</span><span style="font-size:12px;color:var(--muted);">· Property of Meraqi · meraqi.ai · Made by Meraqi Corp · Evaluation only · Do not redistribute</span></div><div class="pg"><b>04 / 06</b></div></div>
   </section>
 
   <!-- 5 · DEGRADED-MODE OPERATIONS -->
@@ -404,8 +399,8 @@
       </div>
       <div class="split">
         <ul class="ticks">
-          <li><b>Tactical graceful degradation.</b> When compute demand exceeds capacity or hardware experiences combat degradation, the system engages a calibrated fallback ladder.</li>
-          <li><b>Automated step-downs.</b> Rather than crashing, the platform dials down generation resolution, reduces duration, and switches model precision. Every rung is a pre-measured profile, engaged at admission and never mid-deliverable, so outputs are never corrupted.</li>
+          <li><b>Tactical graceful degradation.</b> When compute demand exceeds capacity or hardware experiences combat degradation, the system is designed to engage a calibrated fallback ladder.</li>
+          <li><b>Automated step-downs.</b> Rather than crashing, the platform is designed to dial down generation resolution, reduces duration, and switches model precision. Every rung is a pre-measured profile, engaged at admission and never mid-deliverable, so outputs are never corrupted.</li>
           <li><b>Constant awareness.</b> Tactical users retain access to critical operational insight and voice synthesis. Total system blackout is designed out of the architecture.</li>
         </ul>
         <div class="vwrap">
@@ -433,7 +428,7 @@
         </div>
       </div>
     </div>
-    <div class="chrome"><div class="b"><img src="/assets/meraqi-logo.svg" alt="Meraqi"/><span>Elegant, Simple, Sovereign and Secure</span><span style="font-size:10.5px;opacity:.6;">· Property of Meraqi · meraqi.ai · A product of Meraqi Corp · Evaluation only · Do not redistribute</span></div><div class="pg"><b>05 / 06</b></div></div>
+    <div class="chrome"><div class="b"><img src="/assets/meraqi-logo.svg" alt="Meraqi"/><span>Elegant, Simple, Sovereign and Secure</span><span style="font-size:12px;color:var(--muted);">· Property of Meraqi · meraqi.ai · Made by Meraqi Corp · Evaluation only · Do not redistribute</span></div><div class="pg"><b>05 / 06</b></div></div>
   </section>
 
   <!-- 6 · TRANSITION PATHWAY -->
@@ -484,7 +479,7 @@
         </svg>
       </div>
     </div>
-    <div class="chrome"><div class="b"><img src="/assets/meraqi-logo.svg" alt="Meraqi"/><span>Elegant, Simple, Sovereign and Secure</span><span style="font-size:10.5px;opacity:.6;">· Property of Meraqi · meraqi.ai · A product of Meraqi Corp · Evaluation only · Do not redistribute</span></div><div class="pg"><b>06 / 06</b></div></div>
+    <div class="chrome"><div class="b"><img src="/assets/meraqi-logo.svg" alt="Meraqi"/><span>Elegant, Simple, Sovereign and Secure</span><span style="font-size:12px;color:var(--muted);">· Property of Meraqi · meraqi.ai · Made by Meraqi Corp · Evaluation only · Do not redistribute</span></div><div class="pg"><b>06 / 06</b></div></div>
   </section>
 
 </div>

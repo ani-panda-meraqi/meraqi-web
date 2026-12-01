@@ -1,11 +1,18 @@
-// beta-form.js - the beta sign-up form, on every page that has one (form[data-beta]).
+// beta-form.js - the beta sign-up form, on the page that has one (form[data-beta]): the home page's coral band.
 //   <script src="assets/beta-form.js" defer></script>
-// data-beta names the page (home, pricing, comparison). It is sent to /api/waitlist as
+// data-beta names the page (home). It is sent to /api/waitlist as
 // source, and the function stores it only if it is on its fixed list, so each row
 // records which page the sign-up came from. The page confirms only when the function
 // says the row was read back from the table (saved === true).
 
 (function(){
+  // The mark that opens an error line. A constant string, so nothing from the page or the server reaches markup
+  // through it; the line's own words are still set with textContent.
+  function warning(){
+    var t = document.createElement('template');
+    t.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5"/><path d="M12 17.2v.3"/></svg>';
+    return t.content.firstChild;
+  }
   function wire(form){
     form.addEventListener('submit', async function(e){
       e.preventDefault();
@@ -46,7 +53,7 @@
         msg = 'Could not reach the server. Check your connection and try again.';
       }
       btn.textContent = label; btn.disabled = false; input.disabled = false;
-      if(status){ status.classList.add('err'); status.textContent = msg; }
+      if(status){ status.classList.add('err'); status.append(warning(), msg); }
       input.focus();
     });
   }

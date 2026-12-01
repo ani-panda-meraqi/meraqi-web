@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/assets/*",
+    "/pitch-deck/Meraqi_NSF_Project_Pitch_V2.pdf",
+    "/pitch-deck/sovereignty_diagram.svg",
+    "/pitch-deck-public.html",
+    "/pitch-deck-sovereign.html",
+    "/pitch-deck-dualuse.html",
+    "/self-hosted",
+    "/self-hosted.html",
+    "/self-hosted/",
+    "/.well-known/*",
+    "/favicon.ico",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/llms.txt",
+    "/README.md",
+    "/schema.sql",
+    "/wrangler.toml",
+    "/.assetsignore",
+    "/.gitignore"
+  ]
+}

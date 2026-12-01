@@ -7,3 +7,8 @@ pages_build_output_dir = "."
 binding = "DB"
 database_name = "meraqi-waitlist"
 database_id = "f60f2428-8b8d-4640-acf0-eb1fcebffa28"
+
+# The hero carousel's samples (functions/api/media/[studio].js), public at media.meraqi.ai.
+[[r2_buckets]]
+binding = "SITE_MEDIA"
+bucket_name = "meraqi-site-media"

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Plans and pricing for AI design and video - Meraqi</title>
 <link rel="canonical" href="https://meraqi.ai/pricing"/>
-<meta name="description" content="AI design and video pricing in plain monthly outcomes, minutes and images per month, not credit math. Free for a month, no card. Annual is two months free.">
+<meta name="description" content="AI design and video pricing that counts images by number and video by GPU minutes, with no credits. Free for a month, no card. Annual is two months free.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
@@ -13,172 +13,120 @@
 <meta property="og:site_name" content="Meraqi">
 <meta property="og:url" content="https://meraqi.ai/pricing">
 <meta property="og:title" content="Plans and pricing for AI design and video - Meraqi">
-<meta property="og:description" content="AI design and video plans priced in monthly outcomes, not credit math. Free for a month, no card. Annual billing is two months free.">
-<meta property="og:image" content="https://meraqi.ai/assets/og-2026-09-24.png">
+<meta property="og:description" content="AI design and video plans that count images by number and video by GPU minutes, with no credits. Free for a month, no card. Annual billing is two months free.">
+<meta property="og:image" content="https://meraqi.ai/assets/og-2026-11-26.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Meraqi. Soulful design. Securely yours. Generative AI for creators, media teams and regulated enterprises.">
+<meta property="og:image:alt" content="Meraqi. Soulful design. Truly yours. Five AI studios for images, greeting cards, video, animation and songs.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Plans and pricing for AI design and video - Meraqi">
-<meta name="twitter:description" content="Plans priced in plain monthly outcomes, not credit math. Free for a month, no card. Annual billing is two months free.">
-<meta name="twitter:image" content="https://meraqi.ai/assets/og-2026-09-24.png">
-<meta name="twitter:image:alt" content="Meraqi. Soulful design. Securely yours. Generative AI for creators, media teams and regulated enterprises.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tokens.css"/>
-<link rel="stylesheet" href="assets/beta-form.css"/>
+<meta name="twitter:description" content="Plans that count images by number and video by GPU minutes, with no credits. Free for a month, no card. Annual billing is two months free.">
+<meta name="twitter:image" content="https://meraqi.ai/assets/og-2026-11-26.png">
+<meta name="twitter:image:alt" content="Meraqi. Soulful design. Truly yours. Five AI studios for images, greeting cards, video, animation and songs.">
+<link rel="stylesheet" href="assets/tokens.css?v=2026-12-01b"/>
 <style>
   :root{color-scheme:dark;--accent-soft:#20293e;--warn-soft:#2b2413;--warn-ink:#e5b84b;--info-soft:#10263f;--info-ink:#6ea8e8;}
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: var(--fbody);
+    font-family: var(--type-font);
     color: var(--ink);
     background: var(--bg);
     padding: 0 0 64px;
-    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
   b { color: var(--cream-pure); }
   ::selection { background: var(--accent); color: var(--cream-pure); }
   .page { max-width: 1240px; margin: 0 auto; padding: 24px 32px 0; }
   @media (max-width: 520px) { .page { padding-left: 22px; padding-right: 22px; } }
-  header h1 { font-family: var(--fdisplay); font-optical-sizing: auto; font-size: 30px; font-weight: 600; letter-spacing: -0.015em; color: var(--cream-pure); }
+  header h1 { margin-bottom: 16px; }
 
   .scroller { overflow-x: auto; border: 1px solid var(--line-strong); border-radius: 10px; }
-  table { border-collapse: collapse; width: 100%; min-width: 1180px; font-size: 12.5px; }
+  table { border-collapse: collapse; width: 100%; min-width: 1180px; }
   th, td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
   th:last-child, td:last-child { border-right: none; }
-  thead th .pop { display: inline-block; margin-top: 7px; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent, #001533); font-family: var(--fbody); font-size: 10px; font-weight: 700; letter-spacing: 0.02em; text-transform: none; text-decoration: none; }
-  thead th .pop:hover { background: var(--accent-hover, #f6a085); }
-  thead th .thsub { display: block; margin-top: 4px; font-size: 10px; letter-spacing: 0.03em; text-transform: none; color: var(--muted); }
+  thead th .pop { display: inline-block; margin-top: 7px; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent, #000a1a); }
+  thead th .thsub { display: block; margin-top: 4px; }
   thead th .thsub a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
   thead th .thsub a:hover { color: var(--ink); }
+  thead th > a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
   thead th {
-    background: var(--bg-soft); font-family: var(--fmono); font-size: 10.5px; font-weight: 500; text-transform: uppercase;
-    letter-spacing: 0.08em; color: var(--muted); text-align: left; position: sticky; top: 0;
+    background: var(--bg-soft); text-align: left; position: sticky; top: 0;
   }
   tbody tr:last-child td { border-bottom: none; }
 
-  h2 { font-family: var(--fdisplay); font-optical-sizing: auto; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; color: var(--cream-pure); margin: 36px 0 12px; }
+  h2 { margin: 36px 0 12px; }
   .meraqi-detail { border: 1px solid var(--accent); border-radius: 10px; overflow-x: auto; overflow-y: hidden; }
   .meraqi-detail table { min-width: 900px; }
-  .meraqi-detail thead th { background: var(--accent-soft); color: var(--accent-ink); position: static; }
-  .meraqi-detail td.rowlabel { font-weight: 600; background: var(--bg-soft); min-width: 140px; }
+  .meraqi-detail thead th { background: var(--accent-soft); position: static; }
+  .meraqi-detail td.rowlabel { background: var(--bg-soft); min-width: 140px; }
   .meraqi-detail .rowlabel { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--line-strong); }
   @media (max-width: 640px) { .meraqi-detail td.rowlabel, .meraqi-detail th.rowlabel { min-width: 0; width: 104px; padding-left: 10px; padding-right: 8px; } }
-  .notes { margin-top: 14px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; overflow: hidden; }
-  .notes > * { margin: 0; padding: 11px 16px; font-size: 12.5px; line-height: 1.65; color: var(--ink); }
+  .notes { margin-top: 14px; border-radius: 8px; overflow: hidden; }
+  .notes > * { margin: 0; padding: 11px 16px; }
   .notes > *:nth-child(odd) { background: var(--bg-soft); }
   .notes > *:nth-child(even) { background: var(--card); }
   .notes b { color: var(--accent-ink); }
-  .fn { color: var(--accent-ink); text-decoration: none; font-weight: 600; }
+  .fn { color: var(--accent-ink); text-decoration: none; }
   @media print {
-    body { padding: 0; font-size: 10px; }
+    body { padding: 0; }
     .scroller { overflow: visible; border: none; }
     table { min-width: 0; }
     @page { size: A3 landscape; margin: 12mm; }
   }
 </style>
-<link rel="stylesheet" href="assets/site.css"/>
+<link rel="stylesheet" href="assets/site.css?v=2026-12-01b"/>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="mnav" id="mnav">
-  <div class="mnav-row">
-    <a class="mnav-brand" href="/" aria-label="Meraqi home"><img src="assets/meraqi-logo.svg" alt="Meraqi"/><span class="mnav-strap">Elegant, Simple, Sovereign and Secure</span></a>
-    <nav class="mnav-links">
-      <a href="/#how">How it works</a>
-      <a href="/#video">Video</a>
-      <a href="/#features">Features</a>
-      <a href="/#who">Who it's for</a>
-      <a href="/pricing">Pricing</a>
-      <a href="/contact">Contact</a>
-    </nav>
-    <a href="/#beta" class="mnav-cta">Join the beta</a>
-    <button class="mnav-burger" id="mnav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-drawer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  </div>
-  <div class="mnav-drawer" id="mnav-drawer">
-    <a href="/#how">How it works</a>
-    <a href="/#video">Video</a>
-    <a href="/#features">Features</a>
-    <a href="/#who">Who it's for</a>
-    <a href="/pricing">Pricing</a>
-    <a href="/contact">Contact</a>
-    <a href="/#beta" class="mnav-cta">Join the beta</a>
-  </div>
-</header>
+<header data-site-chrome></header>
 <main class="page" id="main">
 
 <header>
-  <h1>Plans &amp; pricing</h1>
+  <h1 class="title t-h1">Plans &amp; pricing</h1>
 </header>
 <div class="scroller meraqi-detail">
-<table>
-  <thead>
-    <tr><th class="rowlabel"></th><th>Trial (free for 1 month, no card)</th><th>Starter $12/seat/mo<span class="thsub">or $120/seat/yr</span></th><th>Pro $25/seat/mo<span class="thsub">or $250/seat/yr</span><a class="pop" href="#beta">Most popular</a></th><th>Business $50/seat/mo<span class="thsub">or $500/seat/yr</span></th><th>Self-Hosted <a class="fn" href="#fn-regulated">&dagger;</a><span class="thsub">priced per deployment &middot; <a href="/contact">Talk to us</a></span></th></tr>
+<table class="t-small">
+  <thead class="t-label">
+    <tr><th class="rowlabel"></th><th>Trial (free for 1 month, no card)</th><th>Starter $12/seat/mo<span class="thsub t-caption">or $120/seat/yr</span></th><th>Pro $25/seat/mo<span class="thsub t-caption">or $250/seat/yr</span><span class="pop">Most popular</span></th><th>Business $50/seat/mo<span class="thsub t-caption">or $500/seat/yr</span></th><th><a href="/regulated-industries#self-hosted">Self-Hosted</a> (coming soon)<span class="thsub t-caption">priced per deployment &middot; <a href="/contact">Talk to us</a></span></th></tr>
   </thead>
   <tbody>
-    <tr><td class="rowlabel">Video generation time per month <a class="fn" href="#fn-gentime">&sect;</a></td><td>10 minutes (watermarked export)</td><td>60 minutes</td><td>240 minutes</td><td>600 minutes per seat, pooled across the team</td><td>Your hardware's capacity</td></tr>
-    <tr><td class="rowlabel">Longest clip</td><td>15 s</td><td>15 s</td><td>30 s</td><td>90 s</td><td>Your hardware's capacity, up to about 5 minutes</td></tr>
-    <tr><td class="rowlabel">Images per month</td><td>300</td><td>6,000</td><td>15,000</td><td>45,000 per seat, pooled</td><td>Your hardware's capacity</td></tr>
-    <tr><td class="rowlabel">Resolution</td><td>1080p</td><td>1080p</td><td>1080p</td><td>1080p generation, 2K export</td><td>Up to 4K on suitable hardware</td></tr>
-    <tr><td class="rowlabel">Processing</td><td>Eco: off-peak queue</td><td>Standard: regular queue</td><td>Express: ahead of the regular queue</td><td>Priority: first in line</td><td>Runs on customer hardware; no shared queue</td></tr>
-    <tr><td class="rowlabel">Generations at once</td><td>1</td><td>2</td><td>4</td><td>8</td><td>Set by the deployment</td></tr>
-    <tr><td class="rowlabel">Storage</td><td>5 GB</td><td>50 GB</td><td>200 GB</td><td>500 GB per seat, pooled</td><td>Up to 1 PB per deployment, on your hardware</td></tr>
+    <tr><td class="rowlabel">Video generation time per month (GPU minutes) <a class="fn" href="#fn-gentime">&sect;</a></td><td>10 minutes (watermarked export)</td><td>60 minutes</td><td>240 minutes</td><td>600 minutes per seat, pooled across the team</td><td>Scales with your GPUs</td></tr>
+    <tr><td class="rowlabel">Longest video</td><td><span class="t-num">15 s</span></td><td><span class="t-num">15 s</span></td><td><span class="t-num">30 s</span></td><td><span class="t-num">60 s</span></td><td>Scales with your GPUs</td></tr>
+    <tr><td class="rowlabel">Images per month</td><td><span class="t-num">300</span></td><td><span class="t-num">6,000</span></td><td><span class="t-num">15,000</span></td><td><span class="t-num">45,000</span> per seat, pooled</td><td>Scales with your GPUs</td></tr>
+    <tr><td class="rowlabel">Export resolution</td><td>1080p</td><td>1080p</td><td>1080p</td><td>2K</td><td>Scales with your GPUs</td></tr>
+    <tr><td class="rowlabel">Processing</td><td>Eco: off-peak queue</td><td>Standard: regular queue</td><td>Express: ahead of the regular queue</td><td>Priority: first in line</td><td>Your own GPUs; no shared queue</td></tr>
+    <tr><td class="rowlabel">Generations at once</td><td class="t-num">1</td><td class="t-num">2</td><td class="t-num">4</td><td class="t-num">8</td><td>Scales with your GPUs</td></tr>
+    <tr><td class="rowlabel">Storage</td><td><span class="t-num">5 GB</span></td><td><span class="t-num">50 GB</span></td><td><span class="t-num">200 GB</span></td><td><span class="t-num">500 GB</span> per seat, pooled</td><td>Your own storage</td></tr>
     <tr><td class="rowlabel">Extra storage</td><td>-</td><td colspan="3">$2.99 per 50 GB block a month, charged when you add it, renews with your plan</td><td>-</td></tr>
     <tr><td class="rowlabel">Video top-up</td><td>-</td><td colspan="3">+30 minutes for $4.99, one-time; unused minutes never expire while you are subscribed</td><td>-</td></tr>
     <tr><td class="rowlabel">Pause</td><td>-</td><td colspan="3">Pause your plan for up to 3 months; your files stay, nothing is charged</td><td>-</td></tr>
-    <tr><td class="rowlabel">Passwordless sign-in / SSO / 2FA</td><td colspan="4">No passwords, ever. Sign in with an account you already have (Google or Microsoft today, more coming), or with a 6-digit code sent to your email or mobile phone; nothing to remember, nothing for us to store. Your provider's two-step verification carries over. Company logins (Okta, Microsoft Entra, Google Workspace) work through the Meraqi Identity Broker (coming soon).</td><td>The organization's own login system connects through the Meraqi Identity Broker over SAML 2.0 or OIDC (coming soon). Smart-card (CAC/PIV) sign-in is a paid add-on.</td></tr>
+    <tr><td class="rowlabel">Passwordless sign-in / SSO / 2FA</td><td colspan="4">No passwords, ever. Sign in with an account you already have (Google or Microsoft today, more coming), or with a 6-digit code sent to your email; nothing to remember, nothing for us to store. Your provider's two-step verification carries over. Company logins (Okta, Microsoft Entra, Google Workspace) work through the Meraqi Identity Broker (coming soon).</td><td>The organization's own login system connects through the Meraqi Identity Broker over SAML 2.0 or OIDC.</td></tr>
   </tbody>
 </table>
 </div>
 
-<div class="notes">
-<p id="fn-gentime"><b>&sect; Generation time, what it means:</b> the minutes are how long our GPUs work on your video, not the length of the finished clip. What a clip costs to generate depends on what you are making, the quality you ask for, how long it runs and which model does the work, so the two are not a fixed ratio. Because the models run on our own hardware rather than through a third-party API billed by the output second, the cost is our own measured compute, so we price it from what we actually observe instead of passing through a rate someone else sets and can change. As a guide, a 15 second clip at 720p currently takes 60 to 90 seconds of generation time, so a Starter month is around 40 to 60 of them.</p>
-<p id="fn-regulated"><b>&dagger; Self-Hosted, what it means:</b> the platform is deployed inside the customer's own network rather than as shared SaaS, either on the customer's own hardware (on-prem) or in their private or government cloud tenancy, reachable from the intranet only, up to fully air-gapped installations with no internet connectivity. All models ship with the deployment and run locally; no third-party APIs are called, and no prompts, content, or telemetry ever leave the customer's environment. Updates arrive as offline packages, on your schedule. Packages are signed (coming soon). Quotas are unlimited because generation runs on customer-owned GPUs, so capacity is the deployment's hardware rather than shared infrastructure. Storage is sized to your hardware, up to 1 PB per deployment; larger by arrangement.</p>
+<p class="t-caption" style="margin-top: 10px;">Within each studio's own limit: Reels Studio 60 seconds, Animation Studio and Music Studio 6 minutes.</p>
+<div class="notes t-small">
+<p id="fn-gentime"><b>&sect; Generation time, what it means:</b> the minutes are how long our GPUs work on your video, not the length of the finished clip. What a clip costs to generate depends on what you are making, the quality you ask for, how long it runs and which model does the work, so the two are not a fixed ratio. Because the models run on our own hardware rather than through a third-party API billed by the output second, the cost is our own measured compute, so we price it from what we actually observe instead of passing through a rate someone else sets and can change. On our text-to-video and start-picture models, a 15 second clip takes about 120 to 262 GPU seconds, so a Starter month makes roughly 14 to 30 of them.</p>
 <p><b>Processing tiers:</b> your place in the queue, not render speed. To keep delivery fast for everyone, each account runs a limited number of generations at the same time, so a very large batch queues behind itself and takes longer to finish rather than jumping ahead of other customers. Turnaround estimates describe individual jobs as they start, not an entire batch.</p>
-<p><b>Monthly pools, on your own clock:</b> every allowance is a monthly pool that resets on your personal billing date, the day you signed up or upgraded, not the calendar month. There are no daily limits; skip a quiet week, or spend a month's minutes in one afternoon. When a trial month ends, your work stays viewable and downloadable; pick a plan to keep creating. An account with no paid plan closes after 12 months with no sign-in and its content is erased, and we email you before that happens.</p>
-<p><b>What a minute costs:</b> per minute of finished 1080p video that is 20 cents on Starter, 10 cents on Pro and 8 cents on Business. Generation runs on our own GPUs with open models and no per-call API fees, which is why the numbers are a fraction of credit-based tools; the full comparison is below.</p>
+<p><b>Monthly pools, on your own clock:</b> every allowance is a monthly pool that resets on your personal billing date, the day you signed up or upgraded, not the calendar month. There are no daily limits; skip a quiet week, or spend a month's minutes in one afternoon. When a trial month ends, your work stays viewable and downloadable; pick a plan to keep creating. An account that never takes a paid plan keeps its creations for 90 days after its free month ends, and a lapsed paid plan keeps its creations for 180 days; then those creations are erased, and we email you before that happens, so you can take a plan or download your work.</p>
+<p><b>What a minute costs:</b> per minute of generation time that is 20 cents on Starter, 10 cents on Pro and 8 cents on Business. Generation runs on our own GPUs with open models and no per-call API fees, which is why the numbers are a fraction of credit-based tools; the full comparison is below.</p>
 <p><b>Annual billing, all paid tiers:</b> "Sign up for the whole year, get two months free." Starter $120, Pro $250, Business $500 per seat per year; exactly two months free on every tier. Monthly price is always the headline price.</p>
 <div>
   <b>Private beta:</b> the beta program is first come, first served, closing at 1000 user sign-ups, with a public waitlist beyond that. During the beta you get privileged access in exchange for your patronage and feedback, and the option to sign up with the Pro plan for life at <b>$125/year</b> instead of $250, for as long as the subscription stays active. Cancel anytime; access runs through the end of the paid year.
 </div>
 </div>
 
-<section class="beta-cta" id="beta" aria-labelledby="beta-h">
-<h2 id="beta-h">Join the private beta</h2>
-<form class="capture" data-beta="pricing"><input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"/>
-<input type="email" placeholder="you@example.com" required aria-label="Email address"/>
-<button type="submit" class="btn btn-primary">Join the beta</button>
-</form>
-<div class="capture-status" role="status" aria-live="polite" tabindex="-1"></div>
-<p class="capture-note">We email you when your slot opens. No spam, no drip sequences. Read how we handle your email in our <a href="/privacy">Privacy Policy</a>.</p>
-</section>
-<h2>Questions about the online plans</h2>
-<p style="margin-top: 6px; font-size: 13px; color: var(--muted); max-width: 720px;">Signing in without a password, what happens when you delete something, and whether anything you make is ever used to train a model.</p>
-<p style="margin-top: 12px; font-size: 14px;"><a class="fn" href="/faq#online">See the FAQ &rarr;</a></p>
+<h2 class="t-h2">Questions about the online plans</h2>
+<p class="t-caption" style="margin-top: 6px; max-width: 720px;">Signing in without a password, what happens when you delete something, and whether anything you make is ever used to train a model.</p>
+<p class="t-small" style="margin-top: 12px;"><a class="fn" href="/faq#online">See the FAQ &rarr;</a></p>
 
-<h2>How the market compares</h2>
-<p style="margin-top: 6px; font-size: 13px; color: var(--muted); max-width: 720px;">We publish the entire market's prices next to ours, including every competitor's tiers, what a credit actually buys, and which vendors publish what a second of video costs.</p>
-<p style="margin-top: 12px; font-size: 14px;"><a class="fn" href="/comparative-pricing">See the full pricing comparison &rarr;</a></p>
+<h2 class="t-h2">How the market compares</h2>
+<p class="t-caption" style="margin-top: 6px; max-width: 720px;">We publish the entire market's prices next to ours, including every competitor's tiers, what a credit actually buys, and which vendors publish what a second of video costs.</p>
+<p class="t-small" style="margin-top: 12px;"><a class="fn" href="/comparative-pricing">See the full pricing comparison &rarr;</a></p>
 
 </main>
-<footer class="mfoot">
-  <div class="mfoot-wrap">
-    <div class="mfoot-top">
-      <div class="mfoot-brand"><a href="/" aria-label="Meraqi"><img src="assets/meraqi-logo.svg" alt="Meraqi"/></a><p>Delight your soul</p></div>
-      <div class="mfoot-col"><h2>Product</h2><a href="/#how">How it works</a><a href="/#video">Video</a><a href="/#features">Features</a><a href="/self-hosted">Self-hosted</a><a href="/regulated-industries">Regulated industries</a><a href="/pricing">Pricing</a><a href="/faq">FAQ</a><a href="/#beta">Join the beta</a></div>
-      <div class="mfoot-col"><h2>Company</h2><a href="/contact">Contact</a><a href="https://www.linkedin.com/company/meraqi-ai" target="_blank" rel="noopener">LinkedIn</a></div>
-      <div class="mfoot-col"><h2>Legal</h2><a href="/terms">Terms of Service</a><a href="/privacy">Privacy Policy</a><a href="/cookies">Cookie Policy</a></div>
-    </div>
-  </div>
-  <div class="mfoot-bottom">
-    <span>&copy; 2026 Meraqi. A product of Meraqi Corp. Made in Seattle.</span>
-    <span><a href="https://www.linkedin.com/company/meraqi-ai" target="_blank" rel="noopener">LinkedIn</a></span>
-  </div>
-</footer>
-<script src="assets/beta-form.js" defer></script>
-<script src="assets/site.js" defer></script>
+<footer data-site-chrome></footer>
+<script src="assets/site.js?v=2026-12-01b" defer></script>
 </body>
 </html>
