@@ -1,8 +1,9 @@
 // site.js - shared front-end behaviour loaded on every page via
 //   <script src="assets/site.js" defer></script>
-// Currently: top-nav (burger toggle, aria-expanded, close-on-link, scroll 'stuck'), and --mnav-h, the header row's real
-// height, which site.css adds 12px to for the room kept under the sticky header (scroll-padding-top; CSS alone holds a
-// default for it when scripts are off).
+// Currently: the menu behind the hamburger (the button opens and closes it and aria-expanded carries its state; it also
+// closes on Escape, on a press outside it, on a link, and when focus leaves it), the header's scroll 'stuck' edge, and
+// --mnav-h, the header row's real height, which site.css adds 12px to for the room kept under the sticky header
+// (scroll-padding-top; CSS alone holds a default for it when scripts are off).
 // And the way into the app: every link marked data-app-path points at APP_ORIGIN + that path, and the
 // html element gets class app-open once the app is public (APP_PUBLIC), which shows Log in and Try it in place
 // of Join the beta. A local preview server (127.0.0.1 or localhost) and a Cloudflare preview address
@@ -16,7 +17,7 @@
 // Each block guards itself, so it is inert on any page without the nav.
 // See /ARCHITECTURE.md.
 
-(function(){var n=document.getElementById('mnav');if(!n)return;var row=n.querySelector('.mnav-row');if(row){var setH=function(){document.documentElement.style.setProperty('--mnav-h',(row.offsetHeight+1)+'px');};setH();if(window.ResizeObserver)new ResizeObserver(setH).observe(row);}var b=document.getElementById('mnav-burger');if(b){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});}n.querySelectorAll('.mnav-drawer a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');});});window.addEventListener('scroll',function(){n.classList.toggle('stuck',window.scrollY>12);},{passive:true});})();
+(function(){var n=document.getElementById('mnav');if(!n)return;var row=n.querySelector('.mnav-row');if(row){var setH=function(){document.documentElement.style.setProperty('--mnav-h',(row.offsetHeight+1)+'px');};setH();if(window.ResizeObserver)new ResizeObserver(setH).observe(row);}var b=document.getElementById('mnav-burger'),m=document.getElementById('mnav-drawer');if(b&&m){var open=function(){return n.classList.contains('open');},close=function(back){n.classList.remove('open');b.setAttribute('aria-expanded','false');if(back)b.focus();},outside=function(t){return t&&!m.contains(t)&&!b.contains(t);};b.addEventListener('click',function(){if(open())close();else{n.classList.add('open');b.setAttribute('aria-expanded','true');}});m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){close();});});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&open())close(true);});document.addEventListener('click',function(e){if(open()&&outside(e.target))close();});n.addEventListener('focusout',function(e){if(open()&&outside(e.relatedTarget))close();});}window.addEventListener('scroll',function(){n.classList.toggle('stuck',window.scrollY>12);},{passive:true});})();
 
 (function(){var APP_ORIGIN='https://dev.meraqi.ai',APP_PUBLIC=false,host=location.hostname;document.querySelectorAll('a[data-app-path]').forEach(function(a){a.href=APP_ORIGIN+a.getAttribute('data-app-path');});if(APP_PUBLIC||/^(127\.0\.0\.1|localhost)$/.test(host)||/^[a-z0-9-]+\.meraqi-web\.pages\.dev$/.test(host))document.documentElement.classList.add('app-open');})();
 

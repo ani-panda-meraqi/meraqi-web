@@ -1,19 +1,12 @@
 <header class="mnav" id="mnav">
   <div class="mnav-row">
     <a class="mnav-brand" href="/" aria-label="Meraqi home"><img src="/assets/meraqi-logo.svg" alt="Meraqi"/><span class="mnav-strap">Elegant, Simple, Sovereign and Secure</span></a>
-    <nav class="mnav-links">
-      <a href="/#studios">Studios</a>
-      <a href="/#built">Why Meraqi</a>
-      <a href="/#story">Our story</a>
-      <a href="/pricing">Pricing</a>
-      <a href="/contact">Contact</a>
-    </nav>
     <!--home-only--><a href="/#beta" class="mnav-cta beta-only">Join the beta</a><!--/home-only-->
     <a href="https://dev.meraqi.ai/auth/login" data-app-path="/auth/login" class="mnav-login app-only">Log in</a>
     <time class="mnav-clock" id="mnav-clock" hidden><span></span><span class="mnav-clock-date"></span></time>
-    <button class="mnav-burger" id="mnav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav-drawer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <button class="mnav-burger" id="mnav-burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav-drawer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
-  <div class="mnav-drawer" id="mnav-drawer">
+  <nav class="mnav-drawer" id="mnav-drawer" aria-label="Menu">
     <a href="/#studios">Studios</a>
     <a href="/#built">Why Meraqi</a>
     <a href="/#story">Our story</a>
@@ -21,5 +14,5 @@
     <a href="/contact">Contact</a>
     <!--home-only--><a href="/#beta" class="mnav-cta beta-only">Join the beta</a><!--/home-only-->
     <a href="https://dev.meraqi.ai/auth/login" data-app-path="/auth/login" class="mnav-cta mnav-login app-only">Log in</a>
-  </div>
+  </nav>
 </header>
