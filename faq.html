@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Frequently asked questions - Meraqi</title>
 <link rel="canonical" href="https://meraqi.ai/faq"/>
-<meta name="description" content="Answers about Meraqi in one place. What an asset is, what a design is, the online service, regulated work, and running the platform on your own network.">
+<meta name="description" content="Answers about Meraqi in one place. What an asset is, what a design is, and the online service.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="Meraqi">
 <meta property="og:url" content="https://meraqi.ai/faq">
 <meta property="og:title" content="Frequently asked questions - Meraqi">
-<meta property="og:description" content="What an asset is, what a design is, how the online service works, and what regulated and self-hosting teams ask us.">
+<meta property="og:description" content="What an asset is, what a design is, and how the online service works.">
 <meta property="og:image" content="https://meraqi.ai/assets/og-2026-11-26.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Meraqi. Soulful design. Truly yours. Five AI studios for images, greeting cards, video, animation and songs.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Frequently asked questions - Meraqi">
-<meta name="twitter:description" content="What an asset is, what a design is, how the online service works, and what regulated and self-hosting teams ask us.">
+<meta name="twitter:description" content="What an asset is, what a design is, and how the online service works.">
 <meta name="twitter:image" content="https://meraqi.ai/assets/og-2026-11-26.png">
 <meta name="twitter:image:alt" content="Meraqi. Soulful design. Truly yours. Five AI studios for images, greeting cards, video, animation and songs.">
 <link rel="stylesheet" href="assets/tokens.css?v=2026-12-01"/>
@@ -82,18 +82,18 @@
     <h1 class="title t-h1">Questions we get asked</h1>
     <p class="lede t-lead">What people ask us about Meraqi and its online service. Questions about regulated work are on the <a href="/regulated-industries#questions">regulated industries page</a>. If yours is not here, <a href="/contact">ask us</a> and we will answer it and add it.</p>
     <nav class="jump" aria-label="Sections">
-      <a class="t-label" href="#common">Common to all</a>
+      <a class="t-label" href="#common">About Meraqi</a>
       <a class="t-label" href="#online">Online service</a>
     </nav>
   </section>
 
   <section id="common">
-    <h2 class="title t-h2">Common to all</h2>
-    <div class="sectnote t-caption">True wherever you run Meraqi</div>
+    <h2 class="title t-h2">About Meraqi</h2>
+    <div class="sectnote t-caption">What Meraqi is and how it treats your work</div>
 
     <div class="faq">
       <h3 class="t-h4">What is Meraqi?</h3>
-      <p>Meraqi (meraqi.ai) is a generative AI design platform from Meraqi Corp. You describe what you want in plain words, AI builds cinematic prompts and workflows from it, you refine them with text, voice, a reference image or a reference video (coming soon), and then submit them for generation. What comes back is editable images or video with speech, all made in any browser. It runs open-weight models with no third-party AI API, either as our online service at meraqi.ai or on your own network, up to fully air-gapped. The name comes from the Greek meraki, to do something with soul, creativity, and love.</p>
+      <p>Meraqi (meraqi.ai) is a generative AI design platform from Meraqi Corp. You describe what you want in plain words, AI builds cinematic prompts and workflows from it, you refine them with text, voice, a reference image or a reference video (coming soon), and then submit them for generation. What comes back is editable images or video with speech, all made in any browser. It runs open-weight models with no third-party AI API, as our online service at meraqi.ai. The name comes from the Greek meraki, to do something with soul, creativity, and love.</p>
     </div>
 
     <div class="faq">
@@ -108,22 +108,18 @@
 
     <div class="faq">
       <h3 class="t-h4">Are users isolated from each other, and is version history kept?</h3>
-      <p>Each user has their own design library containing every design they have made, with every image and video it produced and every version of each. Nothing is visible to other users unless it is deliberately shared, and versions accumulate rather than overwrite, so any earlier state of a design can be pulled from storage. Offboarding, legal hold and erasure all operate against that boundary.</p>
+      <p>Each user has their own design library containing every design they have made, with every image and video it produced and every version of each. Nothing is visible to other users unless it is deliberately shared, and versions accumulate rather than overwrite, so any earlier state of a design can be pulled from storage. Offboarding and erasure operate against that boundary, and a legal hold is arranged case by case, as a separate project, by emailing <a href="mailto:legal@meraqi.ai">legal@meraqi.ai</a>.</p>
     </div>
 
-    <div class="faq">
-      <h3 class="t-h4">Can I trace which assets were used to make a design, and where it ended up?</h3>
-      <p>Yes. Meraqi records lineage in both directions, so every design is linked to the assets it was built from and to every export downstream of it. If a source file has to be withdrawn, whether because it carried protected health information, lost its license, or was pulled by legal, you can query everything derived from it rather than reconstructing the chain by hand.</p>
-    </div>
 
     <div class="faq">
       <h3 class="t-h4">What audit trail does Meraqi provide?</h3>
-      <p>An append-only audit record for every action in the system, capturing who performed it, what object it acted on, when it happened, where the request came from, and the generation job behind any output. Every object carries a time-ordered UUIDv7, so ordering is intrinsic rather than inferred. On a deployment you run, the records stay on your deployment and are queryable there under your own retention.</p>
+      <p>An append-only audit record for every action in the system, capturing who performed it, what object it acted on, when it happened, where the request came from, and the generation job behind any output. Every object carries a time-ordered UUIDv7, so ordering is intrinsic rather than inferred.</p>
     </div>
 
     <div class="faq">
       <h3 class="t-h4">Will my work be used to train a model?</h3>
-      <p>No, and there is no setting that turns it on. Your prompts, your brand assets and your designs are never a training set, for us or for anyone else. On our online service Meraqi runs open-weight models we host ourselves rather than calling a third-party API, so your work is not handed to another company either. On a deployment you run, there is no mechanism by which it could happen, because the weights are local and static and nothing is transmitted off the system.</p>
+      <p>No, and there is no setting that turns it on. Your prompts, your brand assets and your designs are never a training set, for us or for anyone else. On our online service Meraqi runs open-weight models we host ourselves rather than calling a third-party API, so your work is not handed to another company either.</p>
     </div>
 
     <div class="faq">
@@ -133,7 +129,7 @@
 
     <div class="faq">
       <h3 class="t-h4">Is Meraqi an alternative to Higgsfield, Artlist, OpenArt or Magnific?</h3>
-      <p>Yes, and the <a href="/comparative-pricing">pricing comparison</a> puts Meraqi next to all of them, with each vendor's published tiers verified and dated. What those four have in common is that they are public websites that meter you in credits, and what you get back is a finished image or clip. Meraqi returns images with every element on its own editable layer, prices in plain monthly outcomes instead of credit math, and runs either as the online service at meraqi.ai or inside your own network. It also shows which of them publish what a second of video costs, which on September 20, 2026 was one of the six.</p>
+      <p>Yes, and the <a href="/comparative-pricing">pricing comparison</a> puts Meraqi next to all of them, with each vendor's published tiers verified and dated. What those four have in common is that they are public websites that meter you in credits, and what you get back is a finished image or clip. Meraqi returns images with every element on its own editable layer, counts images by number and video by GPU minutes instead of credits, and runs as the online service at meraqi.ai. It also shows which of them publish what a second of video costs, which on September 20, 2026 was one of the six.</p>
     </div>
   </section>
 
@@ -144,7 +140,7 @@
 
     <div class="faq">
       <h3 class="t-h4">How do I sign in, and what is my password?</h3>
-      <p>There is no password. You sign in with an account you already have, Google or Microsoft today with more to come, or with a 6-digit code sent to your email or your phone. Nothing to remember, and nothing for us to store.</p>
+      <p>There is no password. You sign in with an account you already have, Google or Microsoft today with more to come, or with a 6-digit code sent to your email. Nothing to remember, and nothing for us to store.</p>
     </div>
 
     <div class="faq">
@@ -176,7 +172,7 @@
     {
       "@type": "Question",
       "name": "What is Meraqi?",
-      "acceptedAnswer": {"@type":"Answer","text":"Meraqi (meraqi.ai) is a generative AI design platform from Meraqi Corp. You describe what you want in plain words, AI builds cinematic prompts and workflows from it, you refine them with text, voice, a reference image or a reference video (coming soon), and then submit them for generation. What comes back is editable images or video with speech, all made in any browser. It runs open-weight models with no third-party AI API, either as our online service at meraqi.ai or on your own network, up to fully air-gapped. The name comes from the Greek meraki, to do something with soul, creativity, and love."}
+      "acceptedAnswer": {"@type":"Answer","text":"Meraqi (meraqi.ai) is a generative AI design platform from Meraqi Corp. You describe what you want in plain words, AI builds cinematic prompts and workflows from it, you refine them with text, voice, a reference image or a reference video (coming soon), and then submit them for generation. What comes back is editable images or video with speech, all made in any browser. It runs open-weight models with no third-party AI API, as our online service at meraqi.ai. The name comes from the Greek meraki, to do something with soul, creativity, and love."}
     },
     {
       "@type": "Question",
@@ -191,22 +187,17 @@
     {
       "@type": "Question",
       "name": "Are users isolated from each other, and is version history kept?",
-      "acceptedAnswer": {"@type":"Answer","text":"Each user has their own design library containing every design they have made, with every image and video it produced and every version of each. Nothing is visible to other users unless it is deliberately shared, and versions accumulate rather than overwrite, so any earlier state of a design can be pulled from storage. Offboarding, legal hold and erasure all operate against that boundary."}
-    },
-    {
-      "@type": "Question",
-      "name": "Can I trace which assets were used to make a design, and where it ended up?",
-      "acceptedAnswer": {"@type":"Answer","text":"Yes. Meraqi records lineage in both directions, so every design is linked to the assets it was built from and to every export downstream of it. If a source file has to be withdrawn, whether because it carried protected health information, lost its license, or was pulled by legal, you can query everything derived from it rather than reconstructing the chain by hand."}
+      "acceptedAnswer": {"@type":"Answer","text":"Each user has their own design library containing every design they have made, with every image and video it produced and every version of each. Nothing is visible to other users unless it is deliberately shared, and versions accumulate rather than overwrite, so any earlier state of a design can be pulled from storage. Offboarding and erasure operate against that boundary, and a legal hold is arranged case by case, as a separate project, by emailing legal@meraqi.ai."}
     },
     {
       "@type": "Question",
       "name": "What audit trail does Meraqi provide?",
-      "acceptedAnswer": {"@type":"Answer","text":"An append-only audit record for every action in the system, capturing who performed it, what object it acted on, when it happened, where the request came from, and the generation job behind any output. Every object carries a time-ordered UUIDv7, so ordering is intrinsic rather than inferred. On a deployment you run, the records stay on your deployment and are queryable there under your own retention."}
+      "acceptedAnswer": {"@type":"Answer","text":"An append-only audit record for every action in the system, capturing who performed it, what object it acted on, when it happened, where the request came from, and the generation job behind any output. Every object carries a time-ordered UUIDv7, so ordering is intrinsic rather than inferred."}
     },
     {
       "@type": "Question",
       "name": "Will my work be used to train a model?",
-      "acceptedAnswer": {"@type":"Answer","text":"No, and there is no setting that turns it on. Your prompts, your brand assets and your designs are never a training set, for us or for anyone else. On our online service Meraqi runs open-weight models we host ourselves rather than calling a third-party API, so your work is not handed to another company either. On a deployment you run, there is no mechanism by which it could happen, because the weights are local and static and nothing is transmitted off the system."}
+      "acceptedAnswer": {"@type":"Answer","text":"No, and there is no setting that turns it on. Your prompts, your brand assets and your designs are never a training set, for us or for anyone else. On our online service Meraqi runs open-weight models we host ourselves rather than calling a third-party API, so your work is not handed to another company either."}
     },
     {
       "@type": "Question",
@@ -216,12 +207,12 @@
     {
       "@type": "Question",
       "name": "Is Meraqi an alternative to Higgsfield, Artlist, OpenArt or Magnific?",
-      "acceptedAnswer": {"@type":"Answer","text":"Yes, and the pricing comparison puts Meraqi next to all of them, with each vendor's published tiers verified and dated. What those four have in common is that they are public websites that meter you in credits, and what you get back is a finished image or clip. Meraqi returns images with every element on its own editable layer, prices in plain monthly outcomes instead of credit math, and runs either as the online service at meraqi.ai or inside your own network. It also shows which of them publish what a second of video costs, which on September 20, 2026 was one of the six."}
+      "acceptedAnswer": {"@type":"Answer","text":"Yes, and the pricing comparison puts Meraqi next to all of them, with each vendor's published tiers verified and dated. What those four have in common is that they are public websites that meter you in credits, and what you get back is a finished image or clip. Meraqi returns images with every element on its own editable layer, counts images by number and video by GPU minutes instead of credits, and runs as the online service at meraqi.ai. It also shows which of them publish what a second of video costs, which on September 20, 2026 was one of the six."}
     },
     {
       "@type": "Question",
       "name": "How do I sign in, and what is my password?",
-      "acceptedAnswer": {"@type":"Answer","text":"There is no password. You sign in with an account you already have, Google or Microsoft today with more to come, or with a 6-digit code sent to your email or your phone. Nothing to remember, and nothing for us to store."}
+      "acceptedAnswer": {"@type":"Answer","text":"There is no password. You sign in with an account you already have, Google or Microsoft today with more to come, or with a 6-digit code sent to your email. Nothing to remember, and nothing for us to store."}
     },
     {
       "@type": "Question",
