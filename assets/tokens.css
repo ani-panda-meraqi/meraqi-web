@@ -18,8 +18,7 @@
 
    The type is one family, Hanken Grotesk, set by the roles of DESIGN_STANDARD.md section 3. The --type-* tokens and
    the t-<role> classes after the two faces below are the shared type file, appended whole. A page names a role and
-   never a value. The face and title tokens above the faces (--fdisplay, --fbody, --fmono and the --title-* steps) are
-   read only by the pages not yet on that standard, and leave with them.
+   never a value.
 
    Text on the coral accent uses --on-accent (navy). Cream on coral is
    3.2:1 and fails WCAG AA at button sizes. Coral buttons hover to
@@ -45,19 +44,6 @@
   --line: rgba(238,241,236,0.10);
   --line-strong: rgba(238,241,236,0.20);
   --wrap: 1200px;
-  --fdisplay: "Bodoni Moda", "Didot", Georgia, serif;
-  --fbody: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --fmono: "JetBrains Mono", ui-monospace, monospace;
-  --title-weight: 600;
-  --title-lh: 1.1;
-  --title-optical-sizing: none;
-  --title-variation: normal;
-  --title-track-xl: -0.06em;
-  --title-track-l: -0.05em;
-  --title-track-m: -0.03em;
-  --title-track-s: -0.02em;
-  --title-accent-track-l: -0.025em;
-  --title-accent-track-s: -0.02em;
 }
 
 /* The two faces, the app's Hanken Grotesk 3.014 files copied byte for byte into assets/fonts/ (roman and its drawn

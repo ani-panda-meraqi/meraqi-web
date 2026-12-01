@@ -9,27 +9,23 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/tokens.css?v=2026-11-24"/>
+<link rel="stylesheet" href="/assets/tokens.css?v=2026-12-01"/>
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fbody);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--type-font);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
 a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--accent)}
 a:hover{color:var(--accent-ink)}
 ::selection{background:var(--accent);color:var(--cream-pure)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 32px;width:100%}
 main{flex:1 0 auto;display:grid;place-items:center;padding:104px 0}
 .nf{text-align:center}
-.nf h1{font-size:clamp(30px,5vw,44px);margin:0 0 24px;--title-track:var(--title-track-s)}
-@media(min-width:640px){.nf h1{--title-track:var(--title-track-m)}}
-.nf .home{font-family:var(--fbody);font-size:15px;font-weight:600;padding:12px 22px;border-radius:9px;background:var(--accent);color:var(--on-accent,#000a1a);text-decoration:none;display:inline-block;transition:background .15s}
+.nf h1{margin:0 0 24px}
+.nf .home{padding:12px 22px;border-radius:9px;background:var(--accent);color:var(--on-accent,#000a1a);text-decoration:none;display:inline-block;transition:background .15s}
 .nf .home:hover{background:var(--accent-hover,var(--accent-ink));color:var(--on-accent,#000a1a)}
 @media(max-width:520px){.wrap{padding-left:22px;padding-right:22px}main{padding:64px 0}}
 </style>
-<link rel="stylesheet" href="/assets/site.css?v=2026-11-24"/>
+<link rel="stylesheet" href="/assets/site.css?v=2026-12-01"/>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,13 +34,13 @@ main{flex:1 0 auto;display:grid;place-items:center;padding:104px 0}
 <main id="main">
   <div class="wrap">
     <div class="nf">
-      <h1 class="title">Page not found.</h1>
-      <a class="home" href="/">meraqi.ai &rarr;</a>
+      <h1 class="title t-h2">Page not found.</h1>
+      <a class="home t-button" href="/">meraqi.ai &rarr;</a>
     </div>
   </div>
 </main>
 
 <footer data-site-chrome></footer>
-<script src="/assets/site.js?v=2026-11-24" defer></script>
+<script src="/assets/site.js?v=2026-12-01" defer></script>
 </body>
 </html>

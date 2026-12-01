@@ -23,10 +23,7 @@
 <meta name="twitter:description" content="Talk to the team behind Meraqi. Your message goes straight to the founder."/>
 <meta name="twitter:image" content="https://meraqi.ai/assets/og-2026-11-26.png"/>
 <meta name="twitter:image:alt" content="Meraqi. Soulful design. Truly yours. Five AI studios for images, greeting cards, video, animation and songs."/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="assets/tokens.css?v=2026-11-24"/>
+<link rel="stylesheet" href="assets/tokens.css?v=2026-12-01"/>
 <style>
   
 
@@ -34,7 +31,7 @@
   html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
   body{
     background:var(--bg); color:var(--ink);
-    font-family:var(--fbody); font-size:17px; line-height:1.65; font-weight:400;
+    font-family:var(--type-font);
     -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden;
     display:flex; flex-direction:column; min-height:100vh;
   }
@@ -44,11 +41,10 @@
   img{ max-width:100%; display:block; }
 
   .wrap{ max-width:var(--wrap); margin:0 auto; padding-inline:32px; }
-  .eyebrow{ font-family:var(--fmono); font-size:12px; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent); }
 
   /* nav */
 
-  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; font-family:var(--fbody); font-size:14.5px; font-weight:600; padding:11px 20px; border-radius:9px; border:1px solid transparent; cursor:pointer; transition:transform .15s, background .15s, box-shadow .15s, border-color .15s; white-space:nowrap; }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 20px; border-radius:9px; border:1px solid transparent; cursor:pointer; transition:transform .15s, background .15s, box-shadow .15s, border-color .15s; white-space:nowrap; }
   .btn-primary{ background:var(--accent); color:var(--on-accent, #000a1a); }
   .btn-primary:hover{ background:var(--accent-hover, #f6a085); transform:translateY(-1px); box-shadow:0 8px 26px rgba(238,90,52,0.28); }
   .btn-primary:disabled{ opacity:.6; cursor:default; transform:none; box-shadow:none; }
@@ -60,15 +56,13 @@
   .contact-grid{ position:relative; z-index:1; display:grid; grid-template-columns:0.92fr 1.08fr; gap:64px; align-items:start; }
 
   .contact-intro .eyebrow{ display:block; margin-bottom:18px; }
-  h1.contact-h{ font-size:clamp(40px,5vw,66px); margin-bottom:22px; --title-track:var(--title-track-m); --title-accent-track:var(--title-accent-track-s); }
-  @media(min-width:960px){ h1.contact-h{ --title-track:var(--title-track-l); --title-accent-track:var(--title-accent-track-l); } }
-  @media(min-width:1280px){ h1.contact-h{ --title-track:var(--title-track-xl); } }
-  .contact-intro .lead{ font-size:18.5px; line-height:1.55; color:var(--muted); max-width:38ch; margin-bottom:26px; }
+  h1.contact-h{ margin-bottom:22px; }
+  .contact-intro .lead{ max-width:38ch; margin-bottom:26px; }
   .contact-points{ list-style:none; display:flex; flex-direction:column; gap:13px; margin-bottom:30px; }
-  .contact-points li{ display:flex; gap:12px; align-items:flex-start; font-size:15.5px; color:var(--muted); }
+  .contact-points li{ display:flex; gap:12px; align-items:flex-start; }
   .contact-points li svg{ width:18px; height:18px; flex:0 0 auto; color:var(--accent); margin-top:3px; }
-  .contact-points li b{ color:var(--ink); font-weight:600; }
-  .alt-contact{ font-family:var(--fmono); font-size:13px; letter-spacing:0.02em; color:var(--muted-dim); border-top:1px solid var(--line); padding-top:22px; }
+  .contact-points li b{ color:var(--ink); }
+  .alt-contact{ border-top:1px solid var(--line); padding-top:22px; }
   .alt-contact a{ color:var(--accent-ink); }
   .alt-contact a:hover{ color:var(--accent); }
 
@@ -76,14 +70,14 @@
   .form-card{ background:var(--bg-soft); border:1px solid var(--line-strong); border-radius:18px; padding:34px 32px; box-shadow:0 30px 80px rgba(0,0,0,0.42); }
   .frow{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   .field{ margin-bottom:18px; }
-  .field label{ display:block; font-family:var(--fmono); font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:9px; }
-  .field label .opt{ color:var(--muted-dim); text-transform:none; letter-spacing:0.02em; }
+  .field label{ display:block; margin-bottom:9px; }
+  .field label .opt{ text-transform:none; }
   .field input,.field select,.field textarea{
     width:100%; background:var(--card); border:1px solid var(--line-strong); border-radius:10px;
-    color:var(--ink); font-size:15px; padding:12px 14px;
+    color:var(--ink); font:inherit; padding:12px 14px;
     transition:border-color .15s, box-shadow .15s;
   }
-  .field textarea{ resize:vertical; min-height:132px; line-height:1.55; }
+  .field textarea{ resize:vertical; min-height:132px; }
   .field input::placeholder,.field textarea::placeholder{ color:var(--muted); }
   .field input:focus,.field select:focus,.field textarea:focus{ border-color:var(--accent); box-shadow:0 0 0 4px rgba(238,90,52,0.14); }
   .field select{ appearance:none; -webkit-appearance:none; cursor:pointer;
@@ -95,10 +89,7 @@
   .hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
 
   .form-foot{ display:flex; align-items:center; gap:16px; margin-top:24px; }
-  .form-msg{ font-size:13.5px; color:var(--muted); }
   .form-msg.err{ color:var(--accent-ink); }
-  .sent{ font-family:var(--fdisplay); font-weight:500; font-size:20px; line-height:1.4; color:var(--cream-pure); }
-  .sent em{ font-style:italic; color:var(--accent-ink); }
 
   /* footer (matches index.html) */
   footer{ flex-shrink:0; background:var(--bg); border-top:1px solid var(--line); padding-block:60px 30px; }
@@ -108,7 +99,6 @@
     .contact-intro .lead{ max-width:none; }
   }
   @media (max-width:560px){
-    body{ font-size:16px; }
     .wrap{ padding-inline:22px; }
     .contact-sec{ padding-top:48px; padding-bottom:64px; }
     .form-card{ padding:26px 20px; }
@@ -116,7 +106,7 @@
   }
   @media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } }
 </style>
-<link rel="stylesheet" href="assets/site.css?v=2026-11-24"/>
+<link rel="stylesheet" href="assets/site.css?v=2026-12-01"/>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -130,31 +120,31 @@
     <div class="wrap contact-grid">
 
       <div class="contact-intro">
-        <span class="eyebrow">Contact</span>
-        <h1 class="contact-h title">Let's build something with <em class="title-accent">soul</em>.</h1>
-        <p class="lead">Questions about the product, running Meraqi on your own network, partnerships, or press. Your message goes straight to the founder, not a ticket queue.</p>
-        <ul class="contact-points">
+        <span class="eyebrow t-eyebrow">Contact</span>
+        <h1 class="contact-h title t-h1">Let's build something with <em class="title-accent t-accent">soul</em>.</h1>
+        <p class="lead t-lead">Questions about the product, running Meraqi on your own network, partnerships, or press. Your message goes straight to the founder, not a ticket queue.</p>
+        <ul class="contact-points t-small">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span><b>Regulated &amp; confidential work.</b> Ask about running Meraqi on your own network, on-premises, in your own private or government cloud, or fully air-gapped.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8l9 6 9-6"/></svg><span><b>We reply to real people.</b> No auto-responders, no drip sequences.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Security reports welcome.</b> Pick the security topic and we route it fast.</span></li>
         </ul>
-        <p class="alt-contact">Prefer email? <a href="mailto:hello@meraqi.ai">hello@meraqi.ai</a> &middot; Privacy &amp; legal: <a href="mailto:legal@meraqi.ai">legal@meraqi.ai</a></p>
+        <p class="alt-contact t-small">Prefer email? <a href="mailto:hello@meraqi.ai">hello@meraqi.ai</a> &middot; Privacy &amp; legal: <a href="mailto:legal@meraqi.ai">legal@meraqi.ai</a></p>
       </div>
 
       <div class="form-wrap">
-        <form id="contact-form" class="form-card" novalidate>
+        <form id="contact-form" class="form-card t-small" novalidate>
           <div class="frow">
             <div class="field">
-              <label for="f-name">Name <span class="opt">(optional)</span></label>
+              <label class="t-label" for="f-name">Name <span class="opt">(optional)</span></label>
               <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120"/>
             </div>
             <div class="field">
-              <label for="f-email">Email</label>
+              <label class="t-label" for="f-email">Email</label>
               <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"/>
             </div>
           </div>
           <div class="field">
-            <label for="f-topic">Topic</label>
+            <label class="t-label" for="f-topic">Topic</label>
             <select id="f-topic" name="topic">
               <option value="general" selected>General</option>
               <option value="product">Product &amp; features</option>
@@ -167,16 +157,16 @@
             </select>
           </div>
           <div class="field">
-            <label for="f-message">Message</label>
+            <label class="t-label" for="f-message">Message</label>
             <textarea id="f-message" name="message" required maxlength="5000" rows="6" placeholder="Tell us what you're working on and how we can help."></textarea>
           </div>
           <div class="hp" aria-hidden="true">
-            <label for="f-hp">Leave this field empty</label>
+            <label class="t-label" for="f-hp">Leave this field empty</label>
             <input id="f-hp" name="hp" type="text" tabindex="-1" autocomplete="off"/>
           </div>
           <div class="form-foot">
-            <button class="btn btn-primary" type="submit">Send message</button>
-            <span class="form-msg" role="status"></span>
+            <button class="btn btn-primary t-button" type="submit">Send message</button>
+            <span class="form-msg t-small" role="status"></span>
           </div>
         </form>
       </div>
@@ -222,7 +212,7 @@
         return r.json().then(function(j){ return { ok: r.ok && j && j.saved === true, j: j }; });
       }).then(function(res){
         if (res.ok) {
-          form.innerHTML = '<p class="sent">Thank you. Your message is on its way, and it goes straight to the <em>founder</em>.</p>';
+          form.innerHTML = '<p class="sent t-statement">Thank you. Your message is on its way, and it goes straight to the <em class="t-accent">founder</em>.</p>';
         } else {
           msg.textContent = (res.j && res.j.error) || 'Could not send right now. Please email hello@meraqi.ai.';
           msg.classList.add('err');
@@ -237,6 +227,6 @@
   })();
 </script>
 
-<script src="assets/site.js?v=2026-11-24" defer></script>
+<script src="assets/site.js?v=2026-12-01" defer></script>
 </body>
 </html>
