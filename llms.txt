@@ -76,4 +76,4 @@ Direct publishing and scheduling to social channels, live multi-user editing wit
 - [Contact](https://meraqi.ai/contact): Product, running Meraqi on your own network, partnerships, press and security reports, answered by the founder. Email hello@meraqi.ai, or legal@meraqi.ai for privacy and legal
 - [Privacy Policy](https://meraqi.ai/privacy): What is collected and why, no training on user content, prompts deleted after 90 days unless kept, and permanent deletion after a 30-day recovery window
 - [Terms of Service](https://meraqi.ai/terms): The agreement between users and Meraqi Corp, including ownership of what users make
-- [Cookie Policy](https://meraqi.ai/cookies): The public websites set no analytics or advertising cookies
+- [Cookie Policy](https://meraqi.ai/cookies): The public website sets no analytics or advertising cookies
