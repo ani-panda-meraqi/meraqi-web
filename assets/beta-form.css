@@ -1,7 +1,8 @@
 /* beta-form.css - the status line under the beta sign-up form (.capture-status): the saved or error message that
    assets/beta-form.js writes. The home page's coral band styles the form itself in its own style block. */
 
-.capture-status{ max-width:440px; padding:13px 18px; border:1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius:12px; background:var(--card); color:var(--ink); font-size:15px; line-height:1.5; }
+.capture-status{ max-width:440px; padding:13px 18px; border:1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius:12px; background:var(--card); color:var(--ink); line-height:1.5; }
 .capture-status:empty{ padding:0; border:0; margin:0; background:transparent; }
 .capture-status:focus{ outline:0; }
-.capture-status.err{ margin-top:10px; padding:0; border:0; background:transparent; color:var(--accent-ink); font-size:13.5px; }
+.capture-status.err{ margin-top:10px; padding:0; border:0; background:transparent; color:var(--accent-ink); }
+.capture-status.err svg{ width:1em; height:1em; margin-right:.4em; vertical-align:-.125em; }

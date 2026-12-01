@@ -25,7 +25,7 @@ In this file an asset is something a user brings in, such as a logo, fonts, colo
 - Offers advanced layer editing with masks and compositing.
 - Lets every design be fine-tuned step by step, from the prompt to the output image or video, and keeps every step as its own version. This refines the design, not the model, and nothing is overwritten.
 
-Video clips run up to 60 seconds in Reels Studio and up to 6 minutes in Animation Studio and Music Studio, the same on every plan.
+The longest video depends on the plan (15 seconds on Trial and Starter, 30 seconds on Pro, 60 seconds on Business), within each studio's limit (Reels Studio 60 seconds, Animation Studio and Music Studio 6 minutes).
 
 **Coming soon, not available yet**
 
