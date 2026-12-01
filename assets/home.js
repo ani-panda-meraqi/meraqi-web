@@ -242,7 +242,7 @@
     var lay = el('div', 'sc-layers');
     lay.setAttribute('data-part', 'layers');
     lay.setAttribute('aria-hidden', 'true');
-    lay.appendChild(el('div', 'sc-layers-h', 'Layers'));
+    lay.appendChild(el('div', 'sc-layers-h t-label', 'Layers'));
     function row(on, lead, label){
       var r = el('div', 'sc-layer' + (on ? ' on' : ''));
       r.appendChild(eye()); r.appendChild(lead); r.appendChild(el('span', '', label));
@@ -271,7 +271,7 @@
     bar.appendChild(dots);
     // The last of two or more labels is the size, set at the right and dropped on a phone.
     chips.forEach(function(label, k){
-      var chip = el('span', 'sc-chip' + (chips.length > 1 && k === chips.length - 1 ? ' size' : ''), label);
+      var chip = el('span', 'sc-chip' + (chips.length > 1 && k === chips.length - 1 ? ' size t-label' : ''), label);
       chip.setAttribute('data-part', 'chip');
       bar.appendChild(chip);
     });
@@ -311,7 +311,7 @@
       return sp;
     });
     frame.appendChild(shape);
-    var bar = el('div', 'sc-bar'), fill = el('i'), time = el('span', 'sc-time'), track = el('div', 'sc-track');
+    var bar = el('div', 'sc-bar'), fill = el('i'), time = el('span', 'sc-time t-label'), track = el('div', 'sc-track');
     bar.setAttribute('aria-hidden', 'true');
     var tri = svgNode('svg', { 'aria-hidden': 'true', width: '16', height: '16', viewBox: '0 0 14 14', fill: 'currentColor' });
     tri.appendChild(svgNode('path', { d: 'M4 2l8 5-8 5z' }));
