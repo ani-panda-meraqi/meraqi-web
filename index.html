@@ -23,15 +23,12 @@
 <meta name="twitter:description" content="AI design platform with five studios for images, greeting cards, short videos, animation and songs."/>
 <meta name="twitter:image" content="https://meraqi.ai/assets/og-2026-11-26.png"/>
 <meta name="twitter:image:alt" content="Meraqi. Soulful design. Truly yours. Five AI studios for images, greeting cards, video, animation and songs."/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="assets/tokens.css?v=2026-11-24"/>
+<link rel="stylesheet" href="assets/tokens.css?v=2026-12-01"/>
 <link rel="stylesheet" href="assets/beta-form.css?v=2026-11-24"/>
 <style>
   *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
   html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
-  body{ background:var(--bg); color:var(--ink); font-family:var(--fbody); font-size:17px; line-height:1.6; font-weight:400;
+  body{ background:var(--bg); color:var(--ink);
     -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden; }
   a{ color:inherit; }
   a:hover{ color:var(--accent-ink); }
@@ -41,10 +38,8 @@
 
   /* hero: the headline and the arc of studio tiles (assets/home.js moves them) */
   .hero{ padding:48px 0 40px; text-align:center; overflow:hidden; }
-  /* the headline is a sentence: 28 px on a phone to 56 px from 1436 px, its tracking step by its size */
-  .hero h1{ margin:0 auto; padding:0 24px; max-width:1100px; font-size:clamp(28px,3.9vw,56px); --title-track:var(--title-track-s); --title-accent-track:var(--title-accent-track-s); }
-  @media(min-width:821px){ .hero h1{ --title-track:var(--title-track-m); } }
-  @media(min-width:1231px){ .hero h1{ --title-track:var(--title-track-l); --title-accent-track:var(--title-accent-track-l); } }
+  /* the headline is a sentence, set in the hero role (DESIGN_STANDARD section 3) */
+  .hero h1{ margin:0 auto; padding:0 24px; max-width:1100px; }
   .arc{ --tw:331px; --th:334px; position:relative; margin-top:12px; height:calc(var(--th) * 1.24); perspective:1200px; perspective-origin:50% 50%; }
   .tile{ position:absolute; left:50%; top:calc(var(--th) * 0.12); width:var(--tw); height:var(--th); margin-left:calc(var(--tw) / -2); border-radius:28px; overflow:hidden; will-change:transform, opacity; }
   .slot{ position:absolute; inset:0; opacity:0; transition:opacity 900ms ease; }
@@ -54,13 +49,13 @@
   .tile.card .slot img{ inset:auto; top:7%; left:50%; height:62%; width:auto; max-width:none; transform:translateX(-50%); border-radius:3px; box-shadow:0 14px 30px color-mix(in srgb, var(--bg) 35%, transparent); }
   .tile-draw{ position:absolute; inset:0 0 34%; display:flex; align-items:center; justify-content:center; }
   /* the studio's name across the tile, large */
-  .tile-label{ position:absolute; left:0; right:0; bottom:0; z-index:2; display:flex; justify-content:center; padding:38% 16px 9%; text-align:center; background:linear-gradient(to top,rgba(0,10,26,0.62),rgba(0,10,26,0)); }
-  .tile-name{ font-family:var(--fdisplay); font-style:italic; font-weight:700; font-size:calc(var(--tw) * 0.13); line-height:0.95; letter-spacing:-0.01em; color:#fff; text-shadow:0 2px 24px rgba(0,10,26,0.45); }
+  .tile-label{ position:absolute; left:0; right:0; bottom:0; z-index:2; display:flex; justify-content:center; padding:38% 16px 9%; text-align:center; background:linear-gradient(to top,rgba(0,10,26,0.8),rgba(0,10,26,0)); }
+  .tile-name{ font-family:var(--type-font); font-style:normal; font-weight:700; font-size:calc(var(--tw) * 0.13); line-height:0.95; letter-spacing:-0.01em; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,0.65), 0 2px 18px rgba(0,0,0,0.55); }
   .tile.on-colour .tile-label{ background:none; }
   .tile.on-colour .tile-name{ color:var(--on-accent); text-shadow:none; }
   .tile-open{ position:absolute; inset:0; z-index:3; width:100%; height:100%; border:0; border-radius:26px; background:transparent; cursor:pointer; }
-  .made{ margin:20px auto 0; padding:0 24px; font-size:17px; line-height:1.4; color:var(--ink); }
-  .pause{ display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:12px; padding:0 18px; border-radius:999px; border:1px solid color-mix(in srgb, var(--ink) 25%, transparent); background:transparent; color:var(--ink); font:500 14px var(--fbody); cursor:pointer; }
+  .made{ margin:20px auto 0; padding:0 24px; }
+  .pause{ display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:12px; padding:0 18px; border-radius:999px; border:1px solid color-mix(in srgb, var(--ink) 25%, transparent); background:transparent; color:var(--ink); cursor:pointer; }
   .pause[hidden]{ display:none; }
   .pause[aria-pressed="true"]{ background:color-mix(in srgb, var(--ink) 16%, transparent); border-color:color-mix(in srgb, var(--ink) 70%, transparent); }
 
@@ -69,40 +64,26 @@
   .viewer::backdrop{ background:rgba(0,10,26,0.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
   .viewer-in{ display:flex; flex-direction:column; align-items:center; gap:16px; }
   .viewer-top{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px; }
-  .viewer-name{ font-family:var(--fdisplay); font-style:italic; font-weight:700; font-size:28px; color:var(--accent-ink); }
-  .viewer-count{ font-family:var(--fmono); font-size:13px; color:var(--ink); }
   .round{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:999px; border:1px solid color-mix(in srgb, var(--ink) 35%, transparent); background:transparent; color:#fff; cursor:pointer; }
   .viewer-media img,.viewer-media video{ max-width:100%; max-height:calc(100vh - 240px); border-radius:16px; box-shadow:0 30px 80px rgba(0,0,0,0.5); background:#000; }
-  .viewer-alt{ max-width:720px; text-align:center; font-size:15px; line-height:1.5; color:var(--ink); }
+  .viewer-alt{ max-width:720px; text-align:center; }
   .viewer-steps{ display:flex; gap:12px; }
 
   /* the name: the word large on the left, what it means on the right (assets/home.js lights the .lit lines) */
   .meaning{ max-width:1180px; margin:0 auto; padding:clamp(56px, 6vw, 96px) 24px; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(40px, 6vw, 96px); align-items:center; }
-  .m-word{ font-size:clamp(80px, 10vw, 148px); --title-track:var(--title-track-xl); }
-  .m-greek{ margin-top:0.12em; font-family:var(--fdisplay); font-style:italic; font-weight:400; font-size:clamp(34px, 4.1vw, 60px); line-height:1; color:var(--accent-ink); }
-  .m-label{ margin-bottom:20px; font-family:var(--fmono); font-size:12px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent-ink); }
-  .m-say{ font-family:var(--fdisplay); font-weight:500; font-optical-sizing:none; font-size:clamp(26px, 2.6vw, 36px); line-height:1.32; color:#fff; }
-  .m-say em{ font-style:italic; color:var(--accent-ink); }
-  .m-more{ max-width:30em; margin-top:24px; font-size:16px; line-height:1.85; color:var(--ink); }
+  .m-greek{ margin-top:0.12em; font-family:var(--type-font); font-style:italic; font-weight:500; font-size:clamp(34px, 4.1vw, 60px); line-height:1; color:var(--type-peach); }
+  .m-label{ margin-bottom:20px; }
+  .m-more{ max-width:30em; margin-top:24px; }
   @media(max-width:860px){ .meaning{ grid-template-columns:minmax(0,1fr); gap:32px; } }
 
-  /* section titles: the size of each and the tracking step it is at, by the window (the title look is in site.css) */
+  /* section titles take the h2 role (DESIGN_STANDARD section 3); only their spacing is here */
   .sec-title{ margin:0 0 48px; text-align:center; }
-  .t-sec{ font-size:clamp(44px,5.4vw,76px); --title-track:var(--title-track-m); --title-accent-track:var(--title-accent-track-s); }
-  @media(min-width:889px){ .t-sec{ --title-track:var(--title-track-l); --title-accent-track:var(--title-accent-track-l); } }
-  @media(min-width:1186px){ .t-sec{ --title-track:var(--title-track-xl); } }
   .story-title{ margin:0 0 40px; }
-  .t-story{ font-size:clamp(40px,4.6vw,64px); --title-track:var(--title-track-m); --title-accent-track:var(--title-accent-track-s); }
-  @media(min-width:1044px){ .t-story{ --title-track:var(--title-track-l); --title-accent-track:var(--title-accent-track-l); } }
-  @media(min-width:1392px){ .t-story{ --title-track:var(--title-track-xl); } }
   .band-title{ margin:0; }
-  .t-band{ font-size:clamp(40px,5vw,72px); --title-track:var(--title-track-m); --title-accent-track:var(--title-accent-track-s); }
-  @media(min-width:960px){ .t-band{ --title-track:var(--title-track-l); --title-accent-track:var(--title-accent-track-l); } }
-  @media(min-width:1280px){ .t-band{ --title-track:var(--title-track-xl); } }
-  .built-title{ margin:0; font-size:30px; }
+  .built-title{ margin:0; }
 
   /* the studio cards: the layout here, everything on them comes from the studio's card file (assets/home.js) */
-  .sc-label{ margin:0 0 20px; font-family:var(--fmono); font-size:13px; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-ink); }
+  .sc-label{ margin:0 0 20px; }
   .pop-grid{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:24px; }
   .pop-grid > .w{ grid-column:span 3; }
   .pop-grid > .n{ grid-column:span 2; }
@@ -111,38 +92,29 @@
   .sc [hidden]{ display:none !important; }
   .sc-top{ padding:32px 32px 24px; display:flex; flex-direction:column; gap:14px; }
   .sc-row{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
-  .sc-name{ margin:0; min-width:0; font-family:var(--fdisplay); font-style:italic; font-weight:700; font-size:38px; line-height:1; padding-top:calc((44px - 1em) / 2); color:var(--on-accent); }
-  /* Side by side, all five names share one size: the largest, up to 38 px, at which the longest, Animation Studio,
-     fits on one line beside Try it in the narrowest card (two columns wide). The narrowest card is (grid - 48px) / 3
-     wide and has that less 172px of room for the name (64px padding, a 12px gap, 96px for Try it or the join link);
-     the longest name needs about 8.6px of room for each px of size. It is worked from the grid's width, so every
-     card gets the same size. */
-  @media(min-width:961px){
-    .pop-grid{ container-type:inline-size; }
-    .sc-name{ font-size:clamp(24px, calc((100cqw - 564px) / 25.8), 38px); }
-  }
-  .sc-try{ flex:0 0 auto; align-items:center; gap:6px; min-height:44px; padding:0 18px; border-radius:999px; background:var(--on-accent); color:var(--ink); font-size:14px; font-weight:600; text-decoration:none; }
+  .sc-name{ margin:0; min-width:0; padding-top:calc((44px - 1em) / 2); }
+  .sc-try{ flex:0 0 auto; align-items:center; gap:6px; min-height:44px; padding:0 18px; border-radius:999px; background:var(--on-accent); color:var(--ink); text-decoration:none; }
   .sc-try:hover{ color:var(--ink); }
-  .sc-join{ flex:0 0 auto; width:96px; min-height:44px; display:inline-flex; align-items:center; justify-content:flex-end; text-align:right; color:var(--on-accent); font-size:13.5px; font-weight:600; line-height:1.25; text-decoration:underline; text-underline-offset:3px; }
+  .sc-join{ flex:0 0 auto; width:96px; min-height:44px; display:inline-flex; align-items:center; justify-content:flex-end; text-align:right; color:var(--on-accent); text-decoration:underline; text-underline-offset:3px; }
   .sc-join:hover{ color:var(--on-accent); text-decoration-thickness:2px; }
-  .sc-head{ margin:0; font-size:26px; }
-  .sc-facts{ margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:15px; line-height:1.4; color:var(--on-accent); }
+  .sc-head{ margin:0; }
+  .sc-facts{ margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px; }
   .sc-frame{ position:relative; margin:auto 28px 0; height:380px; border-radius:22px 22px 0 0; overflow:hidden; background:#0a223e; container-type:inline-size; box-shadow:0 -2px 0 color-mix(in srgb, var(--bg) 6%, transparent), 0 30px 60px color-mix(in srgb, var(--bg) 25%, transparent); }
   .sc-pic{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
   .sc-open{ position:absolute; inset:0; z-index:4; width:100%; height:100%; border:0; background:transparent; cursor:pointer; }
-  .sc-hear{ position:absolute; top:14px; right:14px; z-index:5; display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:0; border-radius:999px; background:var(--sc); color:var(--on-accent); font:600 14px var(--fbody); cursor:pointer; }
+  .sc-hear{ position:absolute; top:14px; right:14px; z-index:5; display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:0; border-radius:999px; background:var(--sc); color:var(--on-accent); font-family:var(--type-font); font-size:var(--type-button-size); font-weight:var(--type-button-weight); line-height:var(--type-button-lh); letter-spacing:var(--type-button-track); cursor:pointer; }
   .sc-draw{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
   .sc-draw svg{ stroke:var(--sc); }
   /* Image Studio: the text layer over the picture and the Layers panel */
-  .sc-text{ position:absolute; left:32px; top:40px; max-width:calc(100% - 264px); padding:6px 14px; border:1.5px dashed #ffffff; font-family:var(--fdisplay); font-style:italic; font-weight:500; font-size:44px; line-height:1.1; color:#ffffff; text-shadow:0 2px 18px rgba(0,0,0,0.45); overflow-wrap:anywhere; }
+  .sc-text{ position:absolute; left:32px; top:40px; max-width:calc(100% - 264px); padding:6px 14px; border:1.5px dashed #ffffff; background:rgba(0,10,26,0.42); font-family:var(--type-font); font-style:italic; font-weight:700; font-size:44px; line-height:1.1; color:#ffffff; text-shadow:0 1px 3px rgba(0,0,0,0.65), 0 2px 18px rgba(0,0,0,0.55); overflow-wrap:anywhere; }
   .sc-text i{ position:absolute; width:8px; height:8px; background:#ffffff; border-radius:2px; }
   .sc-text i:first-child{ left:-5px; top:-5px; }
   .sc-text i:last-child{ right:-5px; bottom:-5px; }
-  .sc-layers{ position:absolute; right:16px; top:16px; width:200px; padding:10px; border-radius:14px; background:rgba(247,248,244,0.95); box-shadow:0 16px 40px rgba(0,0,0,0.3); color:var(--on-accent); font-size:13px; }
-  .sc-layers-h{ padding:2px 6px 8px; font-family:var(--fmono); font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#4a5d73; }
+  .sc-layers{ position:absolute; right:16px; top:16px; width:200px; padding:10px; border-radius:14px; background:rgba(247,248,244,0.95); box-shadow:0 16px 40px rgba(0,0,0,0.3); color:var(--on-accent); font-size:var(--type-caption-size); }
+  .sc-layers-h{ padding:2px 6px 8px; font-family:var(--type-font); font-size:var(--type-label-size); font-weight:var(--type-label-weight); line-height:var(--type-label-lh); letter-spacing:var(--type-label-track); text-transform:uppercase; color:#4a5d73; }
   .sc-layer{ display:flex; align-items:center; gap:8px; padding:7px 6px; border-radius:8px; }
   .sc-layer.on{ background:rgba(246,160,133,0.45); }
-  .sc-layer-t{ font-family:var(--fdisplay); font-style:italic; font-weight:700; }
+  .sc-layer-t{ font-family:var(--type-font); font-style:normal; font-weight:700; }
   .sc-layer-sw{ width:14px; height:14px; border-radius:3px; background:#c9a23a; }
   .sc-layer-th{ width:22px; height:16px; object-fit:cover; border-radius:3px; display:block; }
   @container (max-width:480px){
@@ -151,49 +123,48 @@
   }
   /* Design Studio: the toolbar and the two cards */
   .sc-toolbar{ position:absolute; left:0; right:0; top:0; z-index:2; height:54px; padding:0 14px; display:flex; flex-wrap:nowrap; align-items:center; gap:8px; overflow:hidden; background:var(--cream-pure); border-bottom:1px solid color-mix(in srgb, var(--bg) 10%, transparent); }
-  .sc-chip{ flex:0 1 auto; min-width:0; display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 12px; border-radius:8px; background:color-mix(in srgb, var(--bg) 6%, transparent); font-size:13px; color:var(--on-accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sc-chip{ flex:0 1 auto; min-width:0; display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 12px; border-radius:8px; background:color-mix(in srgb, var(--bg) 6%, transparent); font-family:var(--type-font); font-size:var(--type-caption-size); font-weight:var(--type-caption-weight); line-height:var(--type-caption-lh); letter-spacing:var(--type-caption-track); color:var(--on-accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .sc-chip.dots{ flex:0 0 auto; }
   .sc-chip.dots i{ width:14px; height:14px; border-radius:99px; }
   .sc-chip.dots i:nth-child(1){ background:#c9a23a; }
   .sc-chip.dots i:nth-child(2){ background:#9b1c1c; }
   .sc-chip.dots i:nth-child(3){ background:#f3ede0; border:1px solid color-mix(in srgb, var(--bg) 20%, transparent); }
-  .sc-chip.size{ margin-left:auto; font-family:var(--fmono); font-size:10px; letter-spacing:0.12em; text-transform:uppercase; }
+  .sc-chip.size{ margin-left:auto; font-family:var(--type-font); font-size:var(--type-label-size); font-weight:var(--type-label-weight); line-height:var(--type-label-lh); letter-spacing:var(--type-label-track); text-transform:uppercase; }
   .sc-card-a,.sc-card-b{ position:absolute; z-index:5; left:50%; padding:0; border:0; background:transparent; border-radius:3px; display:block; max-width:none; cursor:pointer; }
   .sc-card-a img,.sc-card-b img{ display:block; width:100%; height:auto; border-radius:3px; }
   .sc-card-a{ top:92px; width:190px; transform:translateX(-112%) rotate(-7deg); box-shadow:0 18px 36px rgba(0,0,0,0.4); opacity:0.9; }
   .sc-card-b{ top:78px; width:230px; transform:translateX(-30%) rotate(3deg); box-shadow:0 24px 48px rgba(0,0,0,0.5); }
   /* Reels Studio: the shape switch and the player bar */
-  .sc-shape{ position:absolute; right:14px; top:14px; display:flex; gap:4px; padding:4px; border-radius:10px; background:rgba(0,10,26,0.6); font-family:var(--fmono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; }
+  .sc-shape{ position:absolute; right:14px; top:14px; display:flex; gap:4px; padding:4px; border-radius:10px; background:rgba(0,10,26,0.6); font-family:var(--type-font); font-size:var(--type-label-size); font-weight:var(--type-label-weight); line-height:var(--type-label-lh); letter-spacing:var(--type-label-track); text-transform:uppercase; }
   .sc-shape span{ padding:5px 8px; border-radius:7px; color:var(--ink); }
   .sc-shape span.on{ background:var(--sc); color:var(--on-accent); }
   .sc-bar{ position:absolute; left:0; right:0; bottom:0; padding:40px 16px 16px; display:flex; align-items:center; gap:12px; background:linear-gradient(to top, rgba(0,10,26,0.8), rgba(0,10,26,0)); color:#ffffff; }
   .sc-track{ flex:1; height:4px; border-radius:4px; background:rgba(255,255,255,0.3); }
   .sc-track i{ display:block; width:0; height:100%; border-radius:4px; background:var(--sc); }
-  .sc-time{ font-family:var(--fmono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:#ffffff; }
+  .sc-time{ font-family:var(--type-font); font-size:var(--type-label-size); font-weight:var(--type-label-weight); line-height:var(--type-label-lh); letter-spacing:var(--type-label-track); text-transform:uppercase; color:#ffffff; }
   /* Music Studio: the song title and the waveform */
   .sc-over{ position:absolute; left:0; right:0; bottom:0; padding:60px 18px 18px; display:flex; flex-direction:column; gap:12px; background:linear-gradient(to top, rgba(0,10,26,0.85), rgba(0,10,26,0)); color:#ffffff; }
-  .sc-song{ font-family:var(--fdisplay); font-style:italic; font-weight:500; font-size:26px; }
+  .sc-song{ font-family:var(--type-font); font-style:italic; font-weight:500; font-size:26px; }
   .sc-wave{ height:44px; display:flex; align-items:flex-end; gap:3px; }
   .sc-wave i{ flex:1; border-radius:2px; background:var(--sc); }
   .sc-wave i.rest{ background:rgba(255,255,255,0.45); }
   @media(max-width:520px){
     .sc-top{ padding:28px 24px 20px; }
-    .sc-name{ font-size:32px; }
     .sc-toolbar{ padding:0 10px; gap:6px; }
-    .sc-chip{ padding:0 8px; font-size:12px; }
+    .sc-chip{ padding:0 8px; }
     .sc-chip.dots i{ width:12px; height:12px; }
     .sc-chip.size{ display:none; }
   }
   .try-prompt{ margin:40px 0 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px 24px; text-align:center; }
-  .try-prompt p{ margin:0; font-size:18px; line-height:1.5; color:var(--ink); }
-  .btn-join{ display:inline-flex; align-items:center; min-height:44px; padding:0 22px; border-radius:9px; background:var(--accent); color:var(--on-accent); font-size:15px; font-weight:600; text-decoration:none; transition:background .15s; }
+  .try-prompt p{ margin:0; }
+  .btn-join{ display:inline-flex; align-items:center; min-height:44px; padding:0 22px; border-radius:9px; background:var(--accent); color:var(--on-accent); text-decoration:none; transition:background .15s; }
   .btn-join:hover{ background:var(--accent-ink); color:var(--on-accent); }
   .jewels-line{ margin:16px 0 0; text-align:center; font-size:17px; line-height:1.5; color:var(--ink); }
   .jewels-line a{ color:var(--accent-ink); text-underline-offset:3px; }
 
   /* the coral band reuses beta-form.js; its confirmation sits on coral */
-  .band-status{ max-width:480px; padding:0; border:0; background:transparent; color:var(--on-accent); font-size:17px; }
-  .band-status.err{ color:var(--on-accent); font-weight:600; }
+  .band-status{ max-width:480px; padding:0; border:0; background:transparent; color:var(--on-accent); }
+  .band-status.err{ color:var(--on-accent); }
   .band-status:empty{ display:none; }
   .band-form:focus-within{ border-color:var(--bg) !important; }
   .band-form[hidden]{ display:none !important; }
@@ -218,14 +189,14 @@
   /* the four cards' sentences start on one line: the cards share their rows */
   .built-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); column-gap:20px; row-gap:14px; }
   .built-card{ display:grid; grid-template-rows:subgrid; grid-row:span 3; row-gap:14px; justify-items:center; text-align:center; padding:36px 28px 32px; margin-bottom:6px; background:var(--bg-lift); border-radius:24px; border:1px solid color-mix(in srgb, var(--ink) 8%, transparent); }
-  .what-h{ margin:0; font-size:20px; font-weight:600; line-height:1.4; color:var(--cream-pure); }
+  .what-h{ margin:0; }
   .what-list{ margin:0; padding-left:22px; display:flex; flex-direction:column; gap:10px; }
   @media(max-width:640px){ main{ --gap:48px; } .meaning{ padding-block:48px; } .hero{ padding-bottom:12px; } }
   @media(prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .slot{ transition:none; } }
   @media(max-width:520px){ .hero{ padding-top:44px; } }
 </style>
 
-<link rel="stylesheet" href="assets/site.css?v=2026-11-24"/>
+<link rel="stylesheet" href="assets/site.css?v=2026-12-01"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -347,7 +318,7 @@
 }
 </script>
 </head>
-<body>
+<body class="t-body">
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- nav -->
@@ -357,10 +328,10 @@
 
 <!-- hero: headline, then the carousel of seven tiles (the five studios, Image and Design twice), four in view; assets/home.js builds them from each studio's list of samples -->
 <section id="top" class="hero" aria-label="Meraqi">
-  <h1 class="title">Not everyone is born an artist. Anyone can make something <em class="title-accent">beautiful</em> from their own imagination.</h1>
+  <h1 class="title t-hero">Not everyone is born an artist. Anyone can make something <em class="title-accent t-accent">beautiful</em> from their own imagination.</h1>
   <div class="arc" id="arc" role="region" aria-label="Samples from the studios"></div>
-  <p class="made">Create anything. Format everything. Publish anywhere, in one click.</p>
-  <button type="button" class="pause" id="arc-pause" aria-pressed="false" hidden>
+  <p class="made t-lead">Create anything. Format everything. Publish anywhere, in one click.</p>
+  <button type="button" class="pause t-button" id="arc-pause" aria-pressed="false" hidden>
     <svg class="i-pause" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="3" y="2" width="3" height="10"/><rect x="8" y="2" width="3" height="10"/></svg>
     <span>Pause the carousel</span>
   </button>
@@ -369,14 +340,14 @@
 <dialog class="viewer" id="viewer" aria-labelledby="viewer-name">
   <div class="viewer-in">
     <div class="viewer-top">
-      <span class="viewer-name" id="viewer-name"></span>
+      <span class="viewer-name t-accentline" id="viewer-name"></span>
       <div style="display:flex; align-items:center; gap:14px;">
-        <span class="viewer-count" id="viewer-count"></span>
+        <span class="viewer-count t-num" id="viewer-count"></span>
         <button type="button" class="round" id="viewer-close" aria-label="Close"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
       </div>
     </div>
     <div class="viewer-media" id="viewer-media"></div>
-    <p class="viewer-alt" id="viewer-alt"></p>
+    <p class="viewer-alt t-small" id="viewer-alt"></p>
     <div class="viewer-steps" id="viewer-steps">
       <button type="button" class="round" id="viewer-prev" aria-label="Previous sample"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3L5 9l6 6"/></svg></button>
       <button type="button" class="round" id="viewer-next" aria-label="Next sample"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l6 6-6 6"/></svg></button>
@@ -387,21 +358,21 @@
 
 <section id="meaning" class="meaning" aria-labelledby="meaning-word">
 <div class="bi">
-<h2 id="meaning-word" class="title m-word">Meraqi</h2>
+<h2 id="meaning-word" class="title t-display m-word">Meraqi</h2>
 <p class="m-greek"><span lang="el">μεράκι</span> · meraki</p>
 </div>
 <div class="bi">
-<p class="m-label">Noun · Greek origin</p>
-<p class="m-say"><span class="lit">To do something with <em>soul</em>, creativity, and love. </span><span class="lit">To leave a piece of yourself in the work.</span></p>
-<p class="m-more"><span class="lit">We named the platform after the feeling we wanted your work to keep, even when AI handles the heavy lifting. </span><span class="lit">Speed should not cost you your passion and creativity.</span></p>
+<p class="m-label t-eyebrow">Noun · Greek origin</p>
+<p class="m-say t-statement"><span class="lit">To do something with <em class="t-accent">soul</em>, creativity, and love. </span><span class="lit">To leave a piece of yourself in the work.</span></p>
+<p class="m-more t-body"><span class="lit">We named the platform after the feeling we wanted your work to keep, even when AI handles the heavy lifting. </span><span class="lit">Speed should not cost you your passion and creativity.</span></p>
 </div>
 </section>
 
 <section id="what" aria-label="What Meraqi is">
-<div class="bi"><h2 style="margin: 0 0 20px; font-family: var(--fmono); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink);">What Meraqi is</h2></div>
-<div style="display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.6; color: var(--ink);">
+<div class="bi"><h2 class="t-eyebrow" style="margin: 0 0 20px;">What Meraqi is</h2></div>
+<div style="display: flex; flex-direction: column; gap: 18px;">
 <p class="bi" style="margin: 0;">Make images, short videos, animations, songs with their own music videos, and print-ready designs like greeting cards, banners and book covers. Then send them as a download link by email and post them straight to social media, formatted for each platform.</p>
-<h3 class="bi what-h">Start with whatever is on your mind.</h3>
+<h3 class="bi what-h t-h3">Start with whatever is on your mind.</h3>
 <ul class="bi what-list">
 <li>A Christmas card, ready to print and email to someone special.</li>
 <li>A poster or a menu, with every word still editable.</li>
@@ -414,128 +385,128 @@
 </section>
 
 <section id="studios" aria-label="The studios">
-<div class="bi"><h2 class="title t-sec sec-title">The <span class="title-accent">studios</span></h2></div>
-<p class="sc-label"><span class="beta-only">In the private beta</span><span class="app-only">Open today</span></p>
+<div class="bi"><h2 class="title t-h2 sec-title">The <span class="title-accent t-accent">studios</span></h2></div>
+<p class="sc-label t-eyebrow"><span class="beta-only">In the private beta</span><span class="app-only">Open today</span></p>
 <div class="pop-grid">
 <article class="sc w" data-studio="image-studio" style="--sc: #f6a085;">
 <div class="bi"><div class="sc-top">
 <div class="sc-row">
-<h3 class="sc-name">Image Studio</h3>
-<a class="sc-try app-only" data-part="try" href="https://dev.meraqi.ai/auth/signup" data-app-path="/auth/signup">Try it <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"></path></svg></a>
-<a class="sc-join beta-only" data-part="join" href="#beta">Join the beta to try it</a>
+<h3 class="sc-name t-h3 t-on-accent">Image Studio</h3>
+<a class="sc-try t-button app-only" data-part="try" href="https://dev.meraqi.ai/auth/signup" data-app-path="/auth/signup">Try it <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"></path></svg></a>
+<a class="sc-join t-button beta-only" data-part="join" href="#beta">Join the beta to try it</a>
 </div>
-<p class="title title-on-accent sc-head" data-part="headline" hidden></p>
-<ul class="sc-facts" data-part="facts" hidden></ul>
+<p class="title title-on-accent t-h4 sc-head" data-part="headline" hidden></p>
+<ul class="sc-facts t-small t-on-accent" data-part="facts" hidden></ul>
 </div></div>
 <div class="sc-frame" data-part="media"></div>
 </article>
 <article class="sc w" data-studio="design-studio" style="--sc: #f7b9c8;">
 <div class="bi"><div class="sc-top">
 <div class="sc-row">
-<h3 class="sc-name">Design Studio</h3>
-<a class="sc-try app-only" data-part="try" href="https://dev.meraqi.ai/auth/signup" data-app-path="/auth/signup">Try it <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"></path></svg></a>
-<a class="sc-join beta-only" data-part="join" href="#beta">Join the beta to try it</a>
+<h3 class="sc-name t-h3 t-on-accent">Design Studio</h3>
+<a class="sc-try t-button app-only" data-part="try" href="https://dev.meraqi.ai/auth/signup" data-app-path="/auth/signup">Try it <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"></path></svg></a>
+<a class="sc-join t-button beta-only" data-part="join" href="#beta">Join the beta to try it</a>
 </div>
-<p class="title title-on-accent sc-head" data-part="headline" hidden></p>
-<ul class="sc-facts" data-part="facts" hidden></ul>
+<p class="title title-on-accent t-h4 sc-head" data-part="headline" hidden></p>
+<ul class="sc-facts t-small t-on-accent" data-part="facts" hidden></ul>
 </div></div>
 <div class="sc-frame" data-part="media"></div>
 </article>
 <article class="sc n" data-studio="reels-studio" style="--sc: #7aa7ff;">
 <div class="bi"><div class="sc-top">
 <div class="sc-row">
-<h3 class="sc-name">Reels Studio</h3>
-<a class="sc-try app-only" data-part="try" href="https://dev.meraqi.ai/auth/signup" data-app-path="/auth/signup">Try it <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"></path></svg></a>
-<a class="sc-join beta-only" data-part="join" href="#beta">Join the beta to try it</a>
+<h3 class="sc-name t-h3 t-on-accent">Reels Studio</h3>
+<a class="sc-try t-button app-only" data-part="try" href="https://dev.meraqi.ai/auth/signup" data-app-path="/auth/signup">Try it <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"></path></svg></a>
+<a class="sc-join t-button beta-only" data-part="join" href="#beta">Join the beta to try it</a>
 </div>
-<p class="title title-on-accent sc-head" data-part="headline" hidden></p>
-<ul class="sc-facts" data-part="facts" hidden></ul>
+<p class="title title-on-accent t-h4 sc-head" data-part="headline" hidden></p>
+<ul class="sc-facts t-small t-on-accent" data-part="facts" hidden></ul>
 </div></div>
 <div class="sc-frame" data-part="media"></div>
 </article>
 <article class="sc n" data-studio="animation-studio" style="--sc: #c3a6ff;">
 <div class="bi"><div class="sc-top">
 <div class="sc-row">
-<h3 class="sc-name">Animation Studio</h3>
-<a class="sc-try app-only" data-part="try" href="https://dev.meraqi.ai/auth/signup" data-app-path="/auth/signup">Try it <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"></path></svg></a>
-<a class="sc-join beta-only" data-part="join" href="#beta">Join the beta to try it</a>
+<h3 class="sc-name t-h3 t-on-accent">Animation Studio</h3>
+<a class="sc-try t-button app-only" data-part="try" href="https://dev.meraqi.ai/auth/signup" data-app-path="/auth/signup">Try it <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"></path></svg></a>
+<a class="sc-join t-button beta-only" data-part="join" href="#beta">Join the beta to try it</a>
 </div>
-<p class="title title-on-accent sc-head" data-part="headline" hidden></p>
-<ul class="sc-facts" data-part="facts" hidden></ul>
+<p class="title title-on-accent t-h4 sc-head" data-part="headline" hidden></p>
+<ul class="sc-facts t-small t-on-accent" data-part="facts" hidden></ul>
 </div></div>
 <div class="sc-frame" data-part="media"></div>
 </article>
 <article class="sc n" data-studio="music-studio" style="--sc: #6fdcc4;">
 <div class="bi"><div class="sc-top">
 <div class="sc-row">
-<h3 class="sc-name">Music Studio</h3>
-<a class="sc-try app-only" data-part="try" href="https://dev.meraqi.ai/auth/signup" data-app-path="/auth/signup">Try it <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"></path></svg></a>
-<a class="sc-join beta-only" data-part="join" href="#beta">Join the beta to try it</a>
+<h3 class="sc-name t-h3 t-on-accent">Music Studio</h3>
+<a class="sc-try t-button app-only" data-part="try" href="https://dev.meraqi.ai/auth/signup" data-app-path="/auth/signup">Try it <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"></path></svg></a>
+<a class="sc-join t-button beta-only" data-part="join" href="#beta">Join the beta to try it</a>
 </div>
-<p class="title title-on-accent sc-head" data-part="headline" hidden></p>
-<ul class="sc-facts" data-part="facts" hidden></ul>
+<p class="title title-on-accent t-h4 sc-head" data-part="headline" hidden></p>
+<ul class="sc-facts t-small t-on-accent" data-part="facts" hidden></ul>
 </div></div>
 <div class="sc-frame" data-part="media"></div>
 </article>
 </div>
-<div class="try-prompt beta-only" data-part="try-prompt"><p>Want to try the studios? The private beta takes the first 1000 guests.</p><a class="btn-join" href="#beta">Join the beta</a></div>
+<div class="try-prompt beta-only" data-part="try-prompt"><p class="t-body">Want to try the studios? The private beta takes the first 1000 guests.</p><a class="btn-join t-button" href="#beta">Join the beta</a></div>
 </section>
 
 <section id="built">
 <div style="max-width: 1280px; margin: 0 auto;">
-<div class="bi"><h2 class="title t-sec sec-title">Built <span class="title-accent">differently</span></h2></div>
+<div class="bi"><h2 class="title t-h2 sec-title">Built <span class="title-accent t-accent">differently</span></h2></div>
 <div class="built-grid">
 <article class="built-card">
 <svg aria-hidden="true" width="170" height="128" viewBox="0 0 160 120" fill="none" style="stroke: var(--ink)" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M30 84l50-22 50 22-50 22z M30 66l50-22 50 22-50 22"></path><path d="M30 48l50-22 50 22-50 22z" style="stroke: var(--accent)" stroke-opacity="1"></path></svg>
-<h3 class="title built-title">Editable layers</h3>
-<p style="margin: 0; max-width: 300px; font-size: 15px; line-height: 1.45; color: var(--ink);">Every image arrives as layers you can edit, never a flat picture.</p>
+<h3 class="title t-h3 built-title">Editable layers</h3>
+<p class="t-body" style="margin: 0; max-width: 300px;">Every image arrives as layers you can edit, never a flat picture.</p>
 </article>
 <article class="built-card">
 <svg aria-hidden="true" width="170" height="128" viewBox="0 0 160 120" fill="none" style="stroke: var(--ink)" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M80 14l46 24v44l-46 24-46-24V38z M80 62v44 M34 38l46 24 46-24"></path><path d="M80 38l20 10v20l-20 10-20-10V48z" style="stroke: var(--accent)" stroke-opacity="1"></path></svg>
-<h3 class="title built-title">Runs on our own servers</h3>
-<p style="margin: 0; max-width: 300px; font-size: 15px; line-height: 1.45; color: var(--ink);">Your words and pictures never go to an outside AI.</p>
+<h3 class="title t-h3 built-title">Runs on our own servers</h3>
+<p class="t-body" style="margin: 0; max-width: 300px;">Your words and pictures never go to an outside AI.</p>
 </article>
 <article class="built-card">
 <svg aria-hidden="true" width="170" height="128" viewBox="0 0 160 120" fill="none" style="stroke: var(--ink)" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M50 56h60v48H50z M62 56V40a18 18 0 0 1 36 0v16"></path><path d="M80 74v12 M80 74a5 5 0 1 0 0.1 0" style="stroke: var(--accent)" stroke-opacity="1"></path></svg>
-<h3 class="title built-title">Your brand, unchanged</h3>
-<p style="margin: 0; max-width: 300px; font-size: 15px; line-height: 1.45; color: var(--ink);">Meraqi reads your brand assets and never changes them.</p>
+<h3 class="title t-h3 built-title">Your brand, unchanged</h3>
+<p class="t-body" style="margin: 0; max-width: 300px;">Meraqi reads your brand assets and never changes them.</p>
 </article>
 <article class="built-card">
 <svg aria-hidden="true" width="170" height="128" viewBox="0 0 160 120" fill="none" style="stroke: var(--ink)" stroke-opacity="0.75" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M34 22h64v46H34z M46 34h64v46H46z"></path><path d="M58 46h64v46H58z M70 62h40 M70 72h28" style="stroke: var(--accent)" stroke-opacity="1"></path></svg>
-<h3 class="title built-title">Every version kept</h3>
-<p style="margin: 0; max-width: 300px; font-size: 15px; line-height: 1.45; color: var(--ink);">Each refinement is saved as its own version. Nothing is overwritten.</p>
+<h3 class="title t-h3 built-title">Every version kept</h3>
+<p class="t-body" style="margin: 0; max-width: 300px;">Each refinement is saved as its own version. Nothing is overwritten.</p>
 </article>
 </div>
-<p style="margin: 40px 0 0; text-align: center; font-size: 17px; line-height: 1.5; color: var(--ink);">Work that can't touch the public cloud? <a href="/regulated-industries" style="color: var(--accent-ink); text-underline-offset: 3px;">See how Meraqi fits regulated work</a>.</p>
+<p class="t-body" style="margin: 40px 0 0; text-align: center;">Work that can't touch the public cloud? <a href="/regulated-industries" style="color: var(--accent-ink); text-underline-offset: 3px;">See how Meraqi fits regulated work</a>.</p>
 </div>
 </section>
 
 <section id="story" aria-label="Why I built Meraqi">
-<p style="margin: 0 0 20px; font-family: var(--fmono); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink);">Why I built Meraqi</p>
-<div class="bi"><h2 class="title t-story story-title">It started with a message to my <span class="title-accent">daughter</span>.</h2></div>
-<p style="margin: 0 0 28px; font-family: var(--fdisplay); font-weight: 500; font-optical-sizing: none; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.3; color: #ffffff;">One morning I got the news that my daughter had done really well at school. I wanted to send her something that matched the moment. A personal, uplifting note, designed in a style I knew she would love.</p>
-<div style="display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.6; color: var(--ink);">
+<p class="t-eyebrow" style="margin: 0 0 20px;">Why I built Meraqi</p>
+<div class="bi"><h2 class="title t-h2 story-title">It started with a message to my <span class="title-accent t-accent">daughter</span>.</h2></div>
+<p class="t-statement" style="margin: 0 0 28px;">One morning I got the news that my daughter had done really well at school. I wanted to send her something that matched the moment. A personal, uplifting note, designed in a style I knew she would love.</p>
+<div style="display: flex; flex-direction: column; gap: 18px;">
 <p style="margin: 0;">I went looking for a tool that could do it simply and quickly. I couldn't find one. So I sent a plain text message instead, and it never quite sat right with me.</p>
 <p style="margin: 0;">I'm an engineer by trade, but I've always loved art and design. That morning I thought, I can build this. Not just for me, but for everyone who has something to say and wants it to look and feel like they mean it.</p>
 <p style="margin: 0;">That is Meraqi.</p>
 </div>
-<p style="margin: 28px 0 0; font-family: var(--fmono); font-size: 14px; color: var(--accent-ink);">- Ani Panda, Founder</p>
+<p class="t-small" style="margin: 28px 0 0;">- Ani Panda, Founder</p>
 </section>
 
 <section id="beta" aria-label="Join the beta" style="background: var(--accent); color: var(--on-accent); padding: clamp(96px, 12vw, 160px) 24px; text-align: center;">
 <div style="max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 28px;">
-<div class="bi"><h2 class="title title-on-accent t-band band-title">Stop <span class="title-accent">juggling</span> six tools just to hit publish.</h2></div>
-<p style="margin: 0; font-size: 20px; line-height: 1.45; color: var(--on-accent);">Create, format, and distribute your best work in minutes.</p>
-<p style="margin: 0 0 -12px; font-size: 18px; line-height: 1.4; font-weight: 700; color: var(--on-accent);">Pro plan for life at a significant discount for the first 1000.</p>
+<div class="bi"><h2 class="title title-on-accent t-h2 band-title">Stop <span class="title-accent t-accent">juggling</span> six tools just to hit publish.</h2></div>
+<p class="t-lead t-on-accent" style="margin: 0;">Create, format, and distribute your best work in minutes.</p>
+<p class="t-h4 t-on-accent" style="margin: 0 0 -12px;">Pro plan for life at a significant discount for the first 1000.</p>
 <form class="band-form" data-beta="home" style="position: relative; width: 100%; max-width: 480px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 14px; background: color-mix(in srgb, var(--bg) 30%, transparent); border: 1px solid color-mix(in srgb, var(--bg) 45%, transparent);">
 <input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0;">
 <label for="beta-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">Email address</label>
-<input id="beta-email" type="email" required placeholder="you@example.com" autocomplete="email" style="flex: 1 1 auto; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: #ffffff; font: 400 16px 'Hanken Grotesk', system-ui, sans-serif; outline-offset: 2px;">
-<button type="submit" style="flex: 0 0 auto; min-height: 48px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--on-accent); color: #ffffff; font: 600 16px 'Hanken Grotesk', system-ui, sans-serif; cursor: pointer;">Join the beta</button>
+<input id="beta-email" type="email" required placeholder="you@example.com" autocomplete="email" class="t-body" style="flex: 1 1 auto; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: #ffffff; outline-offset: 2px;">
+<button type="submit" class="t-button" style="flex: 0 0 auto; min-height: 48px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--on-accent); color: #ffffff; cursor: pointer;">Join the beta</button>
 </form>
-<div class="capture-status band-status" role="status" aria-live="polite" tabindex="-1"></div>
-<p style="margin: 0; max-width: 620px; font-size: 15px; line-height: 1.6; color: var(--on-accent);">The first 1000 guests get privileged access and the option to sign up with the Pro plan for life at a significant discount, cancel anytime. Beta program is first come, first served, closing at 1000 user sign-ups. We email you when your slot opens. No spam, no drip sequences.</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--on-accent);">Read how we handle your email in our <a href="/privacy" style="color: var(--on-accent); text-underline-offset: 3px;">Privacy Policy</a>.</p>
+<div class="capture-status band-status t-body" role="status" aria-live="polite" tabindex="-1"></div>
+<p class="t-small t-on-accent" style="margin: 0; max-width: 620px;">The first 1000 guests get privileged access and the option to sign up with the Pro plan for life at a significant discount, cancel anytime. Beta program is first come, first served, closing at 1000 user sign-ups. We email you when your slot opens. No spam, no drip sequences.</p>
+<p class="t-small t-on-accent" style="margin: 0;">Read how we handle your email in our <a href="/privacy" style="color: var(--on-accent); text-underline-offset: 3px;">Privacy Policy</a>.</p>
 </div>
 </section>
 
@@ -546,7 +517,7 @@
 <footer data-site-chrome></footer>
 
 <script src="assets/beta-form.js?v=2026-11-24" defer></script>
-<script src="assets/site.js?v=2026-11-24" defer></script>
-<script src="assets/home.js?v=2026-11-24" defer></script>
+<script src="assets/site.js?v=2026-12-01" defer></script>
+<script src="assets/home.js?v=2026-12-01" defer></script>
 </body>
 </html>
