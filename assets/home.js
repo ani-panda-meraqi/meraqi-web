@@ -302,7 +302,7 @@
   function frameReels(frame, shown, s){
     var v = clip(shown[0], s);
     frame.appendChild(v);
-    var shape = el('div', 'sc-shape');
+    var shape = el('div', 'sc-shape t-label');
     shape.setAttribute('data-part', 'shape');
     shape.setAttribute('aria-hidden', 'true');
     var opts = ['9:16', '16:9', '1:1'].map(function(label){
