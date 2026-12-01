@@ -22,9 +22,9 @@
    is too close to see.
 
    The footer column titles are h2 so that a page's heading order never
-   skips a level. Every property a page's own h2 rule might set is
-   declared in `.mfoot-col h2`, which is why that one rule is long. It
-   takes the label role of DESIGN_STANDARD section 3 (tokens.css).
+   skips a level. They carry the label role (`t-label`, DESIGN_STANDARD
+   section 3, tokens.css), whose class outranks a page's own h2 element
+   rules; `.mfoot-col h2` keeps only their layout.
 
    `.title` sets the face and the title colour, and `.title-accent` the face, the italic and the peach. A heading's
    size, weight, line height and tracking come from its role class (`t-hero`, `t-h1` to `t-h4` and the rest, in
@@ -80,7 +80,7 @@ html.app-open .beta-only{display:none !important}
 .mfoot-top{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:42px}
 .mfoot-brand img{height:36px;width:auto;display:block}
 .mfoot-brand p{font-family:var(--type-font);font-style:italic;font-weight:var(--type-slogan-weight);font-size:var(--type-slogan-size);line-height:var(--type-slogan-lh);letter-spacing:var(--type-slogan-track);color:var(--type-peach);margin-top:8px}
-.mfoot-col h2{font-family:var(--type-font);font-optical-sizing:auto;font-size:var(--type-label-size);font-weight:var(--type-label-weight);font-style:normal;line-height:var(--type-label-lh);letter-spacing:var(--type-label-track);text-transform:uppercase;text-wrap:wrap;color:var(--type-muted);margin:0 0 14px}
+.mfoot-col h2{text-wrap:wrap;margin:0 0 14px}
 .mfoot-col a{display:block;color:var(--ink);font-size:var(--type-footlink-size);font-weight:var(--type-footlink-weight);line-height:var(--type-footlink-lh);letter-spacing:var(--type-footlink-track);text-decoration:none;padding:5px 0}
 .mfoot-col a:hover{color:var(--ink);text-decoration:underline}
 .mfoot-bottom{max-width:1200px;margin:0 auto;padding:24px 32px 0;border-top:1px solid color-mix(in srgb, var(--ink) 10%, transparent);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:var(--type-caption-size);font-weight:var(--type-caption-weight);line-height:var(--type-caption-lh);letter-spacing:var(--type-caption-track);color:var(--type-muted)}
