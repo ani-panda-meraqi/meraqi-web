@@ -90,10 +90,10 @@
   --type-display-weight: 700;
   --type-display-lh: 0.98;
   --type-display-track: -0.045em;
-  --type-hero-size: clamp(32px, 4.2vw, 60px);
-  --type-hero-weight: 700;
-  --type-hero-lh: 1.08;
-  --type-hero-track: -0.035em;
+  --type-hero-size: clamp(35px, 4.6vw, 66px);
+  --type-hero-weight: 300;
+  --type-hero-lh: 1.1;
+  --type-hero-track: -0.02em;
   --type-h1-size: clamp(34px, 3.6vw, 52px);
   --type-h1-weight: 700;
   --type-h1-lh: 1.1;
@@ -200,6 +200,7 @@
 .t-tagline{font-family:var(--type-font);font-size:var(--type-tagline-size);font-weight:var(--type-tagline-weight);line-height:var(--type-tagline-lh);letter-spacing:var(--type-tagline-track);font-style:italic;text-transform:none;color:var(--type-peach)}
 .t-slogan{font-family:var(--type-font);font-size:var(--type-slogan-size);font-weight:var(--type-slogan-weight);line-height:var(--type-slogan-lh);letter-spacing:var(--type-slogan-track);font-style:italic;text-transform:none;color:var(--type-peach)}
 .t-accent{font-style:italic;font-weight:inherit;font-size:inherit;line-height:inherit;letter-spacing:inherit;color:var(--type-peach);margin-inline-end:.06em}
+.t-hero .t-accent{font-weight:700;font-style:normal}
 .t-accentline{font-family:var(--type-font);font-size:var(--type-accentline-size);font-weight:var(--type-accentline-weight);line-height:var(--type-accentline-lh);letter-spacing:var(--type-accentline-track);font-style:italic;text-transform:none;color:var(--type-peach)}
 .t-num{font-variant-numeric:tabular-nums;font-weight:var(--type-num-weight);letter-spacing:var(--type-num-track)}
 .t-subtitle{color:var(--type-title)}
