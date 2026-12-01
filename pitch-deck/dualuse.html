@@ -410,12 +410,8 @@
       </div>
       <div class="cols c3" style="margin-bottom:16px;">
         <div class="card"><div class="k">Compositional consistency</div><p>Cross-modal latent anchoring plus long-horizon streaming: an identity and spatial prior corrects drift at every model hand-off, and the anchored latent tail re-injects across windows so long video holds together.</p></div>
-        <div class="card"><div class="k">Deterministic admission · ADR-0021</div><p>Every request reserves a pre-measured memory envelope against a per-device ledger before dispatch. Out-of-memory becomes <b>queue, degrade, or reject, never a crash</b>; formally specified, with a provable containment property.</p></div>
-        <div class="card"><div class="k">Self-supervising closed loop</div><p>Observed memory peaks feed back: drift detection re-calibrates and demotes profiles automatically, and a calibrated fallback ladder degrades at admission, <b>never mid-deliverable</b>. No manual tuning in the field.</p></div>
-      </div>
-      <div class="card accent" style="margin-bottom:14px;">
-        <div class="k">The before and after</div>
-        <p style="font-size:15px;">The identical 45-second workload that <b>died out-of-memory at six seconds</b> before the streaming redesign now completes, picture and synchronized voice, on one 24 GB consumer GPU.</p>
+        <div class="card"><div class="k">Deterministic admission · ADR-0021</div><p>Every request is designed to reserve a pre-measured memory envelope against a per-device ledger before dispatch. Out-of-memory becomes <b>queue, degrade, or reject, never a crash</b>; formally specified, with a provable containment property.</p></div>
+        <div class="card"><div class="k">Self-supervising closed loop</div><p>By design, observed memory peaks feed back: drift detection re-calibrates and demotes profiles automatically, and a calibrated fallback ladder degrades at admission, <b>never mid-deliverable</b>. No manual tuning in the field.</p></div>
       </div>
       <p class="kicker">Model-agnostic by design: model families are calibration data, never code. Every better open model composes in; we turn commodity open models into a production system that fits inside the controls you already have.</p>
     </div>
@@ -428,21 +424,14 @@
     <div class="inner">
       <div class="slide-head">
         <span class="eyebrow">Proof</span>
-        <h2 class="h-lg">Live today. <em>Demo-able on one GPU.</em></h2>
+        <h2 class="h-lg">Live today <em>in private beta.</em></h2>
       </div>
-      <div class="split" style="margin-bottom:16px;">
-        <div>
-          <div style="position:relative; border:1px solid var(--line-strong); border-radius:14px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,0.45); background:#000;">
-            <video src="/assets/meraqi-ad-cimba.mp4" autoplay muted loop playsinline controls preload="metadata" style="width:100%; display:block; aspect-ratio:16/9; object-fit:contain; background:#000;"></video>
-            <span style="position:absolute; top:10px; right:10px; pointer-events:none; font-family:var(--type-font); font-size:12px; letter-spacing:0.04em; color:var(--cream-pure); background:rgba(0,10,28,0.66); border:1px solid rgba(255,255,255,0.18); padding:4px 9px; border-radius:100px;">🔊 muted · click to unmute</span>
-          </div>
-          <p style="font-family:var(--type-font); font-size:12px; letter-spacing:0.02em; color:var(--muted-dim); margin-top:12px; line-height:1.55;">Made with Meraqi from one product URL, for Cimba.ai's CEO, who signed a pilot letter of intent. A continuous 45-second spot, picture and voice in one pass on a single RTX 4090, about 6 minutes at 720p, not clips stitched or lip-synced.</p>
-        </div>
+      <div style="margin-bottom:16px;">
         <div class="cols c2" style="gap:13px; align-content:center;">
-          <div class="card accent"><div class="stat"><div class="big">1st pilot<br/><em>LOI signed</em></div><div class="lab">Cimba.ai's CEO, inbound, after we delivered his ad.</div></div></div>
-          <div class="card"><div class="stat"><div class="big">7 ways<br/><em>to create</em></div><div class="lab">Text, speech, link or image in; image or video out, at 1080p.</div></div></div>
-          <div class="card"><div class="stat"><div class="big">Ledger<br/><em>working</em></div><div class="lab">Versioned output provenance: who, what, when, where, every version.</div></div></div>
-          <div class="card"><div class="stat"><div class="big">30<br/><em>sessions</em></div><div class="lab">One box serves 90-120 staff; 50-100 concurrent on the 192 GB configuration.</div></div></div>
+          <div class="card accent"><div class="stat"><div class="big">1st pilot<br/><em>LOI signed</em></div><div class="lab">Cimba.ai's CEO, inbound.</div></div></div>
+          <div class="card"><div class="stat"><div class="big">7 ways<br/><em>to create</em></div><div class="lab">Text, speech, link or image in; image or video out, video at up to 1080p.</div></div></div>
+          <div class="card"><div class="stat"><div class="big">Every<br/><em>version kept</em></div><div class="lab">Nothing is overwritten; each version stays.</div></div></div>
+          <div class="card"><div class="stat"><div class="big">Sized<br/><em>to the team</em></div><div class="lab">Capacity grows with the GPUs. Each card runs one model and generations take turns, so we size every install to the team and its cards.</div></div></div>
         </div>
       </div>
       <p class="kicker">The entire stack, engine to canvas, was built by one person with no outside funding.</p>
@@ -481,7 +470,7 @@
       </div>
       <p class="kicker" style="margin-bottom:10px;">Architected to map to the buyer's framework · Phase I adds automated output screening and adversarial assurance, 0% outbound under load as a measured criterion</p>
       <div class="chips soft">
-        <span>FedRAMP path</span><span>NIST 800-171</span><span>CMMC</span><span>FIPS</span><span>DoD IL4 / IL5 / IL6</span><span>HIPAA-supporting</span><span>SOC 2 &amp; ISO 27001 · in progress</span>
+        <span>FedRAMP path</span><span>NIST 800-171</span><span>CMMC</span><span>FIPS</span><span>DoD IL4 / IL5 / IL6</span><span>HIPAA-supporting</span><span>SOC 2 &amp; ISO 27001 · planned</span>
       </div>
     </div>
     <div class="chrome"><div class="b"><img src="/assets/meraqi-logo.svg" alt="Meraqi"/><span>Elegant, Simple, Sovereign and Secure</span><span style="font-size:12px;color:var(--muted);">· Property of Meraqi · meraqi.ai · Made by Meraqi Corp · Evaluation only · Do not redistribute</span></div><div class="pg"><b>07 / 15</b></div></div>
@@ -534,11 +523,11 @@
         <span class="eyebrow">Business model &amp; pricing</span>
         <h2 class="h-lg">Two revenue engines. <em>One cost base.</em></h2>
       </div>
-      <p class="kicker" style="margin-bottom:10px;">Consumer · SaaS · priced in outcomes, not credits</p>
+      <p class="kicker" style="margin-bottom:10px;">Consumer · SaaS · images by count, video by GPU minutes, no credits</p>
       <div class="ladder" style="margin-bottom:16px;">
-        <div class="tier"><div class="nm">Trial</div><div class="pr">Free<span> /1 mo</span></div><div class="d">10 video minutes &amp; 300 images a month, no card.</div></div>
-        <div class="tier"><div class="nm">Starter</div><div class="pr">$12<span>/mo</span></div><div class="d">60 video minutes a month, for creators.</div></div>
-        <div class="tier hot"><div class="nm">Pro</div><div class="pr">$25<span>/mo</span></div><div class="d">240 minutes a month. Faster, longer.</div></div>
+        <div class="tier"><div class="nm">Trial</div><div class="pr">Free<span> /1 mo</span></div><div class="d">10 GPU minutes &amp; 300 images a month, no card.</div></div>
+        <div class="tier"><div class="nm">Starter</div><div class="pr">$12<span>/mo</span></div><div class="d">60 GPU minutes a month, for creators.</div></div>
+        <div class="tier hot"><div class="nm">Pro</div><div class="pr">$25<span>/mo</span></div><div class="d">240 minutes a month, in a faster queue.</div></div>
         <div class="tier"><div class="nm">Business</div><div class="pr">$50<span>/seat</span></div><div class="d">600 minutes per seat, pooled. Teams.</div></div>
         <div class="tier"><div class="nm">Annual</div><div class="pr">2 mo<span> free</span></div><div class="d">Pay yearly, two months free.</div></div>
       </div>
@@ -574,9 +563,9 @@
       <div class="cols c3" style="margin-top:18px; margin-bottom:14px;">
         <div class="card"><div class="k">The enterprise friction</div><p>Deals over <b>$100,000</b> trigger executive-board or C-suite sign-off, dragging sales cycles out to 6 to 12 months.</p></div>
         <div class="card accent"><div class="k">Our procurement hack</div><p>Through the pilot path a baseline first year lands at <b>$85-90K</b>, papered as a services PO plus a <b>$75K</b> subscription PO, each below discretionary thresholds. Department heads and colonels approve <b>instantly</b>.</p></div>
-        <div class="card"><div class="k">Non-dilutive R&amp;D · two tracks</div><p>SAM.gov complete. <b>NSF SBIR pitch prepared</b>: the science track. <b>DoD SBIR / AFWERX brief + deck prepared</b>: the mission track, targeting an Air Force end-user memo. SBIR opens a sole-source pathway. <b>The SAFE buys execution; the SBIRs buy the research.</b></p></div>
+        <div class="card"><div class="k">Non-dilutive R&amp;D · two tracks</div><p><b>NSF SBIR pitch prepared</b>: the science track. <b>DoD SBIR / AFWERX brief + deck prepared</b>: the mission track, targeting an Air Force end-user memo. SBIR opens a sole-source pathway. <b>The SAFE buys execution; the SBIRs buy the research.</b></p></div>
       </div>
-      <p class="kicker" style="margin-bottom:10px;">Beachhead: secure knowledge visualization, controlled reports (CUI) and spoken briefings into brand-compliant decks, entirely on-premises. Then synthetic data and secure 3D environments for training and simulation.</p>
+      <p class="kicker" style="margin-bottom:10px;">Beachhead: secure knowledge visualization, turning controlled reports (CUI) and spoken briefings into images and video, entirely on-premises.</p>
       <div class="chips soft">
         <span>Defense training &amp; simulation</span><span>Intelligence</span><span>Aerospace digital twins</span><span>Public-sector health</span><span>Public affairs &amp; recruiting</span><span>Tactical edge · DIL</span>
       </div>
@@ -643,7 +632,7 @@
         <div class="card accent"><div class="k">03 · Revenue proof</div><p><b>5 on-site installations</b>, generating <b>$375K ARR</b> plus <b>~$95K</b> in deployment fees, alongside consumer MRR that validates the margins.</p></div>
         <div class="card"><div class="k">04 · Operational automation</div><p>White-glove to <b>box-in-the-mail</b>; Series A ready with predictable MRR plus repeatable sovereign deployments.</p></div>
       </div>
-      <p class="kicker">In parallel, non-dilutive: NSF Phase I validates the deterministic protocol (100+ runs, zero uncontained failures) and funds image → 3D, rigged animation, deck synthesis, and output screening; the DoD track pursues an Air Force end-user memo toward Phase II fielding. The SAFE buys execution; the SBIRs buy the research.</p>
+      <p class="kicker">In parallel, non-dilutive: NSF Phase I validates the deterministic protocol (100+ runs, zero uncontained failures); the DoD track pursues an Air Force end-user memo toward Phase II fielding. The SAFE buys execution; the SBIRs buy the research.</p>
     </div>
     <div class="chrome"><div class="b"><img src="/assets/meraqi-logo.svg" alt="Meraqi"/><span>Elegant, Simple, Sovereign and Secure</span><span style="font-size:12px;color:var(--muted);">· Property of Meraqi · meraqi.ai · Made by Meraqi Corp · Evaluation only · Do not redistribute</span></div><div class="pg"><b>13 / 15</b></div></div>
   </section>
@@ -658,14 +647,14 @@
       </div>
       <div class="split">
         <div>
-          <p class="lead">The founder has spent <b>20+ years architecting, building, and deploying software and data platforms at enterprise scale</b>, and built Meraqi's full stack solo, with no outside funding: the air-gapped orchestration engine, the deterministic memory-admission engine (formal record ADR-0021), the versioned provenance ledger, the streaming architecture, and the canvas.</p>
+          <p class="lead">The founder has spent <b>20+ years architecting, building, and deploying software and data platforms at enterprise scale</b>, and built Meraqi's full stack solo, with no outside funding: the air-gapped orchestration engine, the design of the deterministic memory-admission engine (formal record ADR-0021), the version history, the streaming architecture, and the canvas.</p>
           <p class="body" style="margin-top:16px;">Sovereign deployment is, at its core, an enterprise-architecture problem: reliability, control, and security under real constraints. That is home turf.</p>
         </div>
         <div class="cols c2" style="gap:13px;">
           <div class="card"><div class="k">Experience</div><h4>20+ year technology &amp; data veteran</h4><p>Two decades across enterprise software and data, from architecture to production deployment.</p></div>
           <div class="card"><div class="k">Education</div><h4>M.S. Computer Science &amp; Applications</h4><p>Formal grounding in the systems the platform runs on.</p></div>
           <div class="card"><div class="k">Proof</div><h4>Meraqi, built hands-on</h4><p>Engine, orchestration, and canvas, architected and shipped by one person, unfunded.</p></div>
-          <div class="card accent"><div class="k">Team plan</div><h4>Leverage, not headcount</h4><p>First hire: a senior infrastructure &amp; security contractor. SBIR adds contract 3D-graphics research, evaluation engineering, and procurement advisors.</p></div>
+          <div class="card accent"><div class="k">Team plan</div><h4>Leverage, not headcount</h4><p>First hire: a senior infrastructure &amp; security contractor. SBIR adds evaluation engineering and procurement advisors.</p></div>
         </div>
       </div>
     </div>
