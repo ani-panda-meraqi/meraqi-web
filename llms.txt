@@ -74,5 +74,6 @@ Meraqi is an alternative to Higgsfield, an alternative to Leonardo, an alternati
 - [AI design and video pricing, vendor by vendor](https://meraqi.ai/comparative-pricing): Other vendors' published tiers with the credit math decoded, next to Meraqi's pricing, dated and sourced
 - [Contact](https://meraqi.ai/contact): Product, regulated industries, partnerships, press and security reports, answered by the founder. Email hello@meraqi.ai, or legal@meraqi.ai for privacy and legal
 - [Privacy Policy](https://meraqi.ai/privacy): What is collected and why, no training on user content, prompts deleted after 90 days unless kept, and permanent deletion after a 30-day recovery window
+- [Deleting your connected account's data](https://meraqi.ai/data-deletion): how to stop Meraqi posting to a connected Facebook Page, Instagram account or Threads, how to have its data deleted, and what stays
 - [Terms of Service](https://meraqi.ai/terms): The agreement between users and Meraqi Corp, including ownership of what users make
 - [Cookie Policy](https://meraqi.ai/cookies): The public website sets no analytics or advertising cookies
