@@ -6,15 +6,20 @@
 // deleted shows on the page, or leaves it, within about two minutes. Nothing writes a manifest.
 //   - Only the five studio folders answer; any other name is a 404, so no other part of the bucket can be listed.
 //   - Only pictures and videos sitting directly in the folder are listed, never a deeper key or any other file.
-//   - A picture's web copy, <stem>.web.webp beside it, is named as its "web" and never listed on its own.
+//   - A picture's web copy, <stem>.web.webp beside it, is named as its "web" and never listed on its own. A video's
+//     poster, <stem>.poster.webp, is never listed either.
 //   - Alt text comes from <studio>/alt.json in the same folder, a map of file name to text.
 //   - The studio's card comes from <studio>/card.json, read in the same pass:
 //       {"v": 1, "headline": "...", "facts": ["..."], "show": ["<file>"], "titles": {"<file>": "..."},
 //        "chips": {"<file>": ["..."]}}
 //     A headline is kept only if it is a string, facts only if they are a list of strings, show only for files
 //     that are in the list, a title only as a string and chips only as a list of strings. Unknown keys are ignored.
-//     A missing or unreadable card file gives "card": null and the list still answers.
-//   - The answer is {"v": 2, "studio", "updated", "card": {"headline", "facts", "show", "chips"} | null,
+//     A missing card file gives "card": null and the list still answers.
+//   - A file named in the card file's "hidden" map was taken down by staff (meraqi #1114). It leaves the list, the
+//     card's show, its title and its chips, and its name is nowhere in the answer.
+//   - A card file that is there but cannot be read, or whose "hidden" is not a map, answers 502, since a list built
+//     without it could show hidden work. The page shows the studio's line drawing.
+//   - The answer is {"v": 3, "studio", "updated", "card": {"headline", "facts", "show", "chips"} | null,
 //     "items": [{"file", "type", "alt", "title"?, "web"?}]}, kept in this data centre's edge cache for 60 s, so
 //     R2 is read at most once a minute per studio. The cache key carries the answer's version, so an answer in an
 //     older shape is never served after a change of shape.
@@ -24,9 +29,9 @@
 const STUDIOS = new Set(["image-studio", "design-studio", "reels-studio", "animation-studio", "music-studio"]);
 const VIDEO = /\.(mp4|webm|mov)$/i;
 const IMAGE = /\.(png|jpe?g|webp|gif|avif)$/i;
-const WEB = /\.web\.webp$/i;
+const COPY = /\.(web|poster)\.webp$/i;
 const TTL = 60;
-const VERSION = 2;
+const VERSION = 3;
 
 export async function onRequestGet(context) {
   const { request, env, params, waitUntil } = context;
@@ -42,7 +47,7 @@ export async function onRequestGet(context) {
   try {
     res = json(await manifest(env.SITE_MEDIA, studio), 200);
   } catch {
-    // R2 unreachable: the page shows the studio's line drawing.
+    // R2 unreachable, or a card file that cannot say what is hidden: the page shows the studio's line drawing.
     return json({ error: "Media unavailable." }, 502);
   }
   waitUntil(cache.put(key, res.clone()));
@@ -60,13 +65,14 @@ async function manifest(bucket, studio) {
   } while (cursor);
 
   const alt = await readJson(bucket, prefix + "alt.json");
-  const raw = await readJson(bucket, prefix + "card.json");
+  const raw = await readCard(bucket, prefix + "card.json");
   const altMap = isObject(alt) ? alt : {};
+  const hidden = new Set(raw && raw.hidden !== undefined ? Object.keys(raw.hidden) : []);
 
   const have = new Set(names);
   const items = [];
   for (const name of names.sort()) {
-    if (name.includes("/") || WEB.test(name) || !(VIDEO.test(name) || IMAGE.test(name))) continue;
+    if (name.includes("/") || COPY.test(name) || hidden.has(name) || !(VIDEO.test(name) || IMAGE.test(name))) continue;
     const item = {
       file: name,
       type: VIDEO.test(name) ? "video" : "image",
@@ -94,9 +100,19 @@ async function manifest(bucket, studio) {
   };
 }
 
-// The card file's contents, cleaned: anything of the wrong type is dropped. Null when there is no usable card file.
+// The card file as it is, or null when the folder has none. One that is there and cannot be read throws, and so does
+// one whose "hidden" is not a map: what staff took down is unknown then, so nothing is listed.
+async function readCard(bucket, key) {
+  const obj = await bucket.get(key);
+  if (!obj) return null;
+  const raw = await obj.json();
+  if (!isObject(raw) || (raw.hidden !== undefined && !isObject(raw.hidden))) throw new Error("Unreadable card file.");
+  return raw;
+}
+
+// The card file's contents, cleaned: anything of the wrong type is dropped. Null when there is no card file.
 function cardFrom(raw, present) {
-  if (!isObject(raw)) return null;
+  if (!raw) return null;
   const headline = typeof raw.headline === "string" ? raw.headline : "";
   const facts = isStrings(raw.facts) ? raw.facts : [];
   const show = Array.isArray(raw.show) ? raw.show.filter((f) => typeof f === "string" && present.has(f)) : [];
