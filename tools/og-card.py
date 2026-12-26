@@ -15,11 +15,11 @@ from playwright.sync_api import sync_playwright
 SOURCE = Path(__file__).resolve().parent / "og-card.html"
 
 FACES = [
-    '600 104px "Bodoni Moda"',
-    'italic 600 104px "Bodoni Moda"',
-    '400 24px "Hanken Grotesk"',
-    '500 15px "JetBrains Mono"',
-    '400 21px "JetBrains Mono"',
+    '300 104px "Meraqi Hanken Grotesk"',
+    '700 104px "Meraqi Hanken Grotesk"',
+    'italic 500 30px "Meraqi Hanken Grotesk"',
+    '400 24px "Meraqi Hanken Grotesk"',
+    '500 21px "Meraqi Hanken Grotesk"',
 ]
 
 # A face counts as loaded only when load() returns one: check() also answers true for a face no stylesheet declared.

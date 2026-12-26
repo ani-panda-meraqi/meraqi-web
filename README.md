@@ -15,7 +15,7 @@ wrangler.toml               binds the D1 database to env.DB
 
 `node --test tests/*.test.mjs` (Node 22.12 or later) checks page links, header and footer markers, sitemap, redirects, page data, the sample list and the preview. It does not check `functions/_middleware.js`, the sign-up function, addresses a script builds, or how a page looks. `node tools/preview.mjs` shows your working copy; it is not the live site.
 
-The home page's link preview picture is made from `tools/og-card.html`. Making it needs uv, a network (uv fetches Python's Playwright, and the card its faces) and a Chromium browser; give the picture's name and the browser's path:
+The home page's link preview picture is made from `tools/og-card.html`. Making it needs uv, a network the first time (uv fetches Python's Playwright) and a Chromium browser; give the picture's name and the browser's path:
 
 ```
 uv run --no-project --with playwright==1.65.2 python -I tools/og-card.py /tmp/og-card.png /path/to/chrome-headless-shell
