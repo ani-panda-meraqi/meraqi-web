@@ -7,7 +7,7 @@ import { extname, join } from "node:path";
 import { mock, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { FOOTER_MARKER, HEADER_MARKER } from "../functions/_chrome/join.js";
-import { respond } from "../tools/preview.mjs";
+import { isServed, respond } from "../tools/preview.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const read = (file) => readFileSync(join(ROOT, file), "utf8");
@@ -143,13 +143,14 @@ test("what Cloudflare does not serve is not served", async () => {
     "/.gitignore",
     "/.assetsignore",
     "/.git",
-    "/.well-known/.hidden",
   ];
   for (const url of urls) {
     const answer = await get(url);
     assert.equal(answer.status, 404, url);
     assert.ok((await answer.text()).includes("Page not found."), url);
   }
+  // Dotfiles in a folder: the site has none to ask for, so the rule itself is asked.
+  for (const file of [".well-known/.hidden", "assets/.hidden"]) assert.equal(isServed(file), false, file);
 });
 
 test("/.well-known/security.txt is served", async () => {

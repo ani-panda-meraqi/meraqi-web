@@ -75,7 +75,7 @@ function addresses({ tags, styles }) {
     if (attributes.srcset && !attributes.srcset.trim().startsWith("data:")) {
       found.push(...attributes.srcset.split(",").map((one) => one.trim().split(/\s+/)[0]));
     }
-    if (name === "meta" && attributes.property === "og:image") found.push(attributes.content ?? "");
+    if (name === "meta" && /^(og|twitter):image$/.test(attributes.property ?? attributes.name)) found.push(attributes.content ?? "");
     if (attributes.style) found.push(...cssAddresses(attributes.style));
   }
   return found.map((address) => address.trim()).filter((address) => address && address !== "#");
@@ -101,7 +101,7 @@ const functions = files
   .map((file) => {
     const path = file.slice("functions".length, -".js".length).replace(/\/index$/, "");
     const pattern = path.replace(/[.*+?^${}()|\\]/g, "\\$&").replace(/\[[^\]/]+\]/g, "[^/]+");
-    return new RegExp(`^${pattern}$`);
+    return { file, pattern: new RegExp(`^${pattern}$`) };
   });
 
 const unescaped = (text) => {
@@ -124,7 +124,8 @@ function lead(path, hops = 0) {
   if (page) return { file: page.file, page };
   const file = unescaped(path).slice(1);
   if (served.has(file)) return { file, page: pages.find((p) => p.file === file) };
-  return functions.some((pattern) => pattern.test(path)) ? {} : null;
+  const answering = functions.find((one) => one.pattern.test(path));
+  return answering ? { file: answering.file } : null;
 }
 
 // The address as a URL when it is on the site's own host, read from where it is written; null for any other.
@@ -165,7 +166,10 @@ function* everyAddress() {
   }
 }
 
-function none(offenders, fix) {
+// Fails once with every offender. `looked` is how many things the check read: a check that found nothing to read has
+// proved nothing, so it fails too.
+function none(offenders, fix, looked) {
+  assert.ok(looked > 0, "This check found nothing to look at, so what it reads has changed. " + fix);
   const all = [...new Set(offenders)];
   if (all.length) assert.fail(`${fix}\n${all.join("\n")}`);
 }
@@ -174,7 +178,6 @@ const count = (text, part) => text.split(part).length - 1;
 const holding = (tags, attribute) => tags.filter((tag) => attribute in tag.attributes);
 
 test("every page has exactly one way home", () => {
-  assert.ok(pages.length > 0, "git listed no page");
   const offenders = [];
   for (const { file, raw } of pages) {
     const chromed = holding(raw.tags, "data-site-chrome");
@@ -190,7 +193,7 @@ test("every page has exactly one way home", () => {
       offenders.push(`${file}: ${found}`);
     }
   }
-  none(offenders, 'Give each page one header and one footer marker, or one mark, or one link to / named "Meraqi home".');
+  none(offenders, 'Give each page one header and one footer marker, or one mark, or one link to / named "Meraqi home".', pages.length);
 });
 
 test("every header, footer and mark marker is written exactly as join.js has it", () => {
@@ -204,7 +207,7 @@ test("every header, footer and mark marker is written exactly as join.js has it"
       offenders.push(`${file}: a data-site-mark element is not ${MARK_MARKER}`);
     }
   }
-  none(offenders, "Write each marker exactly as functions/_chrome/join.js has it.");
+  none(offenders, "Write each marker exactly as functions/_chrome/join.js has it.", pages.length);
 });
 
 test("no marker is left once a page is joined", () => {
@@ -214,7 +217,7 @@ test("no marker is left once a page is joined", () => {
       if (holding(joined.tags, attribute).length) offenders.push(`${file}: a ${attribute} element is left`);
     }
   }
-  none(offenders, "Keep one of each marker on a page, outside comments and scripts.");
+  none(offenders, "Keep one of each marker on a page, outside comments and scripts.", pages.length);
 });
 
 test("the home-only part of the header is on / and on no other path", () => {
@@ -226,39 +229,44 @@ test("the home-only part of the header is on / and on no other path", () => {
       if (there !== (path === "/")) offenders.push(`${file}: ${there ? "holds" : "lacks"} ${part.trim()}`);
     }
   }
-  none(offenders, "Only the home page shows what header.html holds between the home-only comments.");
+  none(offenders, "Only the home page shows what header.html holds between the home-only comments.", parts.length);
 });
 
 test("every address on the site leads somewhere", () => {
   const offenders = [];
+  let looked = 0;
   for (const { file, address, from } of everyAddress()) {
     const url = onSite(address, from);
     if (!url) continue;
+    looked += 1;
     const why = url.bad ? "is not an address" : wrong(url.pathname);
     if (why) offenders.push(`${file}: ${address} ${why}`);
   }
-  none(offenders, "Correct the address, or add (and git add) what it names.");
+  none(offenders, "Correct the address, or add (and git add) what it names.", looked);
 });
 
 test("every #part names an id on that page", () => {
   const offenders = [];
+  let looked = 0;
   for (const { file, address, from } of everyAddress()) {
     const url = onSite(address, from);
     if (!url || url.bad || url.hash.length < 2) continue;
     const page = lead(url.pathname)?.page;
     if (!page) continue;
+    looked += 1;
     const part = unescaped(url.hash.slice(1));
     if (!page.joined.tags.some((tag) => tag.attributes.id === part)) {
       offenders.push(`${file}: ${address} names no id on ${page.file}`);
     }
   }
-  none(offenders, "Correct the #part, or give that id to an element of the page.");
+  none(offenders, "Correct the #part, or give that id to an element of the page.", looked);
 });
 
 test("the sitemap names only pages that exist, and no redirect", () => {
   const xml = read("sitemap.xml").replace(/<!--[\s\S]*?-->/g, "");
   const offenders = [];
-  for (const [, address] of xml.matchAll(/<loc>\s*([^<]*?)\s*<\/loc>/g)) {
+  const entries = [...xml.matchAll(/<loc>\s*([^<]*?)\s*<\/loc>/g)];
+  for (const [, address] of entries) {
     const url = onSite(address, "/");
     if (!url || url.bad) offenders.push(`sitemap.xml: ${address} is not on the site`);
     else if (rules.some((r) => r.from === url.pathname)) offenders.push(`sitemap.xml: ${address} is a redirect`);
@@ -267,7 +275,7 @@ test("the sitemap names only pages that exist, and no redirect", () => {
       offenders.push(`sitemap.xml: ${address} leads to a page git does not track yet`);
     }
   }
-  none(offenders, "Name each page by its clean address, or take the entry out.");
+  none(offenders, "Name each page by its clean address, or take the entry out.", entries.length);
 });
 
 test("every _redirects target exists", () => {
@@ -278,13 +286,15 @@ test("every _redirects target exists", () => {
     const why = url.bad ? "is not an address" : wrong(url.pathname);
     if (why) offenders.push(`_redirects: ${from} goes to ${to}, which ${why}`);
   }
-  none(offenders, "Point each redirect at something the site has.");
+  none(offenders, "Point each redirect at something the site has.", rules.length);
 });
 
 test("every page's structured data parses as JSON", () => {
   const offenders = [];
+  let looked = 0;
   for (const { file, raw } of pages) {
     for (const text of raw.data) {
+      looked += 1;
       try {
         JSON.parse(text);
       } catch (error) {
@@ -292,7 +302,7 @@ test("every page's structured data parses as JSON", () => {
       }
     }
   }
-  none(offenders, "Correct the JSON in the script.");
+  none(offenders, "Correct the JSON in the script.", looked);
 });
 
 // An inline drawing's own <title> is not the page's.
@@ -304,7 +314,7 @@ test("every page has one title", () => {
     const titles = [...outsideDrawings(joined.markup).matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)];
     if (titles.length !== 1 || !titles[0][1].trim()) offenders.push(`${file}: ${titles.length} <title>, or an empty one`);
   }
-  none(offenders, "Give each page one <title> with words in it.");
+  none(offenders, "Give each page one <title> with words in it.", pages.length);
 });
 
 test("every page search engines may list has one description and one h1", () => {
@@ -318,10 +328,12 @@ test("every page search engines may list has one description and one h1", () => 
         block.headers.some(([key, value]) => key.toLowerCase() === "x-robots-tag" && /noindex/i.test(value)),
     );
   const offenders = [];
+  let looked = 0;
   for (const { file, path, joined } of pages) {
     const metas = joined.tags.filter((tag) => tag.name === "meta").map((tag) => tag.attributes);
     const noindex = metas.some((m) => /^(robots|googlebot)$/i.test(m.name ?? "") && /noindex/i.test(m.content ?? ""));
     if (noindex || keptOut(path)) continue;
+    looked += 1;
     const descriptions = metas.filter((m) => m.name?.toLowerCase() === "description");
     if (descriptions.length !== 1 || !descriptions[0].content?.trim()) {
       offenders.push(`${file}: ${descriptions.length} description, or an empty one`);
@@ -329,5 +341,5 @@ test("every page search engines may list has one description and one h1", () => 
     const headings = joined.tags.filter((tag) => tag.name === "h1").length;
     if (headings !== 1) offenders.push(`${file}: ${headings} <h1>`);
   }
-  none(offenders, "Give each listed page one meta description and one h1, or keep it out with noindex.");
+  none(offenders, "Give each listed page one meta description and one h1, or keep it out with noindex.", looked);
 });

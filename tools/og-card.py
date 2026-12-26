@@ -19,6 +19,7 @@ FACES = [
     'italic 600 104px "Bodoni Moda"',
     '400 24px "Hanken Grotesk"',
     '500 15px "JetBrains Mono"',
+    '400 21px "JetBrains Mono"',
 ]
 
 # A face counts as loaded only when load() returns one: check() also answers true for a face no stylesheet declared.
