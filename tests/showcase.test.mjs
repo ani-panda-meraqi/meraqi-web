@@ -1,7 +1,8 @@
-// The home page's sample list, functions/api/media/[studio].js, with staff's Take down (meraqi #1114).
+// The home page's sample list, functions/api/media/[studio].js, with staff's Take down (meraqi #1114) and members'
+// approved pieces (meraqi #1115).
 // Run: node --test tests/showcase.test.mjs   (Node's own test runner; nothing to install, no network)
 import assert from "node:assert/strict";
-import { beforeEach, test } from "node:test";
+import { beforeEach, mock, test } from "node:test";
 import { onRequestGet } from "../functions/api/media/[studio].js";
 
 let kept;
@@ -62,7 +63,7 @@ test("lists the samples and the card as before when nothing is taken down", asyn
   const { updated, ...said } = await answer.json();
   assert.ok(Date.parse(updated));
   assert.deepEqual(said, {
-    v: 3,
+    v: 4,
     studio: "image-studio",
     card: { headline: card.headline, facts: card.facts, show: card.show, chips: card.chips },
     items: [
@@ -129,4 +130,123 @@ test("lists nothing when the bucket stops answering while the card file is read"
   assert.equal(answer.status, 502);
   assert.deepEqual(await answer.json(), { error: "Media unavailable." });
   assert.equal(kept.size, 0);
+});
+
+// Members' pieces: the files DI puts in the folder at approval, and the card entry it writes last.
+const piece = (digit) => "submission-" + digit.repeat(64);
+const clipOne = piece("a"), clipTwo = piece("b"), picture = piece("c");
+const reels = {
+  "alt.json": JSON.stringify({
+    "showcase-video-01.mp4": "A harbour at dawn",
+    [clipOne + ".mp4"]: "A paper boat on a pond",
+    [clipTwo + ".mp4"]: "The same boat at night",
+  }),
+  "showcase-video-01.mp4": null,
+  [clipOne + ".mp4"]: null,
+  [clipOne + ".poster.webp"]: null,
+  [clipTwo + ".mp4"]: null,
+  [clipTwo + ".poster.webp"]: null,
+};
+const reelsCard = {
+  v: 1,
+  headline: "Clips",
+  facts: [],
+  show: ["showcase-video-01.mp4"],
+  titles: { [clipOne + ".mp4"]: "Paper boat" },
+  chips: {},
+};
+const approval = (stem, more) => ({ revision: "r-" + stem.slice(-4), poster: stem + ".poster.webp", ...more });
+const both = { [clipOne + ".mp4"]: approval(clipOne, { credit: "Zoë 李" }), [clipTwo + ".mp4"]: approval(clipTwo) };
+const reelsWith = (approved, more = {}) => ({ ...reels, "card.json": JSON.stringify({ ...reelsCard, approved, ...more }) });
+const listed = async (files) => (await ask("reels-studio", bucket("reels-studio", files))).json();
+
+test("two approved versions are each listed once, with their poster, title and the credit that was kept", async () => {
+  const said = await listed(reelsWith(both));
+  assert.deepEqual(said.items, [
+    { file: "showcase-video-01.mp4", type: "video", alt: "A harbour at dawn" },
+    { file: clipOne + ".mp4", type: "video", alt: "A paper boat on a pond", poster: clipOne + ".poster.webp", credit: "Zoë 李", title: "Paper boat" },
+    { file: clipTwo + ".mp4", type: "video", alt: "The same boat at night", poster: clipTwo + ".poster.webp" },
+  ]);
+  assert.deepEqual(said.card.show, ["showcase-video-01.mp4"]);
+  const text = JSON.stringify(said);
+  assert.ok(!text.includes("revision") && !text.includes("approved") && !text.includes("r-aaaa"));
+});
+
+test("an approved picture carries its own web copy", async () => {
+  const files = {
+    "alt.json": JSON.stringify({ [picture + ".png"]: "A paper lantern" }),
+    "card.json": JSON.stringify({ ...card, show: [picture + ".png"], approved: { [picture + ".png"]: { revision: "1", web: picture + ".web.webp" } } }),
+    [picture + ".png"]: null,
+    [picture + ".web.webp"]: null,
+  };
+  const said = await (await ask("image-studio", bucket("image-studio", files))).json();
+  assert.deepEqual(said.items, [{ file: picture + ".png", type: "image", alt: "A paper lantern", web: picture + ".web.webp" }]);
+  assert.deepEqual(said.card.show, [picture + ".png"]);
+});
+
+test("a piece is listed only once its approval is written, which is the last step of putting it up", async () => {
+  const said = await listed(reelsWith({ [clipOne + ".mp4"]: both[clipOne + ".mp4"] }));
+  assert.deepEqual(said.items.map((item) => item.file), ["showcase-video-01.mp4", clipOne + ".mp4"]);
+  kept.clear();
+  const before = await listed({ ...reels, "card.json": JSON.stringify(reelsCard) });
+  assert.deepEqual(before.items.map((item) => item.file), ["showcase-video-01.mp4"]);
+  assert.ok(!JSON.stringify(before).includes("submission-"));
+});
+
+test("a piece staff hide is nowhere in the answer, and Put back returns it with its credit", async () => {
+  const down = await listed(reelsWith(both, { hidden: { [clipOne + ".mp4"]: { index: null, remaining: [] } } }));
+  assert.deepEqual(down.items.map((item) => item.file), ["showcase-video-01.mp4", clipTwo + ".mp4"]);
+  assert.ok(!JSON.stringify(down).includes("Zoë") && !JSON.stringify(down).includes(clipOne));
+  kept.clear();
+  const back = await listed(reelsWith(both, { hidden: {} }));
+  assert.equal(back.items[1].credit, "Zoë 李");
+});
+
+test("a member who hides their name keeps the piece and loses the credit", async () => {
+  const said = await listed(reelsWith({ ...both, [clipOne + ".mp4"]: approval(clipOne) }));
+  assert.equal(said.items[1].file, clipOne + ".mp4");
+  assert.ok(!("credit" in said.items[1]));
+});
+
+test("removing one version leaves the other as it was", async () => {
+  const files = reelsWith({ [clipTwo + ".mp4"]: both[clipTwo + ".mp4"] }, { titles: {} });
+  delete files[clipOne + ".mp4"];
+  delete files[clipOne + ".poster.webp"];
+  const said = await listed(files);
+  assert.deepEqual(said.items.slice(1), [
+    { file: clipTwo + ".mp4", type: "video", alt: "The same boat at night", poster: clipTwo + ".poster.webp" },
+  ]);
+});
+
+test("the edge keeps the list for a minute and tells every visitor to keep nothing", async () => {
+  const site = bucket("reels-studio", reelsWith(both));
+  let reads = 0, puts = 0;
+  const { list } = site, { put } = caches.default;
+  site.list = (options) => (reads++, list(options));
+  caches.default.put = (key, answer) => (puts++, put(key, answer));
+  const first = await ask("reels-studio", site);
+  const again = await ask("reels-studio", site);
+  assert.equal(first.headers.get("cache-control"), "no-store");
+  assert.equal(again.headers.get("cache-control"), "no-store");
+  assert.deepEqual(await again.json(), await first.json());
+  assert.deepEqual([reads, puts], [1, 1]); // the second answer is the kept one, and keeping it is not renewed
+  assert.deepEqual([...kept.keys()], ["https://meraqi.ai/api/media/reels-studio?v4"]);
+  assert.equal([...kept.values()][0].headers.get("cache-control"), "public, max-age=60");
+});
+
+test("gives up after five seconds when the bucket does not answer, and keeps no answer", async () => {
+  mock.timers.enable({ apis: ["setTimeout"] });
+  try {
+    const site = bucket("reels-studio", reels);
+    site.list = () => new Promise(() => {});
+    const asked = ask("reels-studio", site);
+    await Promise.resolve();
+    mock.timers.tick(5000);
+    const answer = await asked;
+    assert.equal(answer.status, 502);
+    assert.equal(answer.headers.get("cache-control"), "no-store");
+    assert.equal(kept.size, 0);
+  } finally {
+    mock.timers.reset();
+  }
 });
