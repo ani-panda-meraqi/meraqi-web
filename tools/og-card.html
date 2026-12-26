@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- The source of the home page's link preview picture (1200 x 630), rendered by og-card.py in headless Chromium once
+     the faces have loaded. The title face is Bodoni Moda 600, optical sizing off, line height 1.1, letters closing up,
+     pure white, the accent word in italic peach. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>Meraqi share card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#000a1a; --ink:#eef1ec; --title:#ffffff; --accent:#ee5a34; --accent-ink:#f6a085; --muted:#95a9bf; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ width:1200px; height:630px; overflow:hidden; background:var(--bg); }
+  .card{ position:relative; width:1200px; height:630px; background:
+      radial-gradient(circle at 92% 4%, rgba(246,160,133,0.10), rgba(246,160,133,0) 42%), var(--bg); }
+  .logo{ position:absolute; left:70px; top:64px; height:106px; width:auto; display:block; }
+  .strap{ position:absolute; left:84px; top:196px; font-family:"JetBrains Mono",ui-monospace,monospace; font-size:15px;
+    font-weight:500; letter-spacing:0.22em; text-transform:uppercase; color:#7ea4c4; white-space:nowrap; }
+  h1{ position:absolute; left:80px; top:270px; font-family:"Bodoni Moda","Didot",Georgia,serif; font-weight:600;
+    font-optical-sizing:none; font-variation-settings:normal; font-size:104px; line-height:1.1; letter-spacing:-0.06em;
+    color:var(--title); }
+  h1 span{ display:block; white-space:nowrap; }
+  h1 em{ font-style:italic; font-weight:600; letter-spacing:-0.025em; color:var(--accent-ink); padding-right:0.06em; }
+  .foot{ position:absolute; left:84px; right:84px; bottom:46px; display:flex; align-items:center; gap:22px; }
+  .rule{ width:64px; height:3px; background:var(--accent); flex:0 0 auto; }
+  .line{ font-family:"Hanken Grotesk",system-ui,sans-serif; font-size:24px; font-weight:400; color:var(--muted); white-space:nowrap; }
+  .site{ margin-left:auto; font-family:"JetBrains Mono",ui-monospace,monospace; font-size:21px; color:var(--muted); letter-spacing:0.04em; }
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="logo" src="../assets/meraqi-logo.svg" alt="Meraqi">
+  <div class="strap">Elegant, Simple, Sovereign and Secure</div>
+  <h1><span><em>Soulful</em> design.</span><span>Truly yours.</span></h1>
+  <div class="foot">
+    <div class="rule"></div>
+    <div class="line">Five AI studios for images, greeting cards, video, animation and songs</div>
+    <div class="site">meraqi.ai</div>
+  </div>
+</div>
+</body>
+</html>
