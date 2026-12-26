@@ -196,7 +196,7 @@ test("a piece is listed only once its approval is written, which is the last ste
 test("a piece staff hide is nowhere in the answer, and Put back returns it with its credit", async () => {
   const down = await listed(reelsWith(both, { hidden: { [clipOne + ".mp4"]: { index: null, remaining: [] } } }));
   assert.deepEqual(down.items.map((item) => item.file), ["showcase-video-01.mp4", clipTwo + ".mp4"]);
-  assert.ok(!JSON.stringify(down).includes("Zoë"));
+  assert.ok(!JSON.stringify(down).includes("Zoë") && !JSON.stringify(down).includes(clipOne));
   kept.clear();
   const back = await listed(reelsWith(both, { hidden: {} }));
   assert.equal(back.items[1].credit, "Zoë 李");
@@ -220,11 +220,16 @@ test("removing one version leaves the other as it was", async () => {
 
 test("the edge keeps the list for a minute and tells every visitor to keep nothing", async () => {
   const site = bucket("reels-studio", reelsWith(both));
+  let reads = 0, puts = 0;
+  const { list } = site, { put } = caches.default;
+  site.list = (options) => (reads++, list(options));
+  caches.default.put = (key, answer) => (puts++, put(key, answer));
   const first = await ask("reels-studio", site);
   const again = await ask("reels-studio", site);
   assert.equal(first.headers.get("cache-control"), "no-store");
   assert.equal(again.headers.get("cache-control"), "no-store");
   assert.deepEqual(await again.json(), await first.json());
+  assert.deepEqual([reads, puts], [1, 1]); // the second answer is the kept one, and keeping it is not renewed
   assert.deepEqual([...kept.keys()], ["https://meraqi.ai/api/media/reels-studio?v4"]);
   assert.equal([...kept.values()][0].headers.get("cache-control"), "public, max-age=60");
 });

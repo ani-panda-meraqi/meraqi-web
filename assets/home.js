@@ -159,7 +159,7 @@
     viewing = { T: { s: s, btn: trigger }, j: j };
     syncClips();
     showSample();
-    dlg.showModal();
+    openDialog();
   }
 
   // A card that cannot be built shows its studio's line drawing alone, with its headline and facts hidden.
@@ -537,14 +537,25 @@
     vAlt.hidden = !body;
     vCredit.textContent = credit ? 'Made by ' + credit : '';
     vCredit.hidden = !credit;
+    // Focus on a link about to go moves to Close, so the arrow keys keep working.
+    if (!id && document.activeElement === vReport) document.getElementById('viewer-close').focus();
     vReport.hidden = !id;
     if (id) {
       vReport.href = 'mailto:security@meraqi.ai?subject=' + encodeURIComponent('Report a piece on meraqi.ai')
         + '&body=' + encodeURIComponent('The piece: ' + location.origin + '/#' + id + '\n\nWhat is wrong with it:\n');
     } else vReport.removeAttribute('href');
     vBy.hidden = !credit && !id;
-    // The sample gives up the height the extra lines take, so the buttons stay on the screen.
-    dlg.style.setProperty('--viewer-rest', (240 + (title ? 32 : 0) + (vBy.hidden ? 0 : 32)) + 'px');
+    fit();
+  }
+
+  // The sample gives up the height the words under it take, however many lines they run to, so the buttons stay on the
+  // screen. 48 is the space the viewer keeps clear above and below it.
+  function fit(){
+    if (dlg.open) dlg.style.setProperty('--viewer-rest', Math.max(240, 48 + vMedia.parentNode.offsetHeight - vMedia.offsetHeight) + 'px');
+  }
+  function openDialog(){
+    if (!dlg.open) dlg.showModal();
+    fit();
   }
 
   function showSample(){
@@ -582,8 +593,9 @@
     return PIECE.test(id) ? id : '';
   }
   // Once the viewer shows another sample or closes, the bar no longer names the piece, so the same link works again.
+  // Until the answers are in, the piece has not been looked for yet and its address stays.
   function leaveAddress(){
-    if (addressed()) history.replaceState(history.state, '', location.pathname + location.search);
+    if (answers && addressed()) history.replaceState(history.state, '', location.pathname + location.search);
   }
   // Opens the piece the location bar names. One that no answer lists says so; when an answer is missing, it may be
   // there, so the words say that instead.
@@ -606,13 +618,13 @@
       words('', answers.every(Boolean) ? 'This piece isn\u2019t showing right now.'
         : 'We couldn\u2019t check this piece just now. Reload the page to try again.', '', '');
     }
-    if (!dlg.open) dlg.showModal();
+    openDialog();
   }
   function openViewer(T){
     viewing = { T: T, j: current(T) };
     syncClips();
     showSample();
-    dlg.showModal();
+    openDialog();
   }
   if (dlg) {
     document.getElementById('viewer-close').addEventListener('click', function(){ dlg.close(); });
@@ -623,6 +635,7 @@
       if (e.key === 'ArrowLeft') step(-1);
       else if (e.key === 'ArrowRight') step(1);
     });
+    window.addEventListener('resize', fit);
     dlg.addEventListener('close', function(){
       vMedia.textContent = '';
       leaveAddress();

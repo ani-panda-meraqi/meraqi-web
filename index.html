@@ -66,10 +66,11 @@
   .viewer-top{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px; }
   .round{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:999px; border:1px solid color-mix(in srgb, var(--ink) 35%, transparent); background:transparent; color:#fff; cursor:pointer; }
   .viewer-media img,.viewer-media video{ max-width:100%; max-height:calc(100vh - var(--viewer-rest,240px)); border-radius:16px; box-shadow:0 30px 80px rgba(0,0,0,0.5); background:#000; }
-  .viewer-words{ max-width:720px; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; }
+  .viewer-words{ position:relative; z-index:1; max-width:720px; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; }
   .viewer-words p{ margin:0; max-width:100%; overflow-wrap:anywhere; }
+  .viewer-title{ color:var(--ink); font-weight:600; }
   .viewer-by{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 16px; }
-  .viewer-by a{ color:inherit; text-decoration:underline; text-underline-offset:3px; }
+  .viewer-by a{ padding:4px 0; color:inherit; text-decoration:underline; text-underline-offset:3px; }
   .viewer-steps{ display:flex; gap:12px; }
   .viewer [hidden]{ display:none; }
 
@@ -347,7 +348,7 @@
     </div>
     <div class="viewer-media" id="viewer-media"></div>
     <div class="viewer-words">
-      <p class="viewer-title" id="viewer-title" dir="auto" hidden></p>
+      <p class="viewer-title t-body" id="viewer-title" dir="auto" hidden></p>
       <p class="viewer-alt t-small" id="viewer-alt"></p>
       <div class="viewer-by t-small" id="viewer-by" hidden>
         <span id="viewer-credit" dir="auto" hidden></span>
