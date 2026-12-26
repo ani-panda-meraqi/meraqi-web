@@ -65,9 +65,13 @@
   .viewer-in{ display:flex; flex-direction:column; align-items:center; gap:16px; }
   .viewer-top{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px; }
   .round{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:999px; border:1px solid color-mix(in srgb, var(--ink) 35%, transparent); background:transparent; color:#fff; cursor:pointer; }
-  .viewer-media img,.viewer-media video{ max-width:100%; max-height:calc(100vh - 240px); border-radius:16px; box-shadow:0 30px 80px rgba(0,0,0,0.5); background:#000; }
-  .viewer-alt{ max-width:720px; text-align:center; }
+  .viewer-media img,.viewer-media video{ max-width:100%; max-height:calc(100vh - var(--viewer-rest,240px)); border-radius:16px; box-shadow:0 30px 80px rgba(0,0,0,0.5); background:#000; }
+  .viewer-words{ max-width:720px; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; }
+  .viewer-words p{ margin:0; max-width:100%; overflow-wrap:anywhere; }
+  .viewer-by{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 16px; }
+  .viewer-by a{ color:inherit; text-decoration:underline; text-underline-offset:3px; }
   .viewer-steps{ display:flex; gap:12px; }
+  .viewer [hidden]{ display:none; }
 
   /* the name: the word large on the left, what it means on the right (assets/home.js lights the .lit lines) */
   .meaning{ max-width:1180px; margin:0 auto; padding:clamp(56px, 6vw, 96px) 24px; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(40px, 6vw, 96px); align-items:center; }
@@ -342,7 +346,14 @@
       </div>
     </div>
     <div class="viewer-media" id="viewer-media"></div>
-    <p class="viewer-alt t-small" id="viewer-alt"></p>
+    <div class="viewer-words">
+      <p class="viewer-title" id="viewer-title" dir="auto" hidden></p>
+      <p class="viewer-alt t-small" id="viewer-alt"></p>
+      <div class="viewer-by t-small" id="viewer-by" hidden>
+        <span id="viewer-credit" dir="auto" hidden></span>
+        <a id="viewer-report" hidden>Report this</a>
+      </div>
+    </div>
     <div class="viewer-steps" id="viewer-steps">
       <button type="button" class="round" id="viewer-prev" aria-label="Previous sample"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3L5 9l6 6"/></svg></button>
       <button type="button" class="round" id="viewer-next" aria-label="Next sample"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3l6 6-6 6"/></svg></button>
@@ -515,6 +526,6 @@
 
 <script src="assets/beta-form.js?v=2026-12-01b" defer></script>
 <script src="assets/site.js?v=2026-12-01b" defer></script>
-<script src="assets/home.js?v=2026-12-01b" defer></script>
+<script src="assets/home.js?v=2026-12-26" defer></script>
 </body>
 </html>

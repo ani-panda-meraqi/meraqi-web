@@ -14,6 +14,9 @@
 // Below the hero: the name statement lights line by line, and each section fades in as it scrolls into view.
 // Hover, keyboard focus, the pause button and reduced motion stop the arc; reduced motion also keeps clips still and
 // shows every section at once. A click on a card's sample, or the Music card's button, opens it in the viewer.
+// The viewer shows a sample with its title and description, and for a member's piece (meraqi #1115) the credit they
+// chose and a "Report this" link. Such a piece has an address of its own, /#submission-<id>, that opens it here; it is
+// looked up only among the samples the five answers list, and one that is not there says so.
 
 (function(){
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -81,9 +84,19 @@
   // The address of a file in a studio's folder; a file name may hold a character an address must escape.
   function addr(s, file){ return MEDIA + '/' + s.key + '/' + encodeURIComponent(file); }
 
+  function text(v){ return typeof v === 'string' ? v : ''; }
+
+  // A member's piece is named submission-<id>, and that name without its extension is its address on this page.
+  var PIECE = /^submission-[0-9a-f]{64}$/;
+  function pieceId(file){
+    var stem = String(file).replace(/\.[^.]+$/, '');
+    return PIECE.test(stem) ? stem : '';
+  }
+
   function tileItems(s, m){
     return ((m && m.items) || []).map(function(it){
-      return { file: it.file, src: addr(s, it.web || it.file), full: addr(s, it.file), video: it.type === 'video', alt: it.alt || '' };
+      return { file: it.file, src: addr(s, it.web || it.file), full: addr(s, it.file), video: it.type === 'video', alt: it.alt || '',
+        title: text(it.title), credit: text(it.credit), poster: it.poster ? addr(s, it.poster) : '', id: pieceId(it.file) };
     });
   }
 
@@ -195,6 +208,7 @@
     v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
     v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
     if (it.alt) v.setAttribute('aria-label', it.alt);
+    if (it.poster) v.poster = addr(s, it.poster);
     v.src = addr(s, it.file);
     return v;
   }
@@ -433,8 +447,10 @@
   }
 
   function need(T, j){
-    var m = T.media[j];
-    if (m && !m.hasAttribute('src')) m.src = T.s.items[j].src;
+    var m = T.media[j], q = T.s.items[j];
+    if (!m || m.hasAttribute('src')) return;
+    if (q.poster) m.poster = q.poster;
+    m.src = q.src;
   }
 
   function show(T, j){
@@ -509,17 +525,38 @@
   var dlg = document.getElementById('viewer');
   var vName = document.getElementById('viewer-name'), vCount = document.getElementById('viewer-count');
   var vMedia = document.getElementById('viewer-media'), vAlt = document.getElementById('viewer-alt');
-  var vSteps = document.getElementById('viewer-steps');
+  var vSteps = document.getElementById('viewer-steps'), vTitle = document.getElementById('viewer-title');
+  var vBy = document.getElementById('viewer-by'), vCredit = document.getElementById('viewer-credit');
+  var vReport = document.getElementById('viewer-report');
+
+  // The words under a sample: its title, its description, and for a member's piece the credit and Report this.
+  function words(title, body, credit, id){
+    vTitle.textContent = title;
+    vTitle.hidden = !title;
+    vAlt.textContent = body;
+    vAlt.hidden = !body;
+    vCredit.textContent = credit ? 'Made by ' + credit : '';
+    vCredit.hidden = !credit;
+    vReport.hidden = !id;
+    if (id) {
+      vReport.href = 'mailto:security@meraqi.ai?subject=' + encodeURIComponent('Report a piece on meraqi.ai')
+        + '&body=' + encodeURIComponent('The piece: ' + location.origin + '/#' + id + '\n\nWhat is wrong with it:\n');
+    } else vReport.removeAttribute('href');
+    vBy.hidden = !credit && !id;
+    // The sample gives up the height the extra lines take, so the buttons stay on the screen.
+    dlg.style.setProperty('--viewer-rest', (240 + (title ? 32 : 0) + (vBy.hidden ? 0 : 32)) + 'px');
+  }
 
   function showSample(){
     var s = viewing.T.s, q = s.items[viewing.j];
     vName.textContent = s.name;
     vCount.textContent = (viewing.j + 1) + ' of ' + s.items.length;
-    vAlt.textContent = q.alt;
+    words(q.title, q.alt, q.credit, q.id);
     vSteps.hidden = s.items.length < 2;
     vMedia.textContent = '';
     if (q.video) {
       var v = el('video');
+      if (q.poster) v.poster = q.poster;
       v.src = q.full; v.controls = true; v.playsInline = true; v.setAttribute('aria-label', q.alt);
       vMedia.appendChild(v);
       var p = v.play();
@@ -533,8 +570,43 @@
   function step(d){
     if (!viewing) return;
     var n = viewing.T.s.items.length;
+    if (n < 2) return;
     viewing.j = ((viewing.j + d) % n + n) % n;
+    leaveAddress();
     showSample();
+  }
+
+  // The address of a member's piece in the location bar, or '' when it holds none.
+  function addressed(){
+    var id = location.hash.slice(1);
+    return PIECE.test(id) ? id : '';
+  }
+  // Once the viewer shows another sample or closes, the bar no longer names the piece, so the same link works again.
+  function leaveAddress(){
+    if (addressed()) history.replaceState(history.state, '', location.pathname + location.search);
+  }
+  // Opens the piece the location bar names. One that no answer lists says so; when an answer is missing, it may be
+  // there, so the words say that instead.
+  var answers = null;
+  function openAddressed(){
+    var id = addressed();
+    if (!id || !answers || !dlg) return;
+    var found = null;
+    STUDIOS.forEach(function(s){
+      s.items.forEach(function(q, j){ if (q.id === id) found = { T: { s: s }, j: j }; });
+    });
+    viewing = found || { T: { s: { items: [] } }, j: 0 };
+    syncClips();
+    if (found) showSample();
+    else {
+      vName.textContent = 'Meraqi';
+      vCount.textContent = '';
+      vMedia.textContent = '';
+      vSteps.hidden = true;
+      words('', answers.every(Boolean) ? 'This piece isn\u2019t showing right now.'
+        : 'We couldn\u2019t check this piece just now. Reload the page to try again.', '', '');
+    }
+    if (!dlg.open) dlg.showModal();
   }
   function openViewer(T){
     viewing = { T: T, j: current(T) };
@@ -553,6 +625,7 @@
     });
     dlg.addEventListener('close', function(){
       vMedia.textContent = '';
+      leaveAddress();
       var T = viewing && viewing.T;
       viewing = null;
       syncClips();
@@ -616,11 +689,14 @@
       try { if (scrollFx) scrollFx(); } catch (e3) {}
       return m;
     });
-  })).then(function(){
+  })).then(function(all){
     if (arc) {
       for (var k = 0; k < N; k++) tiles.push(build(k));
       requestAnimationFrame(frame);
     }
+    answers = all;
+    window.addEventListener('hashchange', openAddressed);
+    openAddressed();
     if (scrollFx) scrollFx();
   });
 
