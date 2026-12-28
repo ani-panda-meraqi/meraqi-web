@@ -21,10 +21,10 @@
    never a value.
 
    Text on the coral accent uses --on-accent (navy). Cream on coral is
-   3.2:1 and fails WCAG AA at button sizes. Coral buttons hover to
-   --accent-hover (peach), never to a darker coral. Pages reference these
-   two with a literal fallback, because files under /assets stay in
-   browser caches for up to four hours.
+   3.2:1 and fails WCAG AA at button sizes. The main button wears
+   --gradient-signature, with --on-accent words (5.8:1 at the lowest), and
+   --color-working under the press and while its work runs; the rule is
+   .btn-main in site.css, and both values are the app's.
    ============================================================ */
 :root{
   --bg: #000a1a;
@@ -39,6 +39,8 @@
   --accent-ink: #f6a085;
   --on-accent: var(--bg);
   --accent-hover: var(--accent-ink);
+  --gradient-signature: linear-gradient(100deg, #f6a085, #ee5a34 40%, #ff6b8b 70%, #b085ff);
+  --color-working: #c7ff9f;
   --muted: #95a9bf;
   --muted-dim: #7a8ea3;
   --line: rgba(238,241,236,0.10);
