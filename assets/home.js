@@ -14,7 +14,7 @@
 // Below the hero: the name statement lights line by line, and each section fades in as it scrolls into view.
 // Hover, keyboard focus, the pause button and reduced motion stop the arc; reduced motion also keeps clips still and
 // shows every section at once. A click on a card's sample, or the Music card's button, opens it in the viewer.
-// The viewer shows a sample with its title and description, and for a member's piece (meraqi #1115) the credit they
+// The viewer shows a sample with its title and description, and for a member's piece the credit they
 // chose and a "Report this" link. Such a piece has an address of its own, /#submission-<id>, that opens it here; it is
 // looked up only among the samples the five answers list, and one that is not there says so.
 
@@ -28,10 +28,10 @@
       draw: 'M20 26h80v68H20z M20 80l26-24 18 16 14-12 22 20 M78 44a7 7 0 1 0 0.1 0' },
     { key: 'reels-studio', name: 'Reels Studio', col: '#7aa7ff',
       draw: 'M34 18h52v84H34z M52 48l20 12-20 12z M34 30h52 M34 90h52' },
-    { key: 'design-studio', name: 'Design Studio', col: '#f7b9c8', card: true,
+    { key: 'design-studio', name: 'Print Studio', col: '#f7b9c8', card: true,
       draw: 'M28 22h44v60H28z M48 38h44v60H48z M56 50h28 M56 58h28 M56 66h18 M34 30h10' },
     { key: 'animation-studio', name: 'Animation Studio', col: '#c3a6ff',
-      draw: 'M60 60m-34 0a34 34 0 1 0 68 0a34 34 0 1 0-68 0 M60 60m-14 0a14 14 0 1 0 28 0a14 14 0 1 0-28 0 M94 60a8 8 0 1 0 0.1 0 M53 52l14 8-14 8z' },
+      draw: 'M16 96h88 M20 34c10 6 18 26 22 62c6-34 14-48 22-48s14 16 18 48c2-14 5-22 9-27 M98 60m-11 0a11 11 0 1 0 22 0a11 11 0 1 0-22 0' },
     { key: 'music-studio', name: 'Music Studio', col: '#6fdcc4',
       draw: 'M14 60h8l6-22 8 44 8-34 8 24 8-40 8 52 8-30 8 18 8-10h12 M44 98V84 M76 98V84' }
   ];
@@ -270,7 +270,7 @@
     frame.appendChild(lay);
   }
 
-  // Design Studio: the toolbar, with the labels its card file gives the front card (or its icons alone), and the cards.
+  // Print Studio: the toolbar, with the labels its card file gives the front card (or its icons alone), and the cards.
   function frameDesign(frame, shown, s, data){
     var chips = [];
     for (var i = shown.length - 1; i >= 0 && !chips.length; i--) {
@@ -649,10 +649,11 @@
   if (arc) {
     var pause = document.getElementById('arc-pause');
     pause.hidden = false;
-    // The button keeps one label and one icon; only aria-pressed changes, and the button shows it pressed.
+    // The button's words and mark say what a press does next.
     var setPaused = function(p){
       paused = p;
-      pause.setAttribute('aria-pressed', p ? 'true' : 'false');
+      pause.classList.toggle('is-paused', p);
+      pause.lastElementChild.textContent = p ? 'Resume the carousel' : 'Pause the carousel';
     };
     pause.addEventListener('click', function(){ setPaused(!paused); });
     setPaused(paused);

@@ -15,9 +15,9 @@
 //     A headline is kept only if it is a string, facts only if they are a list of strings, show only for files
 //     that are in the list, a title only as a string and chips only as a list of strings. Unknown keys are ignored.
 //     A missing card file gives "card": null and the list still answers.
-//   - A file named in the card file's "hidden" map was taken down by staff (meraqi #1114). It leaves the list, the
+//   - A file named in the card file's "hidden" map was taken down by staff. It leaves the list, the
 //     card's show, its title and its chips, and its name is nowhere in the answer.
-//   - A member's piece (meraqi #1115) is a file named submission-<64 lowercase hex>.png or .mp4. It is listed only while
+//   - A member's piece is a file named submission-<64 lowercase hex>.png or .mp4. It is listed only while
 //     the card file's "approved" map names it:
 //       "approved": {"submission-<hex>.mp4": {"revision": "...", "poster": "submission-<hex>.poster.webp", "credit": "..."}}
 //     A picture carries "web" in place of "poster". The revision must be there, the web copy or poster must be the
