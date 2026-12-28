@@ -6,7 +6,7 @@ Meraqi is for everyone with something to say and something to protect, such as c
 
 Meraqi's belief is that not everyone is born an artist, and anyone can make something beautiful from their imagination.
 
-Meraqi has five studios. Image Studio makes pictures and posters you can keep editing, with every word on its own layer. Design Studio lays out pixel-perfect greeting cards, invitations, flyers, business cards, banners and book covers to exact sizes, ready to print and email. Reels Studio turns a sentence or a photo into a short video with a voice. Animation Studio brings stories, characters and product demos to life. Music Studio turns your thoughts into songs, each with its own music video. You create anything, format everything and publish anywhere, in one click. Finished work can be sent as a download link by email and posted straight to social media, formatted for each platform. A finished video publishes to YouTube in one click, and to more channels (coming soon).
+Meraqi has five studios. Image Studio makes pictures and posters you can keep editing, with every word on its own layer. Print Studio lays out pixel-perfect greeting cards, invitations, flyers, business cards, banners and book covers to exact sizes, ready to print and email. Reels Studio turns a sentence or a photo into a short video with a voice. Animation Studio brings stories, characters and product demos to life. Music Studio turns your thoughts into songs, each with its own music video. You create anything, format everything and publish anywhere, in one click. Finished work can be sent as a download link by email and posted straight to social media, formatted for each platform. A finished video publishes to YouTube in one click, and to more channels (coming soon).
 
 In this file an asset is something a user brings in, such as a logo, fonts, colors, reference images, speech, text, Word documents or PDFs. A design is how you make something in Meraqi, from a prompt, a reference image, voice or a reference video (coming soon), using the workflow and tools on the design surface. Its output is one or more editable layered images or a video.
 
@@ -29,7 +29,7 @@ The longest video depends on the plan (15 seconds on Trial and Starter, 30 secon
 
 **Coming soon, not available yet**
 
-Publishing and scheduling to more social channels, live multi-user editing with comments and approvals, agentic workflows in which an agent plans, generates, gets approval and publishes on a schedule, a Meraqi MCP (Model Context Protocol) server that a user's own AI assistant or internal workflows can call, company single sign-on through the Meraqi Identity Broker, a reference video as a way to refine a generation, and more kinds of work in Design Studio, such as invitations, business cards and flyers.
+Publishing and scheduling to more social channels, live multi-user editing with comments and approvals, agentic workflows in which an agent plans, generates, gets approval and publishes on a schedule, a Meraqi MCP (Model Context Protocol) server that a user's own AI assistant or internal workflows can call, company single sign-on through the Meraqi Identity Broker, a reference video as a way to refine a generation, and more kinds of work in Print Studio, such as invitations, business cards and flyers.
 
 **Where it runs**
 

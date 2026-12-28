@@ -1,5 +1,5 @@
-// The home page's sample list, functions/api/media/[studio].js, with staff's Take down (meraqi #1114) and members'
-// approved pieces (meraqi #1115).
+// The home page's sample list, functions/api/media/[studio].js, with staff's Take down and members'
+// approved pieces.
 // Run: node --test tests/showcase.test.mjs   (Node's own test runner; nothing to install, no network)
 import assert from "node:assert/strict";
 import { beforeEach, mock, test } from "node:test";

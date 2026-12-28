@@ -61,7 +61,7 @@ html.app-open .beta-only{display:none !important}
 .mnav-row>.mnav-login{align-items:center;font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);padding:10px 22px;border-radius:999px;background:var(--accent-ink);color:var(--on-accent);text-decoration:none;white-space:nowrap;transition:background .15s}
 .mnav-row>.mnav-login:hover{background:var(--ink);color:var(--on-accent)}
 .mnav-cta{font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);padding:10px 18px;border-radius:9px;background:var(--accent);color:var(--on-accent);text-decoration:none;white-space:nowrap;transition:background .15s}
-.mnav-cta:hover{background:var(--accent-ink)}
+.mnav-cta:hover{background:var(--accent-ink);color:var(--on-accent)}
 .mnav-burger{display:block;background:transparent;border:0;color:var(--ink);cursor:pointer;padding:6px;line-height:0}
 .mnav-burger[aria-expanded="true"]{color:var(--accent-ink)}
 .mnav-drawer{display:none;flex-direction:column;padding:2px 32px 20px}

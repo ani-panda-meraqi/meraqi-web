@@ -57,7 +57,8 @@
   .made{ margin:20px auto 0; padding:0 24px; }
   .pause{ display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:12px; padding:0 18px; border-radius:999px; border:1px solid color-mix(in srgb, var(--ink) 25%, transparent); background:transparent; color:var(--ink); cursor:pointer; }
   .pause[hidden]{ display:none; }
-  .pause[aria-pressed="true"]{ background:color-mix(in srgb, var(--ink) 16%, transparent); border-color:color-mix(in srgb, var(--ink) 70%, transparent); }
+  .pause .i-play,.pause.is-paused .i-pause{ display:none; }
+  .pause.is-paused .i-play{ display:block; }
 
   /* the sample viewer */
   .viewer{ margin:auto; padding:0; border:0; background:transparent; color:var(--ink); width:min(1100px,calc(100% - 48px)); max-width:none; max-height:calc(100% - 48px); overflow:visible; }
@@ -126,7 +127,7 @@
     .sc-text{ left:20px; top:24px; max-width:calc(100% - 40px); font-size:30px; }
     .sc-layers{ top:auto; bottom:12px; right:12px; }
   }
-  /* Design Studio: the toolbar and the two cards */
+  /* Print Studio: the toolbar and the two cards */
   .sc-toolbar{ position:absolute; left:0; right:0; top:0; z-index:2; height:54px; padding:0 14px; display:flex; flex-wrap:nowrap; align-items:center; gap:8px; overflow:hidden; background:var(--cream-pure); border-bottom:1px solid color-mix(in srgb, var(--bg) 10%, transparent); }
   .sc-chip{ flex:0 1 auto; min-width:0; display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 12px; border-radius:8px; background:color-mix(in srgb, var(--bg) 6%, transparent); color:var(--on-accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .sc-chip:not(.t-label){ font-family:var(--type-font); font-size:var(--type-caption-size); font-weight:var(--type-caption-weight); line-height:var(--type-caption-lh); letter-spacing:var(--type-caption-track); }
@@ -202,7 +203,7 @@
   @media(max-width:520px){ .hero{ padding-top:44px; } }
 </style>
 
-<link rel="stylesheet" href="assets/site.css?v=2026-12-01b"/>
+<link rel="stylesheet" href="assets/site.css?v=2026-12-28"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -265,7 +266,7 @@
       "featureList": [
         "Five studios in one platform, for images, greeting cards, video, animation and songs",
         "Image Studio, for pictures and posters with every word on its own editable layer",
-        "Design Studio, for pixel-perfect greeting cards, invitations, flyers, business cards, banners and book covers ready to print and email",
+        "Print Studio, for pixel-perfect greeting cards, invitations, flyers, business cards, banners and book covers ready to print and email",
         "Reels Studio, for short videos from a sentence or a photo, with a voice",
         "Animation Studio, for animated stories and characters",
         "Music Studio, for songs with their own music video",
@@ -331,8 +332,9 @@
   <h1 class="title t-hero">Not everyone is born an artist. Anyone can make something <em class="title-accent t-accent">beautiful</em> from their imagination.</h1>
   <div class="arc" id="arc" role="region" aria-label="Samples from the studios"></div>
   <p class="made t-lead t-lead-accent">Create anything. Format everything. Publish anywhere, in one click.</p>
-  <button type="button" class="pause t-button" id="arc-pause" aria-pressed="false" hidden>
+  <button type="button" class="pause t-button" id="arc-pause" hidden>
     <svg class="i-pause" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><rect x="3" y="2" width="3" height="10"/><rect x="8" y="2" width="3" height="10"/></svg>
+    <svg class="i-play" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M4 2l8 5-8 5z"/></svg>
     <span>Pause the carousel</span>
   </button>
 </section>
@@ -411,7 +413,7 @@
 <article class="sc w" data-studio="design-studio" style="--sc: #f7b9c8;">
 <div class="bi"><div class="sc-top">
 <div class="sc-row">
-<h3 class="sc-name t-h3 t-on-accent">Design Studio</h3>
+<h3 class="sc-name t-h3 t-on-accent">Print Studio</h3>
 <a class="sc-try t-button app-only" data-part="try" href="https://dev.meraqi.ai/auth/signup" data-app-path="/auth/signup">Try it <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l6-6M4 3h5v5"></path></svg></a>
 <a class="sc-join t-button beta-only" data-part="join" href="#beta">Join the beta to try it</a>
 </div>
@@ -514,7 +516,7 @@
 <button type="submit" class="t-button" style="flex: 0 0 auto; min-height: 48px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--on-accent); color: #ffffff; cursor: pointer;">Join the beta</button>
 </form>
 <div class="capture-status band-status t-body" role="status" aria-live="polite" tabindex="-1"></div>
-<p class="t-small t-on-accent" style="margin: 0; max-width: 620px;">The first 1000 guests get privileged access and the option to sign up with the Pro plan for life at a significant discount, cancel anytime. Beta program is first come, first served, closing at 1000 user sign-ups. We email you when your slot opens. No spam, no drip sequences.</p>
+<p class="t-small t-on-accent" style="margin: 0; max-width: 620px;">We email you when your slot opens. No spam, no drip sequences. The first 1000 guests get privileged access and can take the Pro plan at $125 a year instead of $250, for as long as the subscription stays active, cancel anytime. The full offer is on <a href="/pricing" style="color: var(--on-accent); text-underline-offset: 3px;">Pricing</a>. The beta is first come, first served, closing at 1000 user sign-ups.</p>
 <p class="t-small t-on-accent" style="margin: 0;">Read how we handle your email in our <a href="/privacy" style="color: var(--on-accent); text-underline-offset: 3px;">Privacy Policy</a>.</p>
 </div>
 </section>
@@ -527,6 +529,6 @@
 
 <script src="assets/beta-form.js?v=2026-12-01b" defer></script>
 <script src="assets/site.js?v=2026-12-01b" defer></script>
-<script src="assets/home.js?v=2026-12-26" defer></script>
+<script src="assets/home.js?v=2026-12-28" defer></script>
 </body>
 </html>
