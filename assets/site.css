@@ -52,7 +52,7 @@ html{scroll-padding-top:calc(var(--mnav-h, 96px) + 12px)}
 .btn-main[aria-disabled="true"],.btn-band[aria-disabled="true"]{cursor:default}
 .btn-main[aria-busy="true"]::before,.btn-band[aria-busy="true"]::before{content:"";flex:0 0 auto;width:14px;height:14px;box-sizing:border-box;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;forced-color-adjust:none;animation:btn-spin .8s linear infinite}
 @keyframes btn-spin{to{transform:rotate(360deg)}}
-@media(forced-colors:active){.btn-main,.btn-band{background-image:none;border:1px solid ButtonText}}
+@media(forced-colors:active){.btn-main,.btn-band{background-image:none;border:1px solid ButtonText}.btn-main[aria-busy="true"]::before,.btn-band[aria-busy="true"]::before{color:ButtonText}}
 .skip{position:fixed;top:-64px;left:10px;z-index:400;background:var(--accent-ink);color:var(--on-accent);font-family:var(--type-font);font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);padding:10px 18px;border-radius:9px;text-decoration:none;transition:top .15s}
 .skip:focus{top:10px}
 .mnav{position:sticky;top:0;z-index:300;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .25s;font-family:var(--type-font)}
@@ -79,7 +79,7 @@ html.app-open .beta-only{display:none !important}
 .mnav-drawer{display:none;flex-direction:column;padding:2px 32px 20px}
 .mnav-drawer a{font-size:var(--type-nav-size);font-weight:var(--type-nav-weight);line-height:var(--type-nav-lh);letter-spacing:var(--type-nav-track);color:var(--ink);text-decoration:none;padding:13px 0;border-top:1px solid color-mix(in srgb, var(--ink) 8%, transparent)}
 .mnav-drawer .mnav-cta{align-self:flex-start;margin-top:16px;border-top:0;padding:10px 18px;border-radius:9px;font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);color:var(--on-accent)}
-.mnav-drawer .mnav-login{align-items:center;padding:10px 22px;border-radius:999px;background:var(--accent-ink);font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track)}
+.mnav-drawer .mnav-login{align-items:center;padding:10px 22px;border-radius:999px;background:var(--accent-ink);transition:background .15s;font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track)}
 .mnav-drawer .mnav-login:hover{background:var(--ink)}
 .mnav-drawer a:not(.mnav-cta):is(:hover,:focus-visible){color:var(--accent-ink)}
 .mnav.open .mnav-drawer{display:flex}

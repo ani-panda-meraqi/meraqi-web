@@ -153,6 +153,8 @@ test("Join the beta on the band can be pressed again after a refusal and after a
     assert.equal(input.readOnly, false);
     assert.equal(input.focused, 1);
     assert.ok(status.classes.has("err"));
+    form.submit();
+    assert.equal(calls.length, 2);
   }
 });
 
@@ -177,6 +179,16 @@ test("every main button takes its look from the one rule", () => {
     for (const [tag] of markup.matchAll(/<(?:a|button)\b[^>]*\bbtn-(?:main|band)\b[^>]*>/g)) assert.doesNotMatch(tag, /\sstyle=/, page);
     const styles = [...markup.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
     assert.doesNotMatch(styles, /\.btn-(?:main|band)\b/, page);
+    // A button's other classes give it a size and a place. A fill on one of them would cover the blend.
+    const others = new Set();
+    for (const [, names] of markup.matchAll(/class="([^"]*\bbtn-(?:main|band)\b[^"]*)"/g))
+      for (const name of names.split(/\s+/)) if (!/^btn-(?:main|band)$/.test(name)) others.add(name);
+    const rules = [...`${styles}\n${sheet}`.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+    for (const [, selector, body] of rules)
+      for (const part of selector.split(",")) {
+        const last = part.trim().split(/[\s>+~]+/).pop().replace(/:not\([^)]*\)/g, "");
+        if ([...last.matchAll(/\.([\w-]+)/g)].some(([, name]) => others.has(name))) assert.doesNotMatch(body, /(?:^|;)\s*background(?:-color|-image)?\s*:/, `${page}: ${part.trim()}`);
+      }
   }
 });
 
