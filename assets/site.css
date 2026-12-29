@@ -60,7 +60,9 @@ html{scroll-padding-top:calc(var(--mnav-h, 96px) + 12px)}
 .mnav-row{max-width:1200px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;gap:36px}
 .mnav-brand{display:inline-flex;flex-direction:column;align-items:flex-start;gap:5px;margin-right:auto;text-decoration:none}
 .mnav-brand img{height:48px;width:auto;display:block}
-.mnav-strap{font-family:var(--type-font);font-style:italic;font-size:var(--type-tagline-size);font-weight:var(--type-tagline-weight);line-height:var(--type-tagline-lh);letter-spacing:var(--type-tagline-track);color:var(--type-peach);white-space:nowrap}
+/* The header's tagline and the footer's brand line share one look. */
+.mnav-strap,.mfoot-brand p{font-family:var(--type-font);font-style:italic;font-size:var(--type-tagline-size);font-weight:var(--type-tagline-weight);line-height:var(--type-tagline-lh);letter-spacing:var(--type-tagline-track);color:var(--type-peach)}
+.mnav-strap{white-space:nowrap}
 .mnav-clock{font-size:var(--type-nav-size);font-weight:var(--type-num-weight);letter-spacing:var(--type-num-track);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
 .mnav-clock[hidden]{display:none}
 @media(max-width:860px){.mnav-clock-date{display:none}}
@@ -89,7 +91,7 @@ html.app-open .beta-only{display:none !important}
 .mfoot-wrap{max-width:1200px;margin:0 auto;padding:0 32px}
 .mfoot-top{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:42px}
 .mfoot-brand img{height:36px;width:auto;display:block}
-.mfoot-brand p{font-family:var(--type-font);font-style:italic;font-weight:var(--type-slogan-weight);font-size:var(--type-slogan-size);line-height:var(--type-slogan-lh);letter-spacing:var(--type-slogan-track);color:var(--type-peach);margin-top:8px}
+.mfoot-brand p{margin-top:8px;text-wrap:balance}
 .mfoot-col h2{text-wrap:wrap;margin:0 0 14px}
 .mfoot-col a{display:block;color:var(--ink);font-size:var(--type-footlink-size);font-weight:var(--type-footlink-weight);line-height:var(--type-footlink-lh);letter-spacing:var(--type-footlink-track);text-decoration:none;padding:5px 0}
 .mfoot-col a:hover{color:var(--ink);text-decoration:underline}

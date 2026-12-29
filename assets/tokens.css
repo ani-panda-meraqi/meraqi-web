@@ -142,10 +142,6 @@
   --type-tagline-weight: 500;
   --type-tagline-lh: 1.35;
   --type-tagline-track: 0.01em;
-  --type-slogan-size: 17px;
-  --type-slogan-weight: 600;
-  --type-slogan-lh: 1.25;
-  --type-slogan-track: 0em;
   --type-accentline-size: clamp(18px, 1.4vw, 20px);
   --type-accentline-weight: 700;
   --type-accentline-lh: 1.3;
@@ -187,7 +183,6 @@
 .t-nav{font-family:var(--type-font);font-size:var(--type-nav-size);font-weight:var(--type-nav-weight);line-height:var(--type-nav-lh);letter-spacing:var(--type-nav-track);font-style:normal;text-transform:none;color:var(--type-ink)}
 .t-footlink{font-family:var(--type-font);font-size:var(--type-footlink-size);font-weight:var(--type-footlink-weight);line-height:var(--type-footlink-lh);letter-spacing:var(--type-footlink-track);font-style:normal;text-transform:none;color:var(--type-ink)}
 .t-tagline{font-family:var(--type-font);font-size:var(--type-tagline-size);font-weight:var(--type-tagline-weight);line-height:var(--type-tagline-lh);letter-spacing:var(--type-tagline-track);font-style:italic;text-transform:none;color:var(--type-peach)}
-.t-slogan{font-family:var(--type-font);font-size:var(--type-slogan-size);font-weight:var(--type-slogan-weight);line-height:var(--type-slogan-lh);letter-spacing:var(--type-slogan-track);font-style:italic;text-transform:none;color:var(--type-peach)}
 .t-accent{font-style:italic;font-weight:inherit;font-size:inherit;line-height:inherit;letter-spacing:inherit;color:var(--type-peach);margin-inline-end:.06em}
 .t-hero .t-accent{font-weight:700;font-style:normal}
 .t-accentline{font-family:var(--type-font);font-size:var(--type-accentline-size);font-weight:var(--type-accentline-weight);line-height:var(--type-accentline-lh);letter-spacing:var(--type-accentline-track);font-style:italic;text-transform:none;color:var(--type-peach)}
