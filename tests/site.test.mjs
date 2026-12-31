@@ -507,9 +507,11 @@ test("the dial is kept from a screen reader, the words are not, and no clock sho
 test("every page but the decks links one new copy of each shared file and one new preview picture", () => {
   const own = pages.filter((page) => !page.file.startsWith("pitch-deck/"));
   const dates = new Set();
+  const pictures = new Set();
   const offenders = [];
   let looked = 0;
   for (const { file, raw } of own) {
+    for (const [picture] of read(file).matchAll(/og-\d{4}-\d{2}-\d{2}[\w-]*\.png/g)) pictures.add(picture);
     for (const { name, attributes } of raw.tags) {
       const link = (attributes.href ?? attributes.src ?? "").match(/(?:tokens\.css|site\.css|site\.js|home\.js)(\?v=(.*))?$/);
       if (link) {
@@ -523,6 +525,7 @@ test("every page but the decks links one new copy of each shared file and one ne
       }
     }
   }
+  if (pictures.size !== 1) offenders.push(`preview pictures: ${[...pictures].join(", ")}`);
   if (dates.size !== 1 || !([...dates][0] >= "2026-12-30")) {
     offenders.push(`dates on the links: ${[...dates].join(", ")}`);
   }

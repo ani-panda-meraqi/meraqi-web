@@ -32,7 +32,8 @@
     background:var(--bg); color:var(--ink); font-family:var(--type-font);
     -webkit-font-smoothing:antialiased; overflow-x:hidden;
   }
-  a{ color:var(--accent); text-decoration:none; }
+  a{ color:var(--accent-ink); text-decoration:none; }
+  main a:not([class]){ text-decoration:underline; text-underline-offset:3px; }
   a:hover{ color:var(--accent-ink); }
   img{ max-width:100%; display:block; }
   ::selection{ background:var(--accent); color:var(--cream-pure); }
@@ -46,7 +47,7 @@
   .lede{ max-width:64ch; }
 
   .jump{ display:flex; flex-wrap:wrap; gap:9px; margin-top:26px; }
-  .jump a{ border:1px solid var(--line-strong); border-radius:99px; padding:8px 15px; transition:border-color .15s, color .15s; }
+  .jump a{ border:1px solid var(--line-strong); border-radius:99px; padding:0 15px; color:var(--ink); transition:border-color .15s, color .15s; }
   .jump a:hover{ color:var(--accent-ink); border-color:var(--accent); }
 
   section{ padding-block:40px; border-bottom:1px solid var(--line); }
@@ -81,8 +82,8 @@
     <h1 class="title t-h1">Questions we get asked</h1>
     <p class="lede t-lead">What people ask us about Meraqi and its online service. Questions about regulated work are on the <a href="/regulated-industries#questions">regulated industries page</a>. If yours is not here, <a href="/contact">ask us</a> and we will answer it and add it.</p>
     <nav class="jump" aria-label="Sections">
-      <a class="t-label" href="#common">About Meraqi</a>
-      <a class="t-label" href="#online">Online service</a>
+      <a class="jump-link t-button" href="#common">About Meraqi</a>
+      <a class="jump-link t-button" href="#online">Online service</a>
     </nav>
   </section>
 

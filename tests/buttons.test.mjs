@@ -201,7 +201,7 @@ test("every page that loads the button's files names one version of each", () =>
 });
 
 // Every button with words, and the email field that shares a frame with one.
-const ONE_HEIGHT = [".btn-main", ".btn-band", ".mnav-cta", ".mnav-login", ".sc-try", ".sc-hear", ".pause", "#beta-email"];
+const ONE_HEIGHT = [".btn-main", ".btn-band", ".mnav-cta", ".mnav-login", ".sc-try", ".sc-hear", ".pause", ".jump-link", "#beta-email"];
 
 test("one rule and its touch rule give every button with words its height, and no page gives one its own", () => {
   const bare = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "");

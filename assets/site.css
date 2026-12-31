@@ -56,8 +56,8 @@ html{scroll-padding-top:calc(var(--mnav-h, 96px) + 12px)}
 @media(forced-colors:active){.btn-main,.btn-band{background-image:none;border:1px solid ButtonText}.btn-main[aria-busy="true"]::before,.btn-band[aria-busy="true"]::before{color:ButtonText}}
 /* One height for every button with words, and for the email field that shares a frame with one: 40 px, 44 on a touch
    screen. No page gives one of these a height, or padding above and below. */
-.btn-main,.btn-band,.mnav-cta,.mnav-login,.sc-try,.sc-hear,.pause,#beta-email{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px}
-@media(pointer:coarse){.btn-main,.btn-band,.mnav-cta,.mnav-login,.sc-try,.sc-hear,.pause,#beta-email{min-height:44px}}
+.btn-main,.btn-band,.mnav-cta,.mnav-login,.sc-try,.sc-hear,.pause,.jump-link,#beta-email{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px}
+@media(pointer:coarse){.btn-main,.btn-band,.mnav-cta,.mnav-login,.sc-try,.sc-hear,.pause,.jump-link,#beta-email{min-height:44px}}
 .skip{position:fixed;top:-64px;left:10px;z-index:400;background:var(--accent-ink);color:var(--on-accent);font-family:var(--type-font);font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);padding:10px 18px;border-radius:9px;text-decoration:none;transition:top .15s}
 .skip:focus{top:10px}
 .mnav{position:sticky;top:0;z-index:300;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .25s;font-family:var(--type-font)}
@@ -71,8 +71,9 @@ html{scroll-padding-top:calc(var(--mnav-h, 96px) + 12px)}
 /* The header's clock, as the app's: a 40 px dial in the header's blue inside a peach circle, and beside it the time with
    its zone over the date, both in white. Under 860 px no time shows: the header's buttons need the room. */
 .mnav-clock{display:flex;align-items:center;gap:10px;color:var(--title);white-space:nowrap}
-.mnav-clock span{color:var(--title)}
+.mnav-clock span{color:var(--title);white-space:nowrap}
 .mnav-clock-time,.mnav-clock-date{display:block}
+.mnav-clock .mnav-clock-time{font-size:16px}
 .mnav-clock[hidden]{display:none}
 .mnav-dial{flex:0 0 auto;stroke-linecap:round}
 .mnav-dial-ring{fill:none;stroke:var(--accent-ink)}
