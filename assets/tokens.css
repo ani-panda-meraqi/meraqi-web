@@ -13,8 +13,10 @@
 
    Every colour of the shared header, footer and site.css is one of these tokens, so a palette change is
    made here alone. --bg is the page; --bg-lift is
-   a surface lifted off it (the Built differently cards). --on-accent
-   and --accent-hover follow --bg and --accent-ink.
+   a surface lifted off it (the Built differently cards). --accent-hover
+   follows --accent-ink. The colors between the two "shared colors" lines
+   are the app's, written from the app's own colors, so one of them is
+   changed there and never here.
 
    The type is one family, Hanken Grotesk, set by the roles of DESIGN_STANDARD.md section 3. The --type-* tokens and
    the t-<role> classes after the two faces below are the shared type file, appended whole. A page names a role and
@@ -27,24 +29,27 @@
    .btn-main in site.css, and both values are the app's.
    ============================================================ */
 :root{
+  /* shared colors: start */
   --bg: #000a1a;
   --bg-lift: #00112a;
-  --bg-soft: #04223f;
-  --card: #082c4d;
   --ink: #eef1ec;
-  --cream-pure: #f7f8f4;
   --title: #ffffff;
+  --muted: #b3c1d0;
   --accent: #ee5a34;
-  --accent-deep: #d8421f;
   --accent-ink: #f6a085;
-  --on-accent: var(--bg);
-  --accent-hover: var(--accent-ink);
-  --gradient-signature: linear-gradient(100deg, #f6a085, #ee5a34 40%, #ff6b8b 70%, #b085ff);
-  --color-working: #c7ff9f;
-  --muted: #95a9bf;
-  --muted-dim: #7a8ea3;
+  --on-accent: #000a1a;
   --line: rgba(238,241,236,0.10);
   --line-strong: rgba(238,241,236,0.20);
+  --color-working: #c7ff9f;
+  --gradient-signature: linear-gradient(100deg, #f6a085, #ee5a34 40%, #ff6b8b 70%, #b085ff);
+  /* shared colors: end */
+  --bg-soft: #04223f;
+  --card: #082c4d;
+  --cream-pure: #f7f8f4;
+  --accent-deep: #d8421f;
+  --accent-hover: var(--accent-ink);
+  --muted-dim: #7a8ea3;
+  --showcase-ground: #0a223e;
   --wrap: 1200px;
 }
 
@@ -70,7 +75,7 @@
   /* Colour roles are DESIGN_STANDARD section 4. The fallback chain reads the app's names (--color-*) first and the site's (--ink and the rest) second. */
   --type-title: var(--color-title, var(--title, #ffffff));
   --type-ink: var(--color-ink, var(--ink, #eef1ec));
-  --type-muted: var(--color-muted, var(--muted, #95a9bf));
+  --type-muted: var(--color-muted, var(--muted));
   --type-peach: var(--color-accent-ink, var(--accent-ink, #f6a085));
   --type-tagline: var(--color-tagline, #b3c1d0);
   --type-on-accent: var(--color-on-accent, var(--on-accent, #000a1a));
@@ -178,7 +183,7 @@
 .t-small{font-family:var(--type-font);font-size:var(--type-small-size);font-weight:var(--type-small-weight);line-height:var(--type-small-lh);letter-spacing:var(--type-small-track);font-style:normal;text-transform:none;color:var(--type-ink);text-wrap:pretty}
 .t-caption{font-family:var(--type-font);font-size:var(--type-caption-size);font-weight:var(--type-caption-weight);line-height:var(--type-caption-lh);letter-spacing:var(--type-caption-track);font-style:normal;text-transform:none;color:var(--type-muted);text-wrap:pretty}
 .t-eyebrow,.t-subtitle{font-family:var(--type-font);font-size:var(--type-eyebrow-size);font-weight:var(--type-eyebrow-weight);line-height:var(--type-eyebrow-lh);letter-spacing:var(--type-eyebrow-track);font-style:normal;text-transform:uppercase;color:var(--type-peach);font-variant-numeric:tabular-nums}
-.t-label{font-family:var(--type-font);font-size:var(--type-label-size);font-weight:var(--type-label-weight);line-height:var(--type-label-lh);letter-spacing:var(--type-label-track);font-style:normal;text-transform:uppercase;color:var(--type-muted);font-variant-numeric:tabular-nums}
+.t-label{font-family:var(--type-font);font-size:var(--type-label-size);font-weight:var(--type-label-weight);line-height:var(--type-label-lh);letter-spacing:var(--type-label-track);font-style:normal;text-transform:uppercase;color:var(--type-ink);font-variant-numeric:tabular-nums}
 .t-button{font-family:var(--type-font);font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);font-style:normal;text-transform:none}
 .t-nav{font-family:var(--type-font);font-size:var(--type-nav-size);font-weight:var(--type-nav-weight);line-height:var(--type-nav-lh);letter-spacing:var(--type-nav-track);font-style:normal;text-transform:none;color:var(--type-ink)}
 .t-footlink{font-family:var(--type-font);font-size:var(--type-footlink-size);font-weight:var(--type-footlink-weight);line-height:var(--type-footlink-lh);letter-spacing:var(--type-footlink-track);font-style:normal;text-transform:none;color:var(--type-ink)}

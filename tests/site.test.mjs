@@ -1,6 +1,8 @@
 // The site's pages: the way home on each, the header and footer markers, every address and #part, the sitemap, the
 // redirects, the structured data, and each page's title, description and heading. It reads the repo's files as git
 // lists them, so a new page is checked before it is committed. No network.
+// And the look shared with the app: the labels' color, the colors typed by hand, the header's clock (site.js run against
+// a small stand-in for the page) and the dated links to the shared files.
 // Not checked: addresses a script builds, functions/_middleware.js, and how a page looks.
 // Run: node --test tests/*.test.mjs   (Node 22.12 or later; nothing to install)
 import assert from "node:assert/strict";
@@ -9,6 +11,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 import { FOOTER_MARKER, HEADER_MARKER, MARK_MARKER, joinPage } from "../functions/_chrome/join.js";
 import { cleanPath, headerBlocks, isServed, redirectRules } from "../tools/preview.mjs";
 
@@ -369,4 +372,159 @@ test("every page search engines may list has one description and one h1", () => 
     if (headings !== 1) offenders.push(`${file}: ${headings} <h1>`);
   }
   none(offenders, "Give each listed page one meta description and one h1, or keep it out with noindex.", looked);
+});
+
+// Everything that the rules of a stylesheet, or of a page's styles, with exactly this selector declare.
+function declared(file, selector) {
+  const text = read(file);
+  const css = file.endsWith(".css") ? text : parse(text).styles.join("\n");
+  const rules = [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+  const found = rules.filter((rule) => rule[1].trim() === selector).map((rule) => rule[2]);
+  assert.ok(found.length > 0, `${file}: no ${selector}`);
+  return found.join(";");
+}
+const colorsOf = (file, selector) =>
+  [...declared(file, selector).matchAll(/(?:^|;)\s*color\s*:\s*([^;]*)/g)].map((m) => m[1].trim());
+
+test("labels are bright, and the footer's titles and the sample cards' labels name their own color", () => {
+  assert.deepEqual(colorsOf("assets/tokens.css", ".t-label"), ["var(--type-ink)"]);
+  assert.match(read("assets/tokens.css"), /--type-ink: var\(--color-ink, var\(--ink,/);
+  assert.deepEqual(colorsOf("assets/site.css", ".mfoot-col h2"), ["var(--muted)"]);
+  assert.deepEqual(colorsOf("index.html", ".sc-layers-h"), ["var(--on-accent)"]);
+  assert.deepEqual(colorsOf("index.html", ".sc-chip"), ["var(--on-accent)"]);
+  assert.deepEqual(colorsOf("index.html", ".sc-shape span"), ["var(--ink)"]);
+  assert.deepEqual(colorsOf("index.html", ".sc-time"), ["#ffffff"]);
+  assert.deepEqual(colorsOf("faq.html", ".jump a:hover"), ["var(--accent-ink)"]);
+});
+
+test("no color the site gave up is typed anywhere but in the one named color", () => {
+  const written = files.filter((file) => !/^(tests|pitch-deck)\//.test(file) && !/\.(woff2|png|jpg|webp|ico|mp4)$/.test(file));
+  const named = /--showcase-ground:\s*#0a223e;/;
+  assert.match(read("assets/tokens.css"), named);
+  const offenders = [];
+  for (const file of written) {
+    const text = file === "assets/tokens.css" ? read(file).replace(named, "") : read(file);
+    for (const [found] of text.matchAll(/(?:#|%23)(?:95a9bf|4a5d73|0a223e)\b/gi)) offenders.push(`${file}: ${found}`);
+  }
+  none(offenders, "Name the color by its token.", written.length);
+});
+
+// The header's clock: site.js against a stand-in that has the parts header.html has, at a set time, zone and in English.
+function clockAt(zone, instant, run) {
+  const before = process.env.TZ;
+  process.env.TZ = zone;
+  try {
+    let now = Date.parse(instant);
+    let tick;
+    const parts = new Map();
+    const clock = {
+      hidden: true,
+      querySelector(selector) {
+        if (!new RegExp(`class="(?:[^"]* )?${selector.slice(1)}(?: [^"]*)?"`).test(header)) return null;
+        if (!parts.has(selector)) {
+          parts.set(selector, { textContent: "", attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } });
+        }
+        return parts.get(selector);
+      },
+    };
+    const context = {
+      document: {
+        getElementById: (id) => (id === "mnav-clock" ? clock : null),
+        querySelectorAll: () => [],
+        documentElement: {},
+      },
+      location: { hostname: "meraqi.ai" },
+      Date: class extends Date {
+        constructor(...given) {
+          super(...(given.length ? given : [now]));
+        }
+      },
+      Intl: {
+        DateTimeFormat: function (locale, options) {
+          return new Intl.DateTimeFormat(locale ?? "en-US", options);
+        },
+      },
+      setInterval: (again) => {
+        tick = again;
+      },
+    };
+    vm.runInNewContext(read("assets/site.js"), context);
+    const words = (name) => parts.get(`.mnav-clock-${name}`).textContent.replace(/\s/g, " ");
+    const hand = (name) => parts.get(`.mnav-dial-${name}`).attributes.transform;
+    run({
+      clock,
+      lines: () => [`${words("hm")} ${words("zone")}`, words("date")],
+      hands: () => [hand("hour"), hand("minute")],
+      later: (milliseconds) => {
+        now += milliseconds;
+        tick();
+      },
+    });
+  } finally {
+    if (before === undefined) delete process.env.TZ;
+    else process.env.TZ = before;
+  }
+}
+
+const turned = (hour, minute) => [`rotate(${hour} 20 20)`, `rotate(${minute} 20 20)`];
+
+test("the clock turns its hands and writes its two lines", () => {
+  const times = [
+    ["America/Los_Angeles", "2026-11-06T06:21:30Z", ["10:21 PM PST", "Thu, Nov 5, 2026"], turned(310.5, 126)],
+    ["America/Los_Angeles", "2026-07-04T19:45:00Z", ["12:45 PM PDT", "Sat, Jul 4, 2026"], turned(22.5, 270)],
+    ["Asia/Kolkata", "2026-10-09T18:35:00Z", ["12:05 AM GMT+5:30", "Sat, Oct 10, 2026"], turned(2.5, 30)],
+  ];
+  for (const [zone, instant, lines, hands] of times) {
+    clockAt(zone, instant, (shown) => {
+      assert.equal(shown.clock.hidden, false, zone);
+      assert.deepEqual(shown.lines(), lines, zone);
+      assert.deepEqual(shown.hands(), hands, zone);
+    });
+  }
+});
+
+test("a minute later the clock's hands have moved and there is still one dial", () => {
+  clockAt("America/Los_Angeles", "2026-11-06T06:21:30Z", (shown) => {
+    shown.later(60000);
+    assert.deepEqual(shown.hands(), turned(311, 132));
+    assert.equal(shown.lines()[0], "10:22 PM PST");
+  });
+  assert.equal(count(header, 'class="mnav-dial"'), 1);
+});
+
+test("the dial is kept from a screen reader, the words are not, and no clock shows without a script", () => {
+  const tags = parse(header).tags;
+  const classed = (name) => tags.filter((tag) => (tag.attributes.class ?? "").split(/\s+/).includes(name));
+  assert.equal(classed("mnav-dial")[0].attributes["aria-hidden"], "true");
+  for (const name of ["mnav-clock", "mnav-clock-time", "mnav-clock-hm", "mnav-clock-zone", "mnav-clock-date"]) {
+    assert.equal(classed(name).length, 1, name);
+    assert.ok(!("aria-hidden" in classed(name)[0].attributes), name);
+  }
+  assert.ok("hidden" in classed("mnav-clock")[0].attributes);
+  assert.match(declared("assets/site.css", ".mnav-clock[hidden]"), /display:none/);
+});
+
+test("every page but the decks links one new copy of each shared file and one new preview picture", () => {
+  const own = pages.filter((page) => !page.file.startsWith("pitch-deck/"));
+  const dates = new Set();
+  const offenders = [];
+  let looked = 0;
+  for (const { file, raw } of own) {
+    for (const { name, attributes } of raw.tags) {
+      const link = (attributes.href ?? attributes.src ?? "").match(/(?:tokens\.css|site\.css|site\.js|home\.js)(\?v=(.*))?$/);
+      if (link) {
+        looked += 1;
+        if (link[2]) dates.add(link[2]);
+        else offenders.push(`${file}: ${link[0]} has no date`);
+      }
+      if (name === "meta" && /^(og|twitter):image$/.test(attributes.property ?? attributes.name)) {
+        const day = attributes.content.match(/og-(\d{4}-\d{2}-\d{2})\.png$/)?.[1];
+        if (!(day >= "2026-12-30")) offenders.push(`${file}: the old picture ${attributes.content}`);
+      }
+    }
+  }
+  if (dates.size !== 1 || !([...dates][0] >= "2026-12-30")) {
+    offenders.push(`dates on the links: ${[...dates].join(", ")}`);
+  }
+  none(offenders, "Give every page the same new date on each shared file, and the new picture.", looked);
 });

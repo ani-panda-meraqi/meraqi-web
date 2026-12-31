@@ -199,3 +199,61 @@ test("every page that loads the button's files names one version of each", () =>
     assert.equal(versions.size, 1, file);
   }
 });
+
+// Every button with words, and the email field that shares a frame with one.
+const ONE_HEIGHT = [".btn-main", ".btn-band", ".mnav-cta", ".mnav-login", ".sc-try", ".sc-hear", ".pause", "#beta-email"];
+
+test("one rule and its touch rule give every button with words its height, and no page gives one its own", () => {
+  const bare = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const sheet = bare(read("assets/site.css"));
+  const mouse = [...sheet.matchAll(/^([^@{}\n][^{}\n]*)\{[^{}\n]*\bmin-height:40px[^{}\n]*\}/gm)];
+  const touch = [...sheet.matchAll(/^@media\(pointer:coarse\)\{([^{}\n]+)\{min-height:44px\}\}/gm)];
+  assert.equal(mouse.length, 1);
+  assert.equal(touch.length, 1);
+  for (const [, list] of [mouse[0], touch[0]]) assert.deepEqual(list.split(",").sort(), [...ONE_HEIGHT].sort());
+  assert.match(mouse[0][0], /display:inline-flex;align-items:center;justify-content:center/);
+
+  // A height of its own: any height, or room above or below the words.
+  const ownHeight = (declarations) =>
+    declarations.split(";").some((declaration) => {
+      const [property, value = ""] = declaration.split(":").map((part) => part.trim());
+      if (/^(?:(?:min|max)-)?(?:height|block-size)$|^padding-(?:top|bottom|block)/.test(property)) return true;
+      if (property !== "padding") return false;
+      const [top, , bottom = top] = value.replace(/\s*!important$/, "").split(/\s+/);
+      return top !== "0" || bottom !== "0";
+    });
+  // Each name one of these buttons carries, page by page, so a rule on any of them is read: its classes and its id.
+  const namesOn = new Map();
+  for (const page of pages) {
+    const names = new Set();
+    for (const [tag] of read(page).matchAll(/<(?:a|button|input)\b[^>]*>/g)) {
+      const own = (tag.match(/\sclass="([^"]*)"/)?.[1] ?? "").split(/\s+/).filter(Boolean).map((name) => `.${name}`);
+      const id = tag.match(/\sid="([^"]*)"/)?.[1];
+      if (id) own.push(`#${id}`);
+      if (!own.some((name) => ONE_HEIGHT.includes(name))) continue;
+      own.forEach((name) => names.add(name));
+      assert.ok(!ownHeight(tag.match(/\sstyle="([^"]*)"/)?.[1] ?? ""), `${page}: ${tag}`);
+    }
+    namesOn.set(page, names);
+  }
+  // The header is on every page, and the shared stylesheets reach every page's buttons.
+  const header = namesOn.get("functions/_chrome/header.html");
+  const all = new Set([...ONE_HEIGHT, ...[...namesOn.values()].flatMap((names) => [...names])]);
+  assert.ok(header.size > 0);
+  for (const file of ["assets/site.css", "assets/tokens.css", "assets/beta-form.css", ...pages]) {
+    const text = read(file);
+    const sheet = file.endsWith(".css");
+    const css = sheet ? text : [...text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
+    // The sample card's sound button is written by the home page's script, so its own class is always read.
+    const names = sheet ? all : new Set([...ONE_HEIGHT, ...header, ...namesOn.get(file)]);
+    for (const [, selector, body] of bare(css).matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const parts = selector.trim().split(",");
+      if (parts.length === ONE_HEIGHT.length && /\bmin-height:4[04]px/.test(body)) continue;
+      for (const part of parts) {
+        const last = part.trim().split(/[\s>+~]+/).pop().replace(/:not\([^)]*\)/g, "");
+        if (last.includes("::")) continue;
+        if ((last.match(/[.#][\w-]+/g) ?? []).some((name) => names.has(name))) assert.ok(!ownHeight(body), `${file}: ${part.trim()}`);
+      }
+    }
+  }
+});
