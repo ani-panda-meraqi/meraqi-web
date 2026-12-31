@@ -40,6 +40,19 @@
 :focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
 html{scroll-padding-top:calc(var(--mnav-h, 96px) + 12px)}
 @media(max-width:860px){html{scroll-padding-top:calc(var(--mnav-h, 100px) + 12px)}}
+/* The main button: the four-color blend, brighter under a pointer, green under the press and while its work runs
+   (aria-busy). One rule for every page; a page gives its button a size and a place and never a fill. .btn-band is the
+   one exception, navy at rest, because it stands on the coral band, where the blend would sink in. */
+.btn-main{background:var(--gradient-signature) border-box;color:var(--on-accent)}
+.btn-main:hover{color:var(--on-accent)}
+.btn-band{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:var(--on-accent);color:#ffffff;cursor:pointer}
+@media(hover:hover){.btn-main:hover{filter:brightness(1.1)}}
+.btn-main:active,.btn-band:active,.btn-main[aria-busy="true"],.btn-band[aria-busy="true"]{background:var(--color-working);color:var(--on-accent);filter:none}
+.btn-main:active,.btn-band:active{box-shadow:inset 0 0 0 2px var(--on-accent)}
+.btn-main[aria-disabled="true"],.btn-band[aria-disabled="true"]{cursor:default}
+.btn-main[aria-busy="true"]::before,.btn-band[aria-busy="true"]::before{content:"";flex:0 0 auto;width:14px;height:14px;box-sizing:border-box;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;forced-color-adjust:none;animation:btn-spin .8s linear infinite}
+@keyframes btn-spin{to{transform:rotate(360deg)}}
+@media(forced-colors:active){.btn-main,.btn-band{background-image:none;border:1px solid ButtonText}.btn-main[aria-busy="true"]::before,.btn-band[aria-busy="true"]::before{color:ButtonText}}
 .skip{position:fixed;top:-64px;left:10px;z-index:400;background:var(--accent-ink);color:var(--on-accent);font-family:var(--type-font);font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);padding:10px 18px;border-radius:9px;text-decoration:none;transition:top .15s}
 .skip:focus{top:10px}
 .mnav{position:sticky;top:0;z-index:300;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .25s;font-family:var(--type-font)}
@@ -47,7 +60,9 @@ html{scroll-padding-top:calc(var(--mnav-h, 96px) + 12px)}
 .mnav-row{max-width:1200px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;gap:36px}
 .mnav-brand{display:inline-flex;flex-direction:column;align-items:flex-start;gap:5px;margin-right:auto;text-decoration:none}
 .mnav-brand img{height:48px;width:auto;display:block}
-.mnav-strap{font-family:var(--type-font);font-style:italic;font-size:var(--type-tagline-size);font-weight:var(--type-tagline-weight);line-height:var(--type-tagline-lh);letter-spacing:var(--type-tagline-track);color:var(--type-peach);white-space:nowrap}
+/* The header's tagline and the footer's brand line share one look. */
+.mnav-strap,.mfoot-brand p{font-family:var(--type-font);font-style:italic;font-size:var(--type-tagline-size);font-weight:var(--type-tagline-weight);line-height:var(--type-tagline-lh);letter-spacing:var(--type-tagline-track);color:var(--type-peach)}
+.mnav-strap{white-space:nowrap}
 .mnav-clock{font-size:var(--type-nav-size);font-weight:var(--type-num-weight);letter-spacing:var(--type-num-track);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
 .mnav-clock[hidden]{display:none}
 @media(max-width:860px){.mnav-clock-date{display:none}}
@@ -60,14 +75,13 @@ html.app-open .mfoot-col a.app-only{display:block !important}
 html.app-open .beta-only{display:none !important}
 .mnav-row>.mnav-login{align-items:center;font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);padding:10px 22px;border-radius:999px;background:var(--accent-ink);color:var(--on-accent);text-decoration:none;white-space:nowrap;transition:background .15s}
 .mnav-row>.mnav-login:hover{background:var(--ink);color:var(--on-accent)}
-.mnav-cta{font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);padding:10px 18px;border-radius:9px;background:var(--accent);color:var(--on-accent);text-decoration:none;white-space:nowrap;transition:background .15s}
-.mnav-cta:hover{background:var(--accent-ink);color:var(--on-accent)}
+.mnav-cta{font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);padding:10px 18px;border-radius:9px;color:var(--on-accent);text-decoration:none;white-space:nowrap}
 .mnav-burger{display:block;background:transparent;border:0;color:var(--ink);cursor:pointer;padding:6px;line-height:0}
 .mnav-burger[aria-expanded="true"]{color:var(--accent-ink)}
 .mnav-drawer{display:none;flex-direction:column;padding:2px 32px 20px}
 .mnav-drawer a{font-size:var(--type-nav-size);font-weight:var(--type-nav-weight);line-height:var(--type-nav-lh);letter-spacing:var(--type-nav-track);color:var(--ink);text-decoration:none;padding:13px 0;border-top:1px solid color-mix(in srgb, var(--ink) 8%, transparent)}
 .mnav-drawer .mnav-cta{align-self:flex-start;margin-top:16px;border-top:0;padding:10px 18px;border-radius:9px;font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);color:var(--on-accent)}
-.mnav-drawer .mnav-login{align-items:center;padding:10px 22px;border-radius:999px;background:var(--accent-ink);font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track)}
+.mnav-drawer .mnav-login{align-items:center;padding:10px 22px;border-radius:999px;background:var(--accent-ink);transition:background .15s;font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track)}
 .mnav-drawer .mnav-login:hover{background:var(--ink)}
 .mnav-drawer a:not(.mnav-cta):is(:hover,:focus-visible){color:var(--accent-ink)}
 .mnav.open .mnav-drawer{display:flex}
@@ -77,7 +91,7 @@ html.app-open .beta-only{display:none !important}
 .mfoot-wrap{max-width:1200px;margin:0 auto;padding:0 32px}
 .mfoot-top{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:42px}
 .mfoot-brand img{height:36px;width:auto;display:block}
-.mfoot-brand p{font-family:var(--type-font);font-style:italic;font-weight:var(--type-slogan-weight);font-size:var(--type-slogan-size);line-height:var(--type-slogan-lh);letter-spacing:var(--type-slogan-track);color:var(--type-peach);margin-top:8px}
+.mfoot-brand p{margin-top:8px;text-wrap:balance}
 .mfoot-col h2{text-wrap:wrap;margin:0 0 14px}
 .mfoot-col a{display:block;color:var(--ink);font-size:var(--type-footlink-size);font-weight:var(--type-footlink-weight);line-height:var(--type-footlink-lh);letter-spacing:var(--type-footlink-track);text-decoration:none;padding:5px 0}
 .mfoot-col a:hover{color:var(--ink);text-decoration:underline}

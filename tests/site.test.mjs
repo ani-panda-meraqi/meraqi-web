@@ -305,6 +305,33 @@ test("every page's structured data parses as JSON", () => {
   none(offenders, "Correct the JSON in the script.", looked);
 });
 
+test("every preview picture a page names is the same one, and the site has it", () => {
+  const named = [];
+  const images = (value) => {
+    if (Array.isArray(value)) value.forEach(images);
+    else if (value && typeof value === "object") {
+      for (const [key, one] of Object.entries(value)) {
+        if (key === "image") named.push([current, typeof one === "string" ? one : one?.url]);
+        else images(one);
+      }
+    }
+  };
+  let current = "";
+  for (const { file, raw } of pages) {
+    current = file;
+    for (const { name, attributes } of raw.tags) {
+      if (name === "meta" && /^(og|twitter):image$/.test(attributes.property ?? attributes.name)) {
+        named.push([file, attributes.content]);
+      }
+    }
+    raw.data.forEach((text) => images(JSON.parse(text)));
+  }
+  const [, picture] = named[0] ?? [];
+  const offenders = named.filter(([, one]) => one !== picture).map(([file, one]) => `${file} names ${one}, not ${picture}`);
+  if (!served.has(String(picture).replace(SITE + "/", ""))) offenders.push(`${picture} is not in the site`);
+  none(offenders, "Name the newest preview picture on every page.", named.length);
+});
+
 // An inline drawing's own <title> is not the page's.
 const outsideDrawings = (markup) => markup.replace(/<svg\b[\s\S]*?<\/svg>/gi, "");
 

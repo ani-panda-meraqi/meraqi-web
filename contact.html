@@ -14,16 +14,16 @@
 <meta property="og:url" content="https://meraqi.ai/contact"/>
 <meta property="og:title" content="Contact - Meraqi"/>
 <meta property="og:description" content="Talk to the team behind Meraqi about the product, regulated industries, partnerships, press, or security. Messages go straight to the founder."/>
-<meta property="og:image" content="https://meraqi.ai/assets/og-2026-11-26.png"/>
+<meta property="og:image" content="https://meraqi.ai/assets/og-2026-12-28.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Meraqi. Soulful design. Truly yours. Five AI studios for images, greeting cards, video, animation and songs."/>
+<meta property="og:image:alt" content="Meraqi. Soulful design. Uniquely yours. Five AI studios for images, greeting cards, video, animation and songs."/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Contact - Meraqi"/>
 <meta name="twitter:description" content="Talk to the team behind Meraqi. Your message goes straight to the founder."/>
-<meta name="twitter:image" content="https://meraqi.ai/assets/og-2026-11-26.png"/>
-<meta name="twitter:image:alt" content="Meraqi. Soulful design. Truly yours. Five AI studios for images, greeting cards, video, animation and songs."/>
-<link rel="stylesheet" href="assets/tokens.css?v=2026-12-01b"/>
+<meta name="twitter:image" content="https://meraqi.ai/assets/og-2026-12-28.png"/>
+<meta name="twitter:image:alt" content="Meraqi. Soulful design. Uniquely yours. Five AI studios for images, greeting cards, video, animation and songs."/>
+<link rel="stylesheet" href="assets/tokens.css?v=2026-12-28c"/>
 <style>
   
 
@@ -44,10 +44,7 @@
 
   /* nav */
 
-  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 20px; border-radius:9px; border:1px solid transparent; cursor:pointer; transition:transform .15s, background .15s, box-shadow .15s, border-color .15s; white-space:nowrap; }
-  .btn-primary{ background:var(--accent); color:var(--on-accent, #000a1a); }
-  .btn-primary:hover{ background:var(--accent-hover, #f6a085); transform:translateY(-1px); box-shadow:0 8px 26px rgba(238,90,52,0.28); }
-  .btn-primary:disabled{ opacity:.6; cursor:default; transform:none; box-shadow:none; }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 21px; border-radius:9px; border:0; cursor:pointer; white-space:nowrap; }
 
   /* contact layout */
   main{ flex:1 0 auto; }
@@ -107,7 +104,7 @@
   }
   @media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } }
 </style>
-<link rel="stylesheet" href="assets/site.css?v=2026-12-28"/>
+<link rel="stylesheet" href="assets/site.css?v=2026-12-28c"/>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -166,7 +163,7 @@
             <input id="f-hp" name="hp" type="text" tabindex="-1" autocomplete="off"/>
           </div>
           <div class="form-foot">
-            <button class="btn btn-primary t-button" type="submit">Send message</button>
+            <button class="btn btn-main t-button" type="submit">Send message</button>
             <span class="form-msg t-small" role="status"></span>
           </div>
         </form>
@@ -187,8 +184,15 @@
     if (!form) return;
     var msg = form.querySelector('.form-msg');
     var btn = form.querySelector('button[type="submit"]');
+    // While the message is on its way the button is busy and takes no second press. It is never `disabled`, which
+    // would take the keyboard's place away from it.
+    function busy(on){
+      if (on) { btn.setAttribute('aria-busy', 'true'); btn.setAttribute('aria-disabled', 'true'); }
+      else { btn.removeAttribute('aria-busy'); btn.removeAttribute('aria-disabled'); }
+    }
     form.addEventListener('submit', function(e){
       e.preventDefault();
+      if (btn.getAttribute('aria-disabled') === 'true') return;
       var data = {
         name: document.getElementById('f-name').value.trim(),
         email: document.getElementById('f-email').value.trim(),
@@ -202,7 +206,7 @@
         msg.classList.add('err');
         return;
       }
-      btn.disabled = true;
+      busy(true);
       msg.textContent = 'Sending…';
       fetch('/api/contact', {
         method: 'POST',
@@ -217,12 +221,12 @@
         } else {
           msg.textContent = (res.j && res.j.error) || 'Could not send right now. Please email hello@meraqi.ai.';
           msg.classList.add('err');
-          btn.disabled = false;
+          busy(false);
         }
       }).catch(function(){
         msg.textContent = 'Could not send right now. Please email hello@meraqi.ai.';
         msg.classList.add('err');
-        btn.disabled = false;
+        busy(false);
       });
     });
   })();

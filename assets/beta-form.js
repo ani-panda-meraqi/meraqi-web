@@ -18,13 +18,16 @@
       e.preventDefault();
       var input = form.querySelector('input[type=email]');
       var btn = form.querySelector('button');
+      if(btn.getAttribute('aria-disabled') === 'true') return;
       var email = (input.value || '').trim();
       if(!email) return;
       var label = btn.textContent;
       var next = form.nextElementSibling;
       var status = (next && next.classList.contains('capture-status')) ? next : null;
       var msg = 'Could not save right now. Please try again.';
-      btn.disabled = true; input.disabled = true; btn.textContent = 'Adding you...';
+      // Busy, and never `disabled`: that would take the keyboard's place away from the form.
+      btn.setAttribute('aria-busy', 'true'); btn.setAttribute('aria-disabled', 'true'); input.readOnly = true;
+      btn.textContent = 'Adding you...';
       if(status){ status.textContent = ''; status.classList.remove('err'); }
       try{
         var res = await fetch('/api/waitlist', {
@@ -36,6 +39,7 @@
         try{ data = await res.json(); }catch(_){}
         // Confirm only when the server says the row is in the table (it reads it back first).
         if(res.ok && data && data.saved === true){
+          btn.removeAttribute('aria-busy');
           // Success stays on screen. Built with DOM calls so the typed address can never inject markup.
           if(status){
             var strong = document.createElement('strong');
@@ -52,7 +56,7 @@
       }catch(err){
         msg = 'Could not reach the server. Check your connection and try again.';
       }
-      btn.textContent = label; btn.disabled = false; input.disabled = false;
+      btn.textContent = label; btn.removeAttribute('aria-busy'); btn.removeAttribute('aria-disabled'); input.readOnly = false;
       if(status){ status.classList.add('err'); status.append(warning(), msg); }
       input.focus();
     });

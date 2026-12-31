@@ -21,10 +21,10 @@
    never a value.
 
    Text on the coral accent uses --on-accent (navy). Cream on coral is
-   3.2:1 and fails WCAG AA at button sizes. Coral buttons hover to
-   --accent-hover (peach), never to a darker coral. Pages reference these
-   two with a literal fallback, because files under /assets stay in
-   browser caches for up to four hours.
+   3.2:1 and fails WCAG AA at button sizes. The main button wears
+   --gradient-signature, with --on-accent words (5.8:1 at the lowest), and
+   --color-working under the press and while its work runs; the rule is
+   .btn-main in site.css, and both values are the app's.
    ============================================================ */
 :root{
   --bg: #000a1a;
@@ -39,6 +39,8 @@
   --accent-ink: #f6a085;
   --on-accent: var(--bg);
   --accent-hover: var(--accent-ink);
+  --gradient-signature: linear-gradient(100deg, #f6a085, #ee5a34 40%, #ff6b8b 70%, #b085ff);
+  --color-working: #c7ff9f;
   --muted: #95a9bf;
   --muted-dim: #7a8ea3;
   --line: rgba(238,241,236,0.10);
@@ -140,10 +142,6 @@
   --type-tagline-weight: 500;
   --type-tagline-lh: 1.35;
   --type-tagline-track: 0.01em;
-  --type-slogan-size: 17px;
-  --type-slogan-weight: 600;
-  --type-slogan-lh: 1.25;
-  --type-slogan-track: 0em;
   --type-accentline-size: clamp(18px, 1.4vw, 20px);
   --type-accentline-weight: 700;
   --type-accentline-lh: 1.3;
@@ -185,7 +183,6 @@
 .t-nav{font-family:var(--type-font);font-size:var(--type-nav-size);font-weight:var(--type-nav-weight);line-height:var(--type-nav-lh);letter-spacing:var(--type-nav-track);font-style:normal;text-transform:none;color:var(--type-ink)}
 .t-footlink{font-family:var(--type-font);font-size:var(--type-footlink-size);font-weight:var(--type-footlink-weight);line-height:var(--type-footlink-lh);letter-spacing:var(--type-footlink-track);font-style:normal;text-transform:none;color:var(--type-ink)}
 .t-tagline{font-family:var(--type-font);font-size:var(--type-tagline-size);font-weight:var(--type-tagline-weight);line-height:var(--type-tagline-lh);letter-spacing:var(--type-tagline-track);font-style:italic;text-transform:none;color:var(--type-peach)}
-.t-slogan{font-family:var(--type-font);font-size:var(--type-slogan-size);font-weight:var(--type-slogan-weight);line-height:var(--type-slogan-lh);letter-spacing:var(--type-slogan-track);font-style:italic;text-transform:none;color:var(--type-peach)}
 .t-accent{font-style:italic;font-weight:inherit;font-size:inherit;line-height:inherit;letter-spacing:inherit;color:var(--type-peach);margin-inline-end:.06em}
 .t-hero .t-accent{font-weight:700;font-style:normal}
 .t-accentline{font-family:var(--type-font);font-size:var(--type-accentline-size);font-weight:var(--type-accentline-weight);line-height:var(--type-accentline-lh);letter-spacing:var(--type-accentline-track);font-style:italic;text-transform:none;color:var(--type-peach)}
