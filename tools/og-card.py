@@ -15,12 +15,16 @@ from playwright.sync_api import sync_playwright
 SOURCE = Path(__file__).resolve().parent / "og-card.html"
 
 FACES = [
-    '300 104px "Meraqi Hanken Grotesk"',
-    '700 104px "Meraqi Hanken Grotesk"',
     'italic 500 30px "Meraqi Hanken Grotesk"',
     '400 24px "Meraqi Hanken Grotesk"',
     '500 21px "Meraqi Hanken Grotesk"',
 ]
+
+# The title's faces, upright and italic, as assets/tokens.css sets them.
+TITLE_FACES = """() => ["h1", "h1 em"].map((name) => {
+  const style = getComputedStyle(document.querySelector(name));
+  return `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+})"""
 
 # A face counts as loaded only when load() returns one: check() also answers true for a face no stylesheet declared.
 LOAD = """async (faces) => {
@@ -42,10 +46,11 @@ def main() -> None:
         browser = p.chromium.launch(executable_path=args.browser)
         page = browser.new_page(viewport={"width": 1200, "height": 630}, device_scale_factor=1)
         page.goto(SOURCE.as_uri(), wait_until="load")
-        loaded = page.evaluate(LOAD, FACES)
+        faces = FACES + page.evaluate(TITLE_FACES)
+        loaded = page.evaluate(LOAD, faces)
         if not all(loaded):
             browser.close()
-            sys.exit(f"fonts did not load: {dict(zip(FACES, loaded))}")
+            sys.exit(f"fonts did not load: {dict(zip(faces, loaded))}")
         page.screenshot(path=str(args.out), clip={"x": 0, "y": 0, "width": 1200, "height": 630})
         browser.close()
     print(f"wrote {args.out} ({args.out.stat().st_size} bytes)")

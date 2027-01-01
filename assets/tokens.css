@@ -13,11 +13,13 @@
 
    Every colour of the shared header, footer and site.css is one of these tokens, so a palette change is
    made here alone. --bg is the page; --bg-lift is
-   a surface lifted off it (the Built differently cards). --on-accent
-   and --accent-hover follow --bg and --accent-ink.
+   a surface lifted off it (the Built differently cards). --accent-hover
+   follows --accent-ink. The colors between the two "shared colors" lines
+   are the app's, written from the app's own colors, so one of them is
+   changed there and never here.
 
-   The type is one family, Hanken Grotesk, set by the roles of DESIGN_STANDARD.md section 3. The --type-* tokens and
-   the t-<role> classes after the two faces below are the shared type file, appended whole. A page names a role and
+   The type is Hanken Grotesk, and Bodoni Moda for a page's own title, set by the roles of DESIGN_STANDARD.md section 3.
+   The --type-* tokens and the t-<role> classes after the faces below are the shared type file, appended whole. A page names a role and
    never a value.
 
    Text on the coral accent uses --on-accent (navy). Cream on coral is
@@ -26,25 +28,38 @@
    --color-working under the press and while its work runs; the rule is
    .btn-main in site.css, and both values are the app's.
    ============================================================ */
+/* THE PAGE TITLES, in one place. Every page's own title and the link preview picture read these five values, so a
+   change of face is made here alone. To go back to the face of the rest of the site, set
+   --type-title-font: var(--type-font). */
 :root{
+  --type-title-font: "Meraqi Bodoni Moda", Georgia, serif;
+  --type-title-weight: 500;          /* the home page's headline */
+  --type-title-track: -0.05em;       /* its spacing */
+  --type-title-track-phone: -0.03em; /* its spacing on a phone */
+  --type-title-accent-track: -0.03em; /* its accent word's spacing */
+}
+:root{
+  /* shared colors: start */
   --bg: #000a1a;
   --bg-lift: #00112a;
-  --bg-soft: #04223f;
-  --card: #082c4d;
   --ink: #eef1ec;
-  --cream-pure: #f7f8f4;
   --title: #ffffff;
+  --muted: #b3c1d0;
   --accent: #ee5a34;
-  --accent-deep: #d8421f;
   --accent-ink: #f6a085;
-  --on-accent: var(--bg);
-  --accent-hover: var(--accent-ink);
-  --gradient-signature: linear-gradient(100deg, #f6a085, #ee5a34 40%, #ff6b8b 70%, #b085ff);
-  --color-working: #c7ff9f;
-  --muted: #95a9bf;
-  --muted-dim: #7a8ea3;
+  --on-accent: #000a1a;
   --line: rgba(238,241,236,0.10);
   --line-strong: rgba(238,241,236,0.20);
+  --color-working: #c7ff9f;
+  --gradient-signature: linear-gradient(100deg, #f6a085, #ee5a34 40%, #ff6b8b 70%, #b085ff);
+  /* shared colors: end */
+  --bg-soft: #04223f;
+  --card: #082c4d;
+  --cream-pure: #f7f8f4;
+  --accent-deep: #d8421f;
+  --accent-hover: var(--accent-ink);
+  --muted-dim: #7a8ea3;
+  --showcase-ground: #0a223e;
   --wrap: 1200px;
 }
 
@@ -52,12 +67,15 @@
    italic). Greek is left out of the range, so every Greek letter falls back to one face together. */
 @font-face{font-family:"Meraqi Hanken Grotesk";src:url("fonts/HankenGrotesk-wght.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-036F, U+0400-1EFF, U+2000-10FFFF}
 @font-face{font-family:"Meraqi Hanken Grotesk";src:url("fonts/HankenGrotesk-Italic-wght.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap;unicode-range:U+0000-036F, U+0400-1EFF, U+2000-10FFFF}
+/* The page titles' face, the app's Bodoni Moda files copied byte for byte the same way. */
+@font-face{font-family:"Meraqi Bodoni Moda";src:url("fonts/BodoniModa-opsz-wght.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Meraqi Bodoni Moda";src:url("fonts/BodoniModa-Italic-opsz-wght.woff2") format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
 
 /* ============================================================
    Meraqi type system, variant Bold (Heavier titles, tighter, more contrast between levels.)
-   One family, Hanken Grotesk 3.014 (variable weight 100-900, drawn italic), for every surface: meraqi.ai, the app at
-   app.meraqi.ai and dev.meraqi.ai, jewels.meraqi.ai and jewel.meraqi.ai. It replaces Bodoni Moda titles and
-   JetBrains Mono labels. Hierarchy is made by size, weight and tracking alone.
+   Hanken Grotesk 3.014 (variable weight 100-900, drawn italic), with Bodoni Moda for a page's own title, for every surface: meraqi.ai, the app at
+   app.meraqi.ai and dev.meraqi.ai, jewels.meraqi.ai and jewel.meraqi.ai. Below the page title,
+   hierarchy is made by size, weight and tracking alone.
 
    Both meraqi-web's assets/tokens.css and the app's globals.css take this file as it is: plain custom properties
    and .t-<role> classes. In the app each class is wrapped once in an @utility of the same name. A page names the
@@ -70,7 +88,7 @@
   /* Colour roles are DESIGN_STANDARD section 4. The fallback chain reads the app's names (--color-*) first and the site's (--ink and the rest) second. */
   --type-title: var(--color-title, var(--title, #ffffff));
   --type-ink: var(--color-ink, var(--ink, #eef1ec));
-  --type-muted: var(--color-muted, var(--muted, #95a9bf));
+  --type-muted: var(--color-muted, var(--muted));
   --type-peach: var(--color-accent-ink, var(--accent-ink, #f6a085));
   --type-tagline: var(--color-tagline, #b3c1d0);
   --type-on-accent: var(--color-on-accent, var(--on-accent, #000a1a));
@@ -79,9 +97,9 @@
   --type-display-lh: 0.98;
   --type-display-track: -0.045em;
   --type-hero-size: clamp(35px, 4.6vw, 66px);
-  --type-hero-weight: 300;
+  --type-hero-weight: var(--type-title-weight);
   --type-hero-lh: 1.1;
-  --type-hero-track: -0.02em;
+  --type-hero-track: var(--type-title-track);
   --type-h1-size: clamp(34px, 3.6vw, 52px);
   --type-h1-weight: 700;
   --type-h1-lh: 1.1;
@@ -165,9 +183,11 @@
   --type-footlink-size: 13px;
 }
 @media (max-width: 860px){ :root{ --type-tagline-size: 13px; } }
+@media (max-width: 640px){ :root{ --type-hero-track: var(--type-title-track-phone); } }
 .t-display{font-family:var(--type-font);font-size:var(--type-display-size);font-weight:var(--type-display-weight);line-height:var(--type-display-lh);letter-spacing:var(--type-display-track);font-style:normal;text-transform:none;color:var(--type-title);text-wrap:balance}
-.t-hero{font-family:var(--type-font);font-size:var(--type-hero-size);font-weight:var(--type-hero-weight);line-height:var(--type-hero-lh);letter-spacing:var(--type-hero-track);font-style:normal;text-transform:none;color:var(--type-title);text-wrap:balance}
-.t-h1{font-family:var(--type-font);font-size:var(--type-h1-size);font-weight:var(--type-h1-weight);line-height:var(--type-h1-lh);letter-spacing:var(--type-h1-track);font-style:normal;text-transform:none;color:var(--type-title);text-wrap:balance}
+.t-hero{font-family:var(--type-title-font);font-optical-sizing:none;font-size:var(--type-hero-size);font-weight:var(--type-hero-weight);line-height:var(--type-hero-lh);letter-spacing:var(--type-hero-track);font-style:normal;text-transform:none;color:var(--type-title);text-wrap:balance}
+.t-h1,h1.t-h2{font-family:var(--type-title-font);font-optical-sizing:none}
+.t-h1{font-size:var(--type-h1-size);font-weight:var(--type-h1-weight);line-height:var(--type-h1-lh);letter-spacing:var(--type-h1-track);font-style:normal;text-transform:none;color:var(--type-title);text-wrap:balance}
 .t-h2{font-family:var(--type-font);font-size:var(--type-h2-size);font-weight:var(--type-h2-weight);line-height:var(--type-h2-lh);letter-spacing:var(--type-h2-track);font-style:normal;text-transform:none;color:var(--type-title);text-wrap:balance}
 .t-h3{font-family:var(--type-font);font-size:var(--type-h3-size);font-weight:var(--type-h3-weight);line-height:var(--type-h3-lh);letter-spacing:var(--type-h3-track);font-style:normal;text-transform:none;color:var(--type-title);text-wrap:balance}
 .t-h4{font-family:var(--type-font);font-size:var(--type-h4-size);font-weight:var(--type-h4-weight);line-height:var(--type-h4-lh);letter-spacing:var(--type-h4-track);font-style:normal;text-transform:none;color:var(--type-title);text-wrap:balance}
@@ -178,13 +198,13 @@
 .t-small{font-family:var(--type-font);font-size:var(--type-small-size);font-weight:var(--type-small-weight);line-height:var(--type-small-lh);letter-spacing:var(--type-small-track);font-style:normal;text-transform:none;color:var(--type-ink);text-wrap:pretty}
 .t-caption{font-family:var(--type-font);font-size:var(--type-caption-size);font-weight:var(--type-caption-weight);line-height:var(--type-caption-lh);letter-spacing:var(--type-caption-track);font-style:normal;text-transform:none;color:var(--type-muted);text-wrap:pretty}
 .t-eyebrow,.t-subtitle{font-family:var(--type-font);font-size:var(--type-eyebrow-size);font-weight:var(--type-eyebrow-weight);line-height:var(--type-eyebrow-lh);letter-spacing:var(--type-eyebrow-track);font-style:normal;text-transform:uppercase;color:var(--type-peach);font-variant-numeric:tabular-nums}
-.t-label{font-family:var(--type-font);font-size:var(--type-label-size);font-weight:var(--type-label-weight);line-height:var(--type-label-lh);letter-spacing:var(--type-label-track);font-style:normal;text-transform:uppercase;color:var(--type-muted);font-variant-numeric:tabular-nums}
+.t-label{font-family:var(--type-font);font-size:var(--type-label-size);font-weight:var(--type-label-weight);line-height:var(--type-label-lh);letter-spacing:var(--type-label-track);font-style:normal;text-transform:uppercase;color:var(--type-ink);font-variant-numeric:tabular-nums}
 .t-button{font-family:var(--type-font);font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);font-style:normal;text-transform:none}
 .t-nav{font-family:var(--type-font);font-size:var(--type-nav-size);font-weight:var(--type-nav-weight);line-height:var(--type-nav-lh);letter-spacing:var(--type-nav-track);font-style:normal;text-transform:none;color:var(--type-ink)}
 .t-footlink{font-family:var(--type-font);font-size:var(--type-footlink-size);font-weight:var(--type-footlink-weight);line-height:var(--type-footlink-lh);letter-spacing:var(--type-footlink-track);font-style:normal;text-transform:none;color:var(--type-ink)}
 .t-tagline{font-family:var(--type-font);font-size:var(--type-tagline-size);font-weight:var(--type-tagline-weight);line-height:var(--type-tagline-lh);letter-spacing:var(--type-tagline-track);font-style:italic;text-transform:none;color:var(--type-peach)}
 .t-accent{font-style:italic;font-weight:inherit;font-size:inherit;line-height:inherit;letter-spacing:inherit;color:var(--type-peach);margin-inline-end:.06em}
-.t-hero .t-accent{font-weight:700;font-style:normal}
+.t-hero .t-accent{letter-spacing:var(--type-title-accent-track)}
 .t-accentline{font-family:var(--type-font);font-size:var(--type-accentline-size);font-weight:var(--type-accentline-weight);line-height:var(--type-accentline-lh);letter-spacing:var(--type-accentline-track);font-style:italic;text-transform:none;color:var(--type-peach)}
 .t-num{font-variant-numeric:tabular-nums;font-weight:var(--type-num-weight);letter-spacing:var(--type-num-track)}
 .t-subtitle{color:var(--type-title)}

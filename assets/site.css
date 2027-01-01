@@ -26,13 +26,14 @@
    The footer column titles are h2 so that a page's heading order never
    skips a level. They carry the label role (`t-label`, DESIGN_STANDARD
    section 3, tokens.css), whose class outranks a page's own h2 element
-   rules; `.mfoot-col h2` keeps only their layout.
+   rules; `.mfoot-col h2` keeps their layout and their quieter color.
 
-   `.title` sets the face and the title colour, and `.title-accent` the face, the italic and the peach. A heading's
-   size, weight, line height and tracking come from its role class (`t-hero`, `t-h1` to `t-h4` and the rest, in
+   `.title` sets the title colour, and `.title-accent` the italic and the peach. A heading's face, size, weight, line
+   height and tracking come from its role class (`t-hero`, `t-h1` to `t-h4` and the rest, in
    tokens.css). `.title-on-accent` keeps the surface's ink on a coloured surface.
 
-   The header's Log in and the `.app-only` / `.beta-only` switches live here too, for every page.
+   The header's Log in and clock, the buttons' one height and the `.app-only` / `.beta-only` switches live here too,
+   for every page.
 
    See /ARCHITECTURE.md for the full rationale and the roadmap for
    unifying the base tokens next.
@@ -41,11 +42,11 @@
 html{scroll-padding-top:calc(var(--mnav-h, 96px) + 12px)}
 @media(max-width:860px){html{scroll-padding-top:calc(var(--mnav-h, 100px) + 12px)}}
 /* The main button: the four-color blend, brighter under a pointer, green under the press and while its work runs
-   (aria-busy). One rule for every page; a page gives its button a size and a place and never a fill. .btn-band is the
+   (aria-busy). One rule for every page; a page gives its button a place and its sides and never a fill. .btn-band is the
    one exception, navy at rest, because it stands on the coral band, where the blend would sink in. */
 .btn-main{background:var(--gradient-signature) border-box;color:var(--on-accent)}
 .btn-main:hover{color:var(--on-accent)}
-.btn-band{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:var(--on-accent);color:#ffffff;cursor:pointer}
+.btn-band{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 22px;border:0;border-radius:10px;background:var(--on-accent);color:#ffffff;cursor:pointer}
 @media(hover:hover){.btn-main:hover{filter:brightness(1.1)}}
 .btn-main:active,.btn-band:active,.btn-main[aria-busy="true"],.btn-band[aria-busy="true"]{background:var(--color-working);color:var(--on-accent);filter:none}
 .btn-main:active,.btn-band:active{box-shadow:inset 0 0 0 2px var(--on-accent)}
@@ -53,6 +54,10 @@ html{scroll-padding-top:calc(var(--mnav-h, 96px) + 12px)}
 .btn-main[aria-busy="true"]::before,.btn-band[aria-busy="true"]::before{content:"";flex:0 0 auto;width:14px;height:14px;box-sizing:border-box;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;forced-color-adjust:none;animation:btn-spin .8s linear infinite}
 @keyframes btn-spin{to{transform:rotate(360deg)}}
 @media(forced-colors:active){.btn-main,.btn-band{background-image:none;border:1px solid ButtonText}.btn-main[aria-busy="true"]::before,.btn-band[aria-busy="true"]::before{color:ButtonText}}
+/* One height for every button with words, and for the email field that shares a frame with one: 40 px, 44 on a touch
+   screen. No page gives one of these a height, or padding above and below. */
+.btn-main,.btn-band,.mnav-cta,.mnav-login,.sc-try,.sc-hear,.pause,.jump-link,#beta-email{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px}
+@media(pointer:coarse){.btn-main,.btn-band,.mnav-cta,.mnav-login,.sc-try,.sc-hear,.pause,.jump-link,#beta-email{min-height:44px}}
 .skip{position:fixed;top:-64px;left:10px;z-index:400;background:var(--accent-ink);color:var(--on-accent);font-family:var(--type-font);font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);padding:10px 18px;border-radius:9px;text-decoration:none;transition:top .15s}
 .skip:focus{top:10px}
 .mnav{position:sticky;top:0;z-index:300;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .25s;font-family:var(--type-font)}
@@ -63,36 +68,46 @@ html{scroll-padding-top:calc(var(--mnav-h, 96px) + 12px)}
 /* The header's tagline and the footer's brand line share one look. */
 .mnav-strap,.mfoot-brand p{font-family:var(--type-font);font-style:italic;font-size:var(--type-tagline-size);font-weight:var(--type-tagline-weight);line-height:var(--type-tagline-lh);letter-spacing:var(--type-tagline-track);color:var(--type-peach)}
 .mnav-strap{white-space:nowrap}
-.mnav-clock{font-size:var(--type-nav-size);font-weight:var(--type-num-weight);letter-spacing:var(--type-num-track);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* The header's clock, as the app's: a 40 px dial in the header's blue inside a peach circle, and beside it the time with
+   its zone over the date, both in white. Under 860 px no time shows: the header's buttons need the room. */
+.mnav-clock{display:flex;align-items:center;gap:10px;color:var(--title);white-space:nowrap}
+.mnav-clock span{color:var(--title);white-space:nowrap}
+.mnav-clock-time,.mnav-clock-date{display:block}
+.mnav-clock .mnav-clock-time{font-size:16px}
 .mnav-clock[hidden]{display:none}
-@media(max-width:860px){.mnav-clock-date{display:none}}
-@media(max-width:639px){.mnav-clock{display:none}}
+.mnav-dial{flex:0 0 auto;stroke-linecap:round}
+.mnav-dial-ring{fill:none;stroke:var(--accent-ink)}
+.mnav-dial-mark,.mnav-dial-hour{stroke:var(--title)}
+.mnav-dial-minute{stroke:var(--accent-ink)}
+.mnav-dial-pin{fill:var(--accent-ink)}
+@media(forced-colors:active){.mnav-dial *{stroke:CanvasText}.mnav-dial-pin{fill:CanvasText}}
+@media(max-width:859.98px){.mnav-clock{display:none}}
 @media(min-width:861px) and (max-width:1100px){.mnav-row{gap:24px}}
 @media(min-width:521px) and (max-width:639px){.mnav-burger{margin-right:-10px}}
 .app-only{display:none !important}
 html.app-open .app-only{display:inline-flex !important}
 html.app-open .mfoot-col a.app-only{display:block !important}
 html.app-open .beta-only{display:none !important}
-.mnav-row>.mnav-login{align-items:center;font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);padding:10px 22px;border-radius:999px;background:var(--accent-ink);color:var(--on-accent);text-decoration:none;white-space:nowrap;transition:background .15s}
+.mnav-row>.mnav-login{align-items:center;font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);padding:0 22px;border-radius:999px;background:var(--accent-ink);color:var(--on-accent);text-decoration:none;white-space:nowrap;transition:background .15s}
 .mnav-row>.mnav-login:hover{background:var(--ink);color:var(--on-accent)}
-.mnav-cta{font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);padding:10px 18px;border-radius:9px;color:var(--on-accent);text-decoration:none;white-space:nowrap}
+.mnav-cta{font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);padding:0 18px;border-radius:9px;color:var(--on-accent);text-decoration:none;white-space:nowrap}
 .mnav-burger{display:block;background:transparent;border:0;color:var(--ink);cursor:pointer;padding:6px;line-height:0}
 .mnav-burger[aria-expanded="true"]{color:var(--accent-ink)}
 .mnav-drawer{display:none;flex-direction:column;padding:2px 32px 20px}
 .mnav-drawer a{font-size:var(--type-nav-size);font-weight:var(--type-nav-weight);line-height:var(--type-nav-lh);letter-spacing:var(--type-nav-track);color:var(--ink);text-decoration:none;padding:13px 0;border-top:1px solid color-mix(in srgb, var(--ink) 8%, transparent)}
-.mnav-drawer .mnav-cta{align-self:flex-start;margin-top:16px;border-top:0;padding:10px 18px;border-radius:9px;font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);color:var(--on-accent)}
-.mnav-drawer .mnav-login{align-items:center;padding:10px 22px;border-radius:999px;background:var(--accent-ink);transition:background .15s;font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track)}
+.mnav-drawer .mnav-cta{align-self:flex-start;margin-top:16px;border-top:0;padding:0 18px;border-radius:9px;font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track);color:var(--on-accent)}
+.mnav-drawer .mnav-login{align-items:center;padding:0 22px;border-radius:999px;background:var(--accent-ink);transition:background .15s;font-size:var(--type-button-size);font-weight:var(--type-button-weight);line-height:var(--type-button-lh);letter-spacing:var(--type-button-track)}
 .mnav-drawer .mnav-login:hover{background:var(--ink)}
 .mnav-drawer a:not(.mnav-cta):is(:hover,:focus-visible){color:var(--accent-ink)}
 .mnav.open .mnav-drawer{display:flex}
 @media(min-width:861px){.mnav-drawer{position:absolute;top:100%;right:max(32px, calc((100% - 1200px) / 2 + 32px));min-width:220px;padding:6px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.35)}.mnav-drawer a{padding:12px 20px}.mnav-drawer a:first-child{border-top:0}.mnav-drawer .mnav-cta{display:none}html.app-open .mnav-drawer .mnav-login{display:none !important}}
-@media(max-width:860px){.mnav-row{padding-top:10px;padding-bottom:10px;gap:10px}.mnav-brand{gap:3px}.mnav-brand img{height:40px}html.app-open .mnav-row>.mnav-login{display:none !important}.mnav-strap{white-space:normal;text-wrap:balance}.mnav-row>.mnav-cta,.mnav-row>.mnav-login{order:1}.mnav-clock{order:2}.mnav-row>.mnav-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 14px}.mnav-burger{order:3;padding:9px}}
+@media(max-width:860px){.mnav-row{padding-top:10px;padding-bottom:10px;gap:10px}.mnav-brand{gap:3px}.mnav-brand img{height:40px}html.app-open .mnav-row>.mnav-login{display:none !important}.mnav-strap{white-space:normal;text-wrap:balance}.mnav-row>.mnav-cta,.mnav-row>.mnav-login{order:1}.mnav-clock{order:2}.mnav-row>.mnav-cta{padding:0 14px}.mnav-burger{order:3;padding:9px}}
 .mfoot{background:var(--bg);border-top:1px solid color-mix(in srgb, var(--ink) 10%, transparent);padding:56px 0 26px;font-family:var(--type-font)}
 .mfoot-wrap{max-width:1200px;margin:0 auto;padding:0 32px}
 .mfoot-top{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:42px}
 .mfoot-brand img{height:36px;width:auto;display:block}
 .mfoot-brand p{margin-top:8px;text-wrap:balance}
-.mfoot-col h2{text-wrap:wrap;margin:0 0 14px}
+.mfoot-col h2{text-wrap:wrap;margin:0 0 14px;color:var(--muted)}
 .mfoot-col a{display:block;color:var(--ink);font-size:var(--type-footlink-size);font-weight:var(--type-footlink-weight);line-height:var(--type-footlink-lh);letter-spacing:var(--type-footlink-track);text-decoration:none;padding:5px 0}
 .mfoot-col a:hover{color:var(--ink);text-decoration:underline}
 .mfoot-bottom{max-width:1200px;margin:0 auto;padding:24px 32px 0;border-top:1px solid color-mix(in srgb, var(--ink) 10%, transparent);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:var(--type-caption-size);font-weight:var(--type-caption-weight);line-height:var(--type-caption-lh);letter-spacing:var(--type-caption-track);color:var(--type-muted)}
@@ -101,6 +116,6 @@ html.app-open .beta-only{display:none !important}
 @media(max-width:820px){.mfoot-top{grid-template-columns:1fr 1fr}.mfoot-brand{grid-column:1/-1}}
 @media(max-width:520px){.mnav-row{padding-left:22px;padding-right:22px}.mnav-drawer{padding-left:22px;padding-right:22px}.mfoot-wrap,.mfoot-bottom{padding-left:22px;padding-right:22px}.mfoot-top{grid-template-columns:1fr}.mfoot-bottom{flex-direction:column;align-items:flex-start}}
 @media(forced-colors:active){.mnav-brand img,.mfoot-brand img{forced-color-adjust:none;background-image:linear-gradient(var(--bg),var(--bg))}}
-.title{font-family:var(--type-font);color:var(--title);text-wrap:balance}
-.title-accent{font-family:var(--type-font);font-style:italic;color:var(--accent-ink)}
+.title{color:var(--title);text-wrap:balance}
+.title-accent{font-style:italic;color:var(--accent-ink)}
 .title-on-accent,.title-on-accent .title-accent{color:var(--on-accent)}
