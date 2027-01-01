@@ -197,8 +197,8 @@
   /* the four cards' sentences start on one line: the cards share their rows */
   .built-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); column-gap:20px; row-gap:14px; }
   .built-card{ display:grid; grid-template-rows:subgrid; grid-row:span 3; row-gap:14px; justify-items:center; text-align:center; padding:36px 28px 32px; margin-bottom:6px; background:var(--bg-lift); border-radius:24px; border:1px solid color-mix(in srgb, var(--ink) 8%, transparent); }
-  .what-h{ margin:0; }
-  .what-list{ margin:0; padding-left:22px; display:flex; flex-direction:column; gap:10px; }
+  .what-title{ margin:0 0 28px; }
+  .what-say{ margin:6px 0; }
   @media(max-width:640px){ main{ --gap:48px; } .meaning{ padding-block:48px; } .hero{ padding-bottom:12px; } }
   @media(prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .slot{ transition:none; } }
   @media(max-width:520px){ .hero{ padding-top:44px; } }
@@ -378,20 +378,15 @@
 </div>
 </section>
 
-<section id="what" aria-label="What Meraqi is">
-<div class="bi"><h2 class="t-eyebrow" style="margin: 0 0 20px;">What Meraqi is</h2></div>
+<section id="what" aria-labelledby="what-title">
+<div class="bi"><h2 id="what-title" class="title t-h2 what-title">People love your posts. Now you need them to <span class="title-accent t-accent">show up</span>.</h2></div>
 <div style="display: flex; flex-direction: column; gap: 18px;">
-<p class="bi" style="margin: 0;">Meraqi is a creative design, multimedia content creation, distribution and publishing platform.</p>
-<p class="bi" style="margin: 0;">Make images, short videos, animations, songs, music videos, and print-ready greeting cards, invitations, flyers, menus and book covers. Then send them as a download link by email and post them straight to social media, sized for each platform in one click.</p>
-<p class="bi" style="margin: 0;">Our ultimate goal: a welcoming place where anyone can create, post, distribute, advertise and sell what they make. We are just getting started.</p>
-<h3 class="bi what-h t-h3">Start with whatever is on your mind.</h3>
-<ul class="bi what-list">
-<li>A Christmas card, ready to print and email to someone special.</li>
-<li>A poster or a menu, with every word still editable.</li>
-<li>A clip for social media, or a whole ad campaign.</li>
-<li>A product demo, animated and voiced.</li>
-<li>The song you've been humming for weeks, with a music video made from it.</li>
-</ul>
+<p class="bi" style="margin: 0;">You have a class to fill, a product to launch or a campaign due Friday. Tell Meraqi about it, out loud or typed.</p>
+<p class="bi what-say t-statement">“Create an image for my dumpling class this Saturday. Write ‘Your first one might leak. Come anyway.’”</p>
+<p class="bi" style="margin: 0;">Change any word until it sounds like you. Add your logo, and it stays exactly as you made it. Then create the short video, the song and the flyer to go with it. Pick your channels and publish to all of them with one press, sized for each.</p>
+<p class="bi" style="margin: 0;">Thanking the people behind it all? Create New Year cards for your team and your clients, an invitation to the annual meetup, or a business card as distinct as your new executive. Each one is ready to print or email.</p>
+<p class="bi" style="margin: 0;">Launch still a secret? Meraqi runs on our own servers, and nothing goes to an outside AI.</p>
+<p class="bi" style="margin: 0;">Whatever you create is yours.</p>
 </div>
 </section>
 
