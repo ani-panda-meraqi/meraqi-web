@@ -281,6 +281,13 @@ test("the sitemap names only pages that exist, and no redirect", () => {
   none(offenders, "Name each page by its clean address, or take the entry out.", entries.length);
 });
 
+test("the deletion page and its sitemap entry show the same update date", () => {
+  const entry = read("sitemap.xml").split("</url>").find((url) => url.includes(`<loc>${SITE}/data-deletion</loc>`));
+  const date = entry?.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/)?.[1];
+  assert.ok(date);
+  assert.ok(read("data-deletion.html").includes(`<time datetime="${date}">`));
+});
+
 test("every _redirects target exists", () => {
   const offenders = [];
   for (const { from, to } of rules) {
