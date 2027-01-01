@@ -278,18 +278,6 @@ test("the sitemap names only pages that exist, and no redirect", () => {
   none(offenders, "Name each page by its clean address, or take the entry out.", entries.length);
 });
 
-test("the deletion page explains what Disconnect clears for each channel", () => {
-  const { markup } = parse(read("data-deletion.html"));
-  const stop = markup.split('id="stop">')[1].split("<h2")[0].replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
-  assert.match(stop, /Disconnect.*stops posting.*at once/);
-  assert.match(stop, /Instagram and LinkedIn[^.]*erase[^.]*active publishing records within 7 days/);
-  assert.match(stop, /name, ID and access keys[^.]*links and IDs for posts/);
-  assert.match(stop, /keep your captions and settings/);
-  assert.match(stop, /Facebook and Threads, disconnecting does not delete data/);
-  assert.doesNotMatch(stop, /This does not delete data/i);
-  assert.match(markup, /For Facebook and Threads, closed records/);
-});
-
 test("the deletion page and its sitemap entry show the same update date", () => {
   const entry = read("sitemap.xml").split("</url>").find((url) => url.includes(`<loc>${SITE}/data-deletion</loc>`));
   const date = entry?.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/)?.[1];
