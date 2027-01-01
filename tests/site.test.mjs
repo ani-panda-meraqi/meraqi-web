@@ -504,6 +504,25 @@ test("the dial is kept from a screen reader, the words are not, and no clock sho
   assert.match(declared("assets/site.css", ".mnav-clock[hidden]"), /display:none/);
 });
 
+test("a page's own title, and nothing else, wears the title face", () => {
+  const offenders = [];
+  let looked = 0;
+  for (const { file, raw } of pages.filter((page) => !page.file.startsWith("pitch-deck/"))) {
+    for (const { name, attributes } of raw.tags) {
+      const roles = (attributes.class ?? "").split(/\s+/);
+      const wears = roles.includes("t-hero") || roles.includes("t-h1");
+      if (name === "h1") {
+        looked += 1;
+        if (!wears && !roles.includes("t-h2")) offenders.push(`${file}: its h1 has no title role`);
+      } else if (wears) offenders.push(`${file}: a ${name} wears a page title's role`);
+    }
+  }
+  none(offenders, "Give the h1 t-hero, t-h1 or t-h2, and every other title t-h2 or lower.", looked);
+  for (const role of [".t-hero", ".t-h1,h1.t-h2"]) {
+    assert.match(declared("assets/tokens.css", role), /font-family:var\(--type-title-font\)/);
+  }
+});
+
 test("every page but the decks links one new copy of each shared file and one new preview picture", () => {
   const own = pages.filter((page) => !page.file.startsWith("pitch-deck/"));
   const dates = new Set();

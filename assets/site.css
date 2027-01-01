@@ -28,8 +28,8 @@
    section 3, tokens.css), whose class outranks a page's own h2 element
    rules; `.mfoot-col h2` keeps their layout and their quieter color.
 
-   `.title` sets the face and the title colour, and `.title-accent` the face, the italic and the peach. A heading's
-   size, weight, line height and tracking come from its role class (`t-hero`, `t-h1` to `t-h4` and the rest, in
+   `.title` sets the title colour, and `.title-accent` the italic and the peach. A heading's face, size, weight, line
+   height and tracking come from its role class (`t-hero`, `t-h1` to `t-h4` and the rest, in
    tokens.css). `.title-on-accent` keeps the surface's ink on a coloured surface.
 
    The header's Log in and clock, the buttons' one height and the `.app-only` / `.beta-only` switches live here too,
@@ -116,6 +116,6 @@ html.app-open .beta-only{display:none !important}
 @media(max-width:820px){.mfoot-top{grid-template-columns:1fr 1fr}.mfoot-brand{grid-column:1/-1}}
 @media(max-width:520px){.mnav-row{padding-left:22px;padding-right:22px}.mnav-drawer{padding-left:22px;padding-right:22px}.mfoot-wrap,.mfoot-bottom{padding-left:22px;padding-right:22px}.mfoot-top{grid-template-columns:1fr}.mfoot-bottom{flex-direction:column;align-items:flex-start}}
 @media(forced-colors:active){.mnav-brand img,.mfoot-brand img{forced-color-adjust:none;background-image:linear-gradient(var(--bg),var(--bg))}}
-.title{font-family:var(--type-font);color:var(--title);text-wrap:balance}
-.title-accent{font-family:var(--type-font);font-style:italic;color:var(--accent-ink)}
+.title{color:var(--title);text-wrap:balance}
+.title-accent{font-style:italic;color:var(--accent-ink)}
 .title-on-accent,.title-on-accent .title-accent{color:var(--on-accent)}

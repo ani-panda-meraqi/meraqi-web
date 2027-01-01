@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!-- The source of the home page's link preview picture (1200 x 630), rendered by og-card.py in headless Chromium once
-     the faces have loaded. The face is the site's own Hanken Grotesk, from assets/fonts. The title follows the home
-     page's hero (assets/tokens.css): light, line height 1.1, white, the accent word upright, bold and peach. The line
-     above it follows the header's tagline. -->
+     the faces have loaded. The faces are the site's own, from assets/fonts. The title follows the home page's
+     hero (assets/tokens.css): Bodoni Moda 500, line height 1.1, white, the accent word italic and peach. The line above
+     it follows the header's tagline. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -12,6 +12,8 @@
 <style>
   @font-face{font-family:"Meraqi Hanken Grotesk";src:url("../assets/fonts/HankenGrotesk-wght.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
   @font-face{font-family:"Meraqi Hanken Grotesk";src:url("../assets/fonts/HankenGrotesk-Italic-wght.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:block}
+  @font-face{font-family:"Meraqi Bodoni Moda";src:url("../assets/fonts/BodoniModa-opsz-wght.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:block}
+  @font-face{font-family:"Meraqi Bodoni Moda";src:url("../assets/fonts/BodoniModa-Italic-opsz-wght.woff2") format("woff2");font-weight:400 900;font-style:italic;font-display:block}
   *{ box-sizing:border-box; margin:0; padding:0; }
   html,body{ width:1200px; height:630px; overflow:hidden; background:var(--bg); }
   .card{ position:relative; width:1200px; height:630px; background:
@@ -19,10 +21,10 @@
   .logo{ position:absolute; left:70px; top:64px; height:106px; width:auto; display:block; }
   .strap{ position:absolute; left:84px; top:196px; font-family:"Meraqi Hanken Grotesk",system-ui,sans-serif; font-style:italic;
     font-size:30px; font-weight:500; letter-spacing:0.01em; color:var(--accent-ink); white-space:nowrap; }
-  h1{ position:absolute; left:80px; top:270px; font-family:"Meraqi Hanken Grotesk",system-ui,sans-serif; font-weight:300;
-    font-size:104px; line-height:1.1; letter-spacing:-0.02em; color:var(--title); }
+  h1{ position:absolute; left:80px; top:270px; font-family:"Meraqi Bodoni Moda",Georgia,serif; font-weight:500; font-optical-sizing:none;
+    font-size:104px; line-height:1.1; letter-spacing:-0.05em; color:var(--title); }
   h1 span{ display:block; white-space:nowrap; }
-  h1 em{ font-style:normal; font-weight:700; color:var(--accent-ink); padding-right:0.06em; }
+  h1 em{ font-style:italic; letter-spacing:-0.03em; color:var(--accent-ink); padding-right:0.06em; }
   .foot{ position:absolute; left:84px; right:84px; bottom:46px; display:flex; align-items:center; gap:22px; }
   .rule{ width:64px; height:3px; background:var(--accent); flex:0 0 auto; }
   .line{ font-family:"Meraqi Hanken Grotesk",system-ui,sans-serif; font-size:24px; font-weight:400; color:var(--muted); white-space:nowrap; }

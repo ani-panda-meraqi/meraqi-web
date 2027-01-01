@@ -15,8 +15,8 @@ from playwright.sync_api import sync_playwright
 SOURCE = Path(__file__).resolve().parent / "og-card.html"
 
 FACES = [
-    '300 104px "Meraqi Hanken Grotesk"',
-    '700 104px "Meraqi Hanken Grotesk"',
+    '500 104px "Meraqi Bodoni Moda"',
+    'italic 500 104px "Meraqi Bodoni Moda"',
     'italic 500 30px "Meraqi Hanken Grotesk"',
     '400 24px "Meraqi Hanken Grotesk"',
     '500 21px "Meraqi Hanken Grotesk"',
